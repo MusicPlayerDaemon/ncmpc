@@ -13,18 +13,9 @@ class ListText;
 class ListRenderer;
 
 class ListWindow : public ListCursor {
-	const Window window;
-
 	unsigned width;
 
 public:
-	explicit ListWindow(Window _window) noexcept
-		:window(_window) {}
-
-	Window GetWindow() const noexcept {
-		return window;
-	}
-
 	unsigned GetWidth() const noexcept {
 		return width;
 	}
@@ -34,7 +25,7 @@ public:
 		width = _size.width;
 	}
 
-	void Paint(const ListRenderer &renderer) const noexcept;
+	void Paint(Window window, const ListRenderer &renderer) const noexcept;
 
 	/** perform basic list window commands (movement) */
 	bool HandleCommand(Command cmd) noexcept;

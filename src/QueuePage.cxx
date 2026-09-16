@@ -63,8 +63,8 @@ class QueuePage final : public ListPage, ListRenderer, ListText {
 	bool playing = false;
 
 public:
-	QueuePage(ScreenManager &_screen, Window _window)
-		:ListPage(_screen, _window),
+	QueuePage(ScreenManager &_screen)
+		:ListPage(_screen),
 		 screen(_screen),
 #ifndef NCMPC_MINI
 		 hscroll(screen.GetEventLoop(),
@@ -114,7 +114,7 @@ public:
 #endif
 	}
 
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool PaintStatusBarOverride(Window window) const noexcept override;
 	void Update(struct mpdclient &c, unsigned events) noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
@@ -316,9 +316,9 @@ handle_add_to_playlist(ScreenManager &screen, struct mpdclient &c)
 }
 
 static std::unique_ptr<Page>
-screen_queue_init(ScreenManager &_screen, Window window)
+screen_queue_init(ScreenManager &_screen)
 {
-	return std::make_unique<QueuePage>(_screen, window);
+	return std::make_unique<QueuePage>(_screen);
 }
 
 inline void
@@ -400,18 +400,18 @@ QueuePage::PaintListItem(const Window window, unsigned i, unsigned y, unsigned w
 }
 
 void
-QueuePage::Paint() const noexcept
+QueuePage::Paint(Window window) const noexcept
 {
 #ifndef NCMPC_MINI
 	if (options.scroll)
 		hscroll.Clear();
 #endif
 
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 
 #ifndef NCMPC_MINI
 	if (!song_table_structure.columns.empty())
-		PaintTableLines(lw.GetWindow(), table_layout);
+		PaintTableLines(window, table_layout);
 #endif
 }
 

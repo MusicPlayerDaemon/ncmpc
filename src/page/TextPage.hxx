@@ -22,7 +22,7 @@ protected:
 	std::vector<std::string> lines;
 
 public:
-	TextPage(PageContainer &_parent, Window window,
+	TextPage(PageContainer &_parent,
 		 FindSupport &_find_support) noexcept;
 
 protected:
@@ -47,7 +47,7 @@ protected:
 
 public:
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 
 private:

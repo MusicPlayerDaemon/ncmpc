@@ -57,9 +57,8 @@ class SongListPage final : public FileListPage {
 	TagFilter filter;
 
 public:
-	SongListPage(PageContainer &_container, ScreenManager &_screen, Page *_parent,
-		     const Window _window) noexcept
-		:FileListPage(_container, _screen, _window,
+	SongListPage(PageContainer &_container, ScreenManager &_screen, Page *_parent) noexcept
+		:FileListPage(_container, _screen,
 			      options.list_format.c_str()),
 		 parent(_parent) {}
 
@@ -110,9 +109,8 @@ public:
 			   ArtistBrowserPage &_library_page,
 			   Page *_parent,
 			   const enum mpd_tag_type _tag,
-			   const char *_all_text,
-			   const Window _window) noexcept
-		:TagListPage(_container, _screen, _screen.find_support, _parent, _tag, _all_text, _window),
+			   const char *_all_text) noexcept
+		:TagListPage(_container, _screen, _screen.find_support, _parent, _tag, _all_text),
 		 library_page(_library_page) {}
 
 protected:
@@ -126,18 +124,16 @@ class ArtistBrowserPage final : public ProxyPage {
 	SongListPage song_list_page;
 
 public:
-	ArtistBrowserPage(ScreenManager &_screen, const Window _window)
-		:ProxyPage(_screen, _window),
-		 song_list_page(*this, _screen, this,
-				_window) {
+	ArtistBrowserPage(ScreenManager &_screen)
+		:ProxyPage(_screen),
+		 song_list_page(*this, _screen, this) {
 
 		bool first = true;
 		for (const auto &tag : options.library_page_tags) {
 			tag_list_pages.emplace_back(*this, _screen, *this,
 						    first ? nullptr : this,
 						    tag,
-						    first ? nullptr : _("All"),
-						    _window);
+						    first ? nullptr : _("All"));
 			first = false;
 		}
 	}
@@ -204,9 +200,9 @@ ArtistBrowserPage::OpenSongList(struct mpdclient &c, TagFilter &&filter)
 }
 
 static std::unique_ptr<Page>
-InitLibraryPage(ScreenManager &_screen, const Window window)
+InitLibraryPage(ScreenManager &_screen)
 {
-	return std::make_unique<ArtistBrowserPage>(_screen, window);
+	return std::make_unique<ArtistBrowserPage>(_screen);
 }
 
 std::string_view

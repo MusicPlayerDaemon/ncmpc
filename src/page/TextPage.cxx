@@ -13,9 +13,9 @@
 
 #include <assert.h>
 
-TextPage::TextPage(PageContainer &_parent, Window window,
+TextPage::TextPage(PageContainer &_parent,
 		   FindSupport &_find_support) noexcept
-	:ListPage(_parent, window), find_support(_find_support)
+	:ListPage(_parent), find_support(_find_support)
 {
 	lw.HideCursor();
 }
@@ -60,9 +60,9 @@ TextPage::GetListItemText(std::span<char> buffer, unsigned idx) const noexcept
 }
 
 void
-TextPage::Paint() const noexcept
+TextPage::Paint(Window window) const noexcept
 {
-	lw.Paint(TextListRenderer(*this));
+	lw.Paint(window, TextListRenderer{*this});
 }
 
 bool

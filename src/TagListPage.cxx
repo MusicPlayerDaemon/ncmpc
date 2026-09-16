@@ -137,9 +137,9 @@ TagListPage::PaintListItem(const Window window, unsigned i,
 }
 
 void
-TagListPage::Paint() const noexcept
+TagListPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 std::string_view

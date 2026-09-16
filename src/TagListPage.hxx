@@ -32,9 +32,8 @@ public:
 		    ModalDock &_modal_dock,
 		    FindSupport &_find_support, Page *_parent,
 		    const enum mpd_tag_type _tag,
-		    const char *_all_text,
-		    Window _window) noexcept
-		:ListPage(_container, _window),
+		    const char *_all_text) noexcept
+		:ListPage(_container),
 		 modal_dock(_modal_dock), find_support(_find_support),
 		 parent(_parent),
 		 tag(_tag), all_text(_all_text) {}
@@ -95,7 +94,7 @@ private:
 
 public:
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	void Update(struct mpdclient &c, unsigned events) noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 

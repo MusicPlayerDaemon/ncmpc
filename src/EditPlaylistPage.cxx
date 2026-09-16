@@ -26,8 +26,8 @@ class EditPlaylistPage final : public FileListPage {
 	SongPtr selected_song;
 
 public:
-	EditPlaylistPage(ScreenManager &_screen, const Window _window) noexcept
-		:FileListPage(_screen, _screen, _window,
+	explicit EditPlaylistPage(ScreenManager &_screen) noexcept
+		:FileListPage(_screen, _screen,
 			      options.list_format.c_str())
 	{
 	}
@@ -108,9 +108,9 @@ EditPlaylistPage::RestoreSelection() noexcept
 }
 
 static std::unique_ptr<Page>
-edit_playlist_page_init(ScreenManager &_screen, const Window window)
+edit_playlist_page_init(ScreenManager &_screen)
 {
-	return std::make_unique<EditPlaylistPage>(_screen, window);
+	return std::make_unique<EditPlaylistPage>(_screen);
 }
 
 std::string_view

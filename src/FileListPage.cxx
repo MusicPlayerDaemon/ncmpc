@@ -31,9 +31,9 @@ using std::string_view_literals::operator""sv;
 static constexpr unsigned HIGHLIGHT = 0x01;
 #endif
 
-FileListPage::FileListPage(PageContainer &_parent, ScreenManager &_screen, Window _window,
+FileListPage::FileListPage(PageContainer &_parent, ScreenManager &_screen,
 			   const char *_song_format) noexcept
-	:ListPage(_parent, _window),
+	:ListPage(_parent),
 	 screen(_screen),
 	 song_format(_song_format)
 {
@@ -524,9 +524,9 @@ FileListPage::PaintListItem(const Window window, unsigned i,
 }
 
 void
-FileListPage::Paint() const noexcept
+FileListPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 bool

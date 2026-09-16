@@ -24,5 +24,5 @@ struct PageMeta {
 	 */
 	Command command;
 
-	std::unique_ptr<Page> (*init)(ScreenManager &screen, Window window);
+	std::unique_ptr<Page> (*init)(ScreenManager &screen);
 };

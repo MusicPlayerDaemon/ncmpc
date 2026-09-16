@@ -23,7 +23,7 @@ protected:
 	const char *const song_format;
 
 public:
-	FileListPage(PageContainer &_parent, ScreenManager &_screen, Window _window,
+	FileListPage(PageContainer &_parent, ScreenManager &_screen,
 		     const char *_song_format) noexcept;
 
 	~FileListPage() noexcept override;
@@ -71,7 +71,7 @@ private:
 
 public:
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool PaintStatusBarOverride(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 

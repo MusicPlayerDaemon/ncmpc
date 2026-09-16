@@ -259,9 +259,9 @@ class SearchFilterPage final : public ListPage, ListRenderer {
 	static constexpr unsigned SEARCH_INDEX = SearchFilterForm::N_ROWS;
 
 public:
-	SearchFilterPage(PageContainer &_container, const Window _window,
+	SearchFilterPage(PageContainer &_container,
 			 ModalDock &_modal_dock) noexcept
-		:ListPage(_container, _window),
+		:ListPage(_container),
 		 modal_dock(_modal_dock)
 	{
 		std::apply([](auto&... rows) {
@@ -286,7 +286,7 @@ private:
 	}
 
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 	std::string_view GetTitle(std::span<char> buffer) const noexcept override;
 
@@ -296,9 +296,9 @@ private:
 };
 
 void
-SearchFilterPage::Paint() const noexcept
+SearchFilterPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 bool
@@ -364,9 +364,8 @@ class SearchResultPage final : public FileListPage {
 
 public:
 	SearchResultPage(PageContainer &_container, ScreenManager &_screen,
-			 Page *_parent,
-			 const Window _window) noexcept
-		:FileListPage(_container, _screen, _window,
+			 Page *_parent) noexcept
+		:FileListPage(_container, _screen,
 			      !options.search_format.empty()
 			      ? options.search_format.c_str()
 			      : options.list_format.c_str()),
@@ -455,10 +454,10 @@ class SearchPage final : public ProxyPage {
 	SearchResultPage result_page;
 
 public:
-	SearchPage(ScreenManager &screen, const Window _window)
-		:ProxyPage(screen, _window),
-		 filter_page(*this, _window, screen),
-		 result_page(*this, screen, this, _window) {}
+	explicit SearchPage(ScreenManager &screen)
+		:ProxyPage(screen),
+		 filter_page(*this, screen),
+		 result_page(*this, screen, this) {}
 
 public:
 	/* virtual methods from class Page */
@@ -510,9 +509,9 @@ SearchPage::OnCommand(struct mpdclient &c, Command cmd)
 }
 
 static std::unique_ptr<Page>
-screen_search_init(ScreenManager &_screen, const Window window)
+screen_search_init(ScreenManager &_screen)
 {
-	return std::make_unique<SearchPage>(_screen, window);
+	return std::make_unique<SearchPage>(_screen);
 }
 
 const PageMeta screen_search = {

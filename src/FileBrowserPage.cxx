@@ -32,8 +32,8 @@ class FileBrowserPage final : public FileListPage {
 	std::string current_path;
 
 public:
-	FileBrowserPage(ScreenManager &_screen, const Window _window) noexcept
-		:FileListPage(_screen, _screen, _window,
+	explicit FileBrowserPage(ScreenManager &_screen) noexcept
+		:FileListPage(_screen, _screen,
 			      options.list_format.c_str()) {}
 
 	bool GotoSong(struct mpdclient &c, const struct mpd_song &song) noexcept;
@@ -276,9 +276,9 @@ FileBrowserPage::HandleDelete(struct mpdclient &c)
 }
 
 static std::unique_ptr<Page>
-screen_file_init(ScreenManager &_screen, const Window window) noexcept
+screen_file_init(ScreenManager &_screen) noexcept
 {
-	return std::make_unique<FileBrowserPage>(_screen, window);
+	return std::make_unique<FileBrowserPage>(_screen);
 }
 
 std::string_view

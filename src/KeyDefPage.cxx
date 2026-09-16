@@ -48,9 +48,8 @@ class CommandKeysPage final : public ListPage, ListText, ListRenderer {
 
 public:
 	CommandKeysPage(PageContainer &_container, ScreenManager &_screen, Page *_parent,
-			const Window _window,
 			KeyBindings &_bindings, unsigned _cmd) noexcept
-		:ListPage(_container, _window), screen(_screen), parent(_parent),
+		:ListPage(_container), screen(_screen), parent(_parent),
 		 bindings(_bindings),
 		 binding(_bindings.key_bindings[_cmd]),
 		 subcmd(_cmd)
@@ -121,7 +120,7 @@ private:
 public:
 	/* virtual methods from class Page */
 	void OnOpen(struct mpdclient &c) noexcept override;
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 	std::string_view GetTitle(std::span<char> buffer) const noexcept override;
 
@@ -278,9 +277,9 @@ CommandKeysPage::GetTitle(std::span<char> buffer) const noexcept
 }
 
 void
-CommandKeysPage::Paint() const noexcept
+CommandKeysPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 bool
@@ -336,8 +335,8 @@ class CommandListPage final : public ListPage, ListText, ListRenderer {
 	std::array<bool, command_n_commands> conflicts;
 
 public:
-	CommandListPage(PageContainer &_container, ScreenManager &_screen, const Window _window)
-		:ListPage(_container, _window), screen(_screen) {}
+	CommandListPage(PageContainer &_container, ScreenManager &_screen)
+		:ListPage(_container), screen(_screen) {}
 
 	~CommandListPage() override {
 		delete bindings;
@@ -396,7 +395,7 @@ public:
 public:
 	/* virtual methods from class Page */
 	void OnOpen(struct mpdclient &c) noexcept override;
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 	std::string_view GetTitle(std::span<char> buffer) const noexcept override;
 
@@ -543,9 +542,9 @@ CommandListPage::GetTitle(std::span<char>) const noexcept
 }
 
 void
-CommandListPage::Paint() const noexcept
+CommandListPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 bool
@@ -589,9 +588,9 @@ class KeyDefPage final : public ProxyPage {
 	std::optional<CommandKeysPage> command_keys_page;
 
 public:
-	KeyDefPage(ScreenManager &screen, const Window _window)
-		:ProxyPage(screen, _window),
-		 command_list_page(*this, screen, _window) {}
+	explicit KeyDefPage(ScreenManager &screen)
+		:ProxyPage(screen),
+		 command_list_page(*this, screen) {}
 
 public:
 	/* virtual methods from class Page */
@@ -601,9 +600,9 @@ public:
 };
 
 static std::unique_ptr<Page>
-keydef_init(ScreenManager &screen, const Window window)
+keydef_init(ScreenManager &screen)
 {
-	return std::make_unique<KeyDefPage>(screen, window);
+	return std::make_unique<KeyDefPage>(screen);
 }
 
 void
@@ -636,7 +635,7 @@ KeyDefPage::OnCommand(struct mpdclient &c, Command cmd)
 			int s = command_list_page.GetSelectedCommand();
 			if (s >= 0) {
 				command_keys_page.emplace(*this, command_list_page.GetScreenManager(),
-							  this, GetWindow(),
+							  this,
 							  *command_list_page.GetBindings(), s);
 				SetCurrentPage(c, &*command_keys_page);
 				return true;

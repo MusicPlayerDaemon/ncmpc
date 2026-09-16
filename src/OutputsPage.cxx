@@ -93,8 +93,8 @@ class OutputsPage final : public ListPage, ListRenderer {
 	uint64_t active_partition = 0;
 
 public:
-	OutputsPage(ScreenManager &_screen, const Window window)
-		:ListPage(_screen, window), modal_dock(_screen) {}
+	explicit OutputsPage(ScreenManager &_screen)
+		:ListPage(_screen), modal_dock(_screen) {}
 
 private:
 	void Clear();
@@ -112,7 +112,7 @@ private:
 
 public:
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	void Update(struct mpdclient &c, unsigned events) noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 	std::string_view GetTitle(std::span<char> buffer) const noexcept override;
@@ -322,9 +322,9 @@ OutputsPage::Reload(struct mpdclient &c) noexcept
 }
 
 static std::unique_ptr<Page>
-outputs_init(ScreenManager &screen, const Window window)
+outputs_init(ScreenManager &screen)
 {
-	return std::make_unique<OutputsPage>(screen, window);
+	return std::make_unique<OutputsPage>(screen);
 }
 
 std::string_view 
@@ -382,9 +382,9 @@ OutputsPage::PaintListItem(Window window, unsigned i,
 }
 
 void
-OutputsPage::Paint() const noexcept
+OutputsPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 void

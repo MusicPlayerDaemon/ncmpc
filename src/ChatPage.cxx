@@ -32,8 +32,8 @@ class ChatPage final : public TextPage {
 	std::string prefix;
 
 public:
-	ChatPage(ScreenManager &_screen, const Window _window)
-		:TextPage(_screen, _window, _screen.find_support),
+	explicit ChatPage(ScreenManager &_screen)
+		:TextPage(_screen, _screen.find_support),
 		 screen(_screen) {}
 
 private:
@@ -79,9 +79,9 @@ ChatPage::CheckChatSupport(struct mpdclient &c)
 }
 
 static std::unique_ptr<Page>
-screen_chat_init(ScreenManager &screen, const Window window)
+screen_chat_init(ScreenManager &screen)
 {
-	return std::make_unique<ChatPage>(screen, window);
+	return std::make_unique<ChatPage>(screen);
 }
 
 void

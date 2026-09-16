@@ -209,8 +209,8 @@ class HelpPage final : public ListPage, ListRenderer, ListText {
 	ScreenManager &screen;
 
 public:
-	HelpPage(ScreenManager &_screen, const Window _window)
-		:ListPage(_screen, _window), screen(_screen) {
+	explicit HelpPage(ScreenManager &_screen)
+		:ListPage(_screen), screen(_screen) {
 		lw.HideCursor();
 		lw.SetLength(std::size(help_text));
 	}
@@ -226,7 +226,7 @@ public:
 					 unsigned i) const noexcept override;
 
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 
 	std::string_view GetTitle(std::span<char>) const noexcept override {
@@ -251,9 +251,9 @@ HelpPage::GetListItemText(std::span<char>, unsigned i) const noexcept
 }
 
 static std::unique_ptr<Page>
-help_init(ScreenManager &screen, const Window window)
+help_init(ScreenManager &screen)
 {
-	return std::make_unique<HelpPage>(screen, window);
+	return std::make_unique<HelpPage>(screen);
 }
 
 void
@@ -292,9 +292,9 @@ HelpPage::PaintListItem(const Window window, unsigned i,
 }
 
 void
-HelpPage::Paint() const noexcept
+HelpPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 bool

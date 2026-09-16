@@ -12,7 +12,7 @@
 #include "RowPaint.hxx"
 
 void
-ListWindow::Paint(const ListRenderer &renderer) const noexcept
+ListWindow::Paint(Window window, const ListRenderer &renderer) const noexcept
 {
 	bool cursor_visible = IsCursorVisible() &&
 		(!ui_options.hardware_cursor || HasRangeSelection());

@@ -94,8 +94,8 @@ class ConnectionsPage final
 	std::vector<Item> items;
 
 public:
-	ConnectionsPage(ScreenManager &_screen, const Window _window) noexcept
-		:ListPage(_screen, _window), screen(_screen)
+	explicit ConnectionsPage(ScreenManager &_screen) noexcept
+		:ListPage(_screen), screen(_screen)
 	{
 	}
 
@@ -109,7 +109,7 @@ public:
 
 	/* virtual methods from class Page */
 	virtual void OnOpen(struct mpdclient &c) noexcept override;
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	void Update(struct mpdclient &, unsigned) noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 
@@ -182,9 +182,9 @@ ConnectionsPage::PaintListItem(Window window, unsigned i, [[maybe_unused]] unsig
 }
 
 void
-ConnectionsPage::Paint() const noexcept
+ConnectionsPage::Paint(Window window) const noexcept
 {
-	lw.Paint(*this);
+	lw.Paint(window, *this);
 }
 
 void
@@ -337,9 +337,9 @@ ConnectionsPage::OnAvahiRemoveObject(const std::string &key) noexcept
 
 
 static std::unique_ptr<Page>
-InitConnectionsPage(ScreenManager &screen, const Window window)
+InitConnectionsPage(ScreenManager &screen)
 {
-	return std::make_unique<ConnectionsPage>(screen, window);
+	return std::make_unique<ConnectionsPage>(screen);
 }
 
 const PageMeta connections_page = {

@@ -112,7 +112,7 @@ public:
 	virtual void OnOpen(struct mpdclient &) noexcept {}
 	virtual void OnClose() noexcept;
 	virtual void OnResize(Size size) noexcept = 0;
-	virtual void Paint() const noexcept = 0;
+	virtual void Paint(Window window) const noexcept = 0;
 
 	/**
 	 * Give this object a chance to override painting the status bar.

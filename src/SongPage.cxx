@@ -104,8 +104,8 @@ class SongPage final : public ListPage, ListText {
 	std::vector<std::string> lines;
 
 public:
-	SongPage(ScreenManager &_screen, const Window _window) noexcept
-		:ListPage(_screen, _window),
+	SongPage(ScreenManager &_screen) noexcept
+		:ListPage(_screen),
 		 screen(_screen) {
 		lw.HideCursor();
 	}
@@ -138,7 +138,7 @@ public:
 		ListPage::OnClose();
 	}
 
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	void Update(struct mpdclient &c, unsigned events) noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 	std::string_view GetTitle(std::span<char> buffer) const noexcept override;
@@ -175,7 +175,7 @@ SongPage::GetListItemText(std::span<char>, unsigned idx) const noexcept
 }
 
 static std::unique_ptr<Page>
-screen_song_init(ScreenManager &_screen, const Window window) noexcept
+screen_song_init(ScreenManager &_screen) noexcept
 {
 	for (unsigned i = 0; tag_labels[i].label != nullptr; ++i) {
 		unsigned width = StringWidthMB(my_gettext(tag_labels[i].label));
@@ -192,7 +192,7 @@ screen_song_init(ScreenManager &_screen, const Window window) noexcept
 		}
 	}
 
-	return std::make_unique<SongPage>(_screen, window);
+	return std::make_unique<SongPage>(_screen);
 }
 
 std::string_view
@@ -202,9 +202,9 @@ SongPage::GetTitle(std::span<char>) const noexcept
 }
 
 void
-SongPage::Paint() const noexcept
+SongPage::Paint(Window window) const noexcept
 {
-	lw.Paint(TextListRenderer(*this));
+	lw.Paint(window, TextListRenderer{*this});
 }
 
 void

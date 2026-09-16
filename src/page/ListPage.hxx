@@ -16,8 +16,8 @@ class ListPage : public Page {
 protected:
 	ListWindow lw;
 
-	ListPage(PageContainer &_parent, Window window) noexcept
-		:Page(_parent), lw(window) {}
+	explicit ListPage(PageContainer &_parent) noexcept
+		:Page(_parent) {}
 
 public:
 	unsigned GetWidth() const noexcept {

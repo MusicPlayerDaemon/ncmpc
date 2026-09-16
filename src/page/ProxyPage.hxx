@@ -9,19 +9,13 @@
 #include "config.h"
 
 class ProxyPage : public Page, public PageContainer {
-	const Window window;
-
 	Page *current_page = nullptr;
 
 	bool is_open = false, have_size = false, have_update = false;
 
 public:
-	explicit ProxyPage(PageContainer &_parent, const Window _window) noexcept
-		:Page(_parent), window(_window) {}
-
-	Window GetWindow() const noexcept {
-		return window;
-	}
+	explicit ProxyPage(PageContainer &_parent) noexcept
+		:Page(_parent) {}
 
 	[[nodiscard]]
 	const Page *GetCurrentPage() const noexcept {
@@ -41,7 +35,7 @@ public:
 	void OnOpen(struct mpdclient &c) noexcept override;
 	void OnClose() noexcept override;
 	void OnResize(Size size) noexcept override;
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	void Update(struct mpdclient &c, unsigned events) noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 

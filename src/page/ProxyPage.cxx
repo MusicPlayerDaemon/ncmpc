@@ -59,10 +59,10 @@ ProxyPage::OnResize(Size size) noexcept
 }
 
 void
-ProxyPage::Paint() const noexcept
+ProxyPage::Paint(Window window) const noexcept
 {
 	if (current_page != nullptr)
-		current_page->Paint();
+		current_page->Paint(window);
 	else
 		window.ClearToBottom();
 }

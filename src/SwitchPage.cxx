@@ -26,8 +26,8 @@ class SwitchPage final : public ListPage, ListText {
 	TextListRenderer list_renderer{*this};
 
 public:
-	SwitchPage(ScreenManager &_screen, const Window _window) noexcept
-		:ListPage(_screen, _window), screen(_screen)
+	explicit SwitchPage(ScreenManager &_screen) noexcept
+		:ListPage(_screen), screen(_screen)
 	{
 		lw.SetLength(GetPageCount());
 	}
@@ -38,7 +38,7 @@ public:
 					 unsigned i) const noexcept override;
 
 	/* virtual methods from class Page */
-	void Paint() const noexcept override;
+	void Paint(Window window) const noexcept override;
 	bool OnCommand(struct mpdclient &c, Command cmd) override;
 
 #ifdef HAVE_GETMOUSE
@@ -58,9 +58,9 @@ SwitchPage::GetListItemText(std::span<char>, unsigned i) const noexcept
 }
 
 void
-SwitchPage::Paint() const noexcept
+SwitchPage::Paint(Window window) const noexcept
 {
-	lw.Paint(list_renderer);
+	lw.Paint(window, list_renderer);
 }
 
 bool
@@ -131,9 +131,9 @@ SwitchPage::OnMouse(struct mpdclient &c, Point p, mmask_t bstate)
 #endif // HAVE_GETMOUSE
 
 static std::unique_ptr<Page>
-InitSwitchPage(ScreenManager &screen, const Window window)
+InitSwitchPage(ScreenManager &screen)
 {
-	return std::make_unique<SwitchPage>(screen, window);
+	return std::make_unique<SwitchPage>(screen);
 }
 
 const PageMeta switch_page = {
