@@ -17,9 +17,9 @@ enum class Style : unsigned;
  * scrolling.
  */
 class hscroll {
-	const Window window;
-
 	BasicMarquee basic;
+
+	Window window{Uninitialized{}};
 
 	/**
 	 * The postion on the screen.
@@ -42,8 +42,8 @@ class hscroll {
 
 public:
 	hscroll(EventLoop &event_loop,
-		const Window _window, std::string_view _separator) noexcept
-		:window(_window), basic(_separator),
+		std::string_view _separator) noexcept
+		:basic(_separator),
 		 timer(event_loop, BIND_THIS_METHOD(OnTimer))
 	{
 	}
@@ -69,7 +69,7 @@ public:
 	 * every second with the current window attributes.  Call
 	 * hscroll_clear() to disable it.
 	 */
-	void Set(Point _position, unsigned width, std::string_view text,
+	void Set(Window _window, Point _position, unsigned width, std::string_view text,
 		 Style style, attr_t attr=0) noexcept;
 
 	/**

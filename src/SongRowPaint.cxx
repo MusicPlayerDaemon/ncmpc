@@ -41,7 +41,7 @@ paint_song_row(const Window window, [[maybe_unused]] unsigned y, unsigned width,
 
 	if (hscroll != nullptr && width > 3 &&
 	    StringWidthMB(text) >= width) {
-		    hscroll->Set({0u, y}, width, text,
+		hscroll->Set(window, {0u, y}, width, text,
 			     highlight ? Style::LIST_BOLD : Style::LIST,
 			     selected ? A_REVERSE : 0);
 		hscroll->Paint();

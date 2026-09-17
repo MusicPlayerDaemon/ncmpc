@@ -23,7 +23,7 @@ StatusBar::StatusBar(EventLoop &event_loop,
 	:window(p, {width, 1u}),
 	 message_timer(event_loop, BIND_THIS_METHOD(OnMessageTimer))
 #ifndef NCMPC_MINI
-	, hscroll(event_loop, window, options.scroll_sep)
+	, hscroll(event_loop, options.scroll_sep)
 #endif
 {
 	leaveok(window.w, false);
@@ -147,7 +147,7 @@ StatusBar::UpdateScrollLayout() noexcept
 	const unsigned center_width =
 		StringWidthMB(center_text);
 	if (window_width > 3 && center_width > remaining_width) {
-		hscroll.Set({left_width, 0u}, remaining_width,
+		hscroll.Set(window, {left_width, 0u}, remaining_width,
 			    center_text,
 			    Style::STATUS);
 	} else {

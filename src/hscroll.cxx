@@ -33,9 +33,10 @@ hscroll::OnTimer() noexcept
 }
 
 void
-hscroll::Set(Point _position, unsigned _width, std::string_view _text,
+hscroll::Set(Window _window, Point _position, unsigned _width, std::string_view _text,
 	     Style _style, attr_t _attr) noexcept
 {
+	window = _window;
 	position = _position;
 	style = _style;
 	attr = _attr;
