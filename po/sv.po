@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ncmpc 0.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-01 17:02+0200\n"
-"PO-Revision-Date: 2026-08-21 11:52+0000\n"
+"PO-Revision-Date: 2026-10-07 09:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ncmpc/"
 "translations/sv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.10.1.dev0\n"
 "X-Launchpad-Export-Date: 2010-06-19 15:12+0000\n"
 
 #: src/Bindings.cxx:81 src/Bindings.cxx:89
@@ -115,7 +115,7 @@ msgstr "Hjälp"
 
 #: src/Command.cxx:59
 msgid "Page Switcher"
-msgstr ""
+msgstr "Sidväxlare"
 
 #: src/Command.cxx:61 src/HelpPage.cxx:125
 msgid "Queue screen"
@@ -331,9 +331,8 @@ msgid "Outputs screen"
 msgstr "Utgångar"
 
 #: src/Command.cxx:208
-#, fuzzy
 msgid "Connections"
-msgstr "Ansluter till {}"
+msgstr "Anslutningar"
 
 #: src/Command.cxx:213 src/HelpPage.cxx:191
 msgid "Chat screen"
