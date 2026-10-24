@@ -5,6 +5,7 @@
 
 #include "Point.hxx"
 #include "Size.hxx"
+#include "util/TagStructs.hxx"
 
 #include <curses.h>
 
@@ -17,6 +18,8 @@ enum class Style : unsigned;
  */
 struct Window {
 	WINDOW *w;
+
+	explicit constexpr Window(Uninitialized) noexcept {}
 
 	explicit constexpr Window(WINDOW *_w) noexcept:w(_w) {}
 
