@@ -570,6 +570,27 @@ ParseTableColumn(TableStructure &t, char *s)
 
 #endif
 
+#ifndef ENABLE_COLORS
+
+/**
+ * Print a warning that the configuration file contains color
+ * settings, but color support was disabled at compile time.  The
+ * warning is printed only once.
+ */
+static void
+WarnColorsDisabled() noexcept
+{
+	static bool warned = false;
+	if (warned)
+		return;
+
+	warned = true;
+	fprintf(stderr, "%s\n",
+		_("Warning: color settings are ignored because ncmpc was built without color support"));
+}
+
+#endif
+
 /**
  * Throws on error.
  */
@@ -606,7 +627,10 @@ parse_line(char *line)
 #ifdef ENABLE_COLORS
 		ui_options.enable_colors = str2bool(value);
 #else
-	{}
+	{
+		if (str2bool(value))
+			WarnColorsDisabled();
+	}
 #endif
 	else if (StringIsEqualIgnoreCase(CONF_SCROLL_OFFSET, name))
 		ui_options.scroll_offset = atoi(value);
@@ -618,7 +642,7 @@ parse_line(char *line)
 #ifdef ENABLE_COLORS
 		parse_color(value);
 #else
-	{}
+		WarnColorsDisabled();
 #endif
 	/* wide cursor */
 	else if (StringIsEqualIgnoreCase(CONF_WIDE_CURSOR, name))
@@ -639,7 +663,7 @@ parse_line(char *line)
 #ifdef ENABLE_COLORS
 		parse_color_definition(value);
 #else
-	{}
+		WarnColorsDisabled();
 #endif
 	/* list format string */
 	else if (StringIsEqualIgnoreCase(CONF_LIST_FORMAT, name)) {

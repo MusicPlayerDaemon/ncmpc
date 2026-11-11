@@ -201,6 +201,9 @@ handle_option(int c, const char *arg)
 	case 'c': /* --colors */
 #ifdef ENABLE_COLORS
 		ui_options.enable_colors = true;
+#else
+		fprintf(stderr, "%s\n",
+			_("Warning: --colors is ignored because ncmpc was built without color support"));
 #endif
 		break;
 	case 'C': /* --no-colors */
