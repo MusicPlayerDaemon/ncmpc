@@ -183,6 +183,9 @@ handle_option(int c, const char *arg)
 #ifdef ENABLE_CHAT_SCREEN
 		     " chat-screen"
 #endif
+#ifdef HAVE_AVAHI
+		     " zeroconf"
+#endif
 
 		     "\n");
 #ifndef NCMPC_MINI
