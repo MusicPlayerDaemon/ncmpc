@@ -781,6 +781,12 @@ parse_line(char *line)
 #else
 		options.second_column = str2bool(value);
 #endif
+	else if (StringIsEqualIgnoreCase("enable-zeroconf", name))
+#ifdef HAVE_AVAHI
+		options.enable_zeroconf = str2bool(value);
+#else
+	{}
+#endif
 	else
 		throw FmtRuntimeError("{}: {:?}",
 				      _("Unknown configuration parameter"),

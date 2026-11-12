@@ -75,6 +75,10 @@ struct Options {
 	bool second_column = true;
 #endif
 
+#ifdef HAVE_AVAHI
+	bool enable_zeroconf = true;
+#endif
+
 	CurrentTimeDisplay current_time_display = CurrentTimeDisplay::ELAPSED;
 };
 

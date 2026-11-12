@@ -26,6 +26,9 @@
 #include "util/Exception.hxx"
 #include "util/FNVHash.hxx"
 #include "util/SpanCast.hxx"
+#include "Options.hxx"
+
+#include <optional>
 #endif // HAVE_AVAHI
 
 #include <fmt/format.h>
@@ -44,14 +47,21 @@ class ConnectionsPage final
 	ScreenManager &screen;
 
 #ifdef HAVE_AVAHI
-	Avahi::Client avahi_client{screen.GetEventLoop(), *this};
-	Avahi::ServiceExplorer avahi_explorer{
-		avahi_client,
-		*this,
-		AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC,
-		"_mpd._tcp", nullptr,
-		*this,
+	class AvahiSupport {
+		Avahi::Client avahi_client;
+		Avahi::ServiceExplorer avahi_explorer;
+
+	public:
+		explicit AvahiSupport(ConnectionsPage &page) noexcept
+			:avahi_client(page.screen.GetEventLoop(), page),
+			 avahi_explorer(avahi_client,
+					page,
+					AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC,
+					"_mpd._tcp", nullptr,
+					page) {}
 	};
+
+	std::optional<AvahiSupport> avahi;
 #endif // HAVE_AVAHI
 
 	struct Item {
@@ -97,6 +107,10 @@ public:
 	explicit ConnectionsPage(ScreenManager &_screen) noexcept
 		:ListPage(_screen), screen(_screen)
 	{
+#ifdef HAVE_AVAHI
+		if (options.enable_zeroconf)
+			avahi.emplace(*this);
+#endif
 	}
 
 private:

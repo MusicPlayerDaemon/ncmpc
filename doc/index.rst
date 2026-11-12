@@ -103,6 +103,10 @@ seconds. Specifying a value in the configuration file overrides the
 specified in the configuration file or in the environment, the default
 is 5 seconds.
 
+:command:`enable-zeroconf = yes|no` - Use Zeroconf to obtain a list of
+MPD servers on the local network?  (Requires a ncmpc build with
+``libavahi-client``)
+
 
 Interface
 ^^^^^^^^^

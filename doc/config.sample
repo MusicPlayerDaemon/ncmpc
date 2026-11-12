@@ -15,6 +15,9 @@
 ## Reconnect after NUM seconds of MPD not responding.
 #timeout = 5
 
+## Use Zeroconf to obtain a list of MPD servers?
+#enable-zeroconf = no
+
 ############## Interface ####################
 ## Enable mouse support (if enabled at compile time).
 #enable-mouse = no
