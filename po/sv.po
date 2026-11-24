@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: ncmpc 0.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-17 09:35+0200\n"
-"PO-Revision-Date: 2026-10-07 09:51+0000\n"
-"Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
+"PO-Revision-Date: 2026-11-24 13:21+0000\n"
+"Last-Translator: bittin1ddc447d824349b2 "
+"<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ncmpc/"
 "translations/sv/>\n"
 "Language: sv\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Launchpad-Export-Date: 2010-06-19 15:12+0000\n"
 
 #: src/Bindings.cxx:81 src/Bindings.cxx:89
@@ -957,7 +958,7 @@ msgstr "Filnamn"
 
 #: src/SearchPage.cxx:226
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 #: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:450
 #: src/SearchPage.cxx:520
