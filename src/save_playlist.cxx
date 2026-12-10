@@ -17,8 +17,6 @@
 #include <fmt/format.h>
 #include <mpd/client.h>
 
-#include <stdio.h>
-
 #ifndef NCMPC_MINI
 
 class PlaylistNameCompletion final : public Completion {
