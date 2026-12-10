@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: ncmpc\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-17 09:35+0200\n"
-"PO-Revision-Date: 2026-11-09 10:51+0000\n"
-"Last-Translator: Min Ho Park <parkmino@gmail.com>\n"
+"PO-Revision-Date: 2026-11-30 01:51+0000\n"
+"Last-Translator: Min Ho Park <parkmino@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/ncmpc/"
 "translations/ko/>\n"
 "Language: ko\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Launchpad-Export-Date: 2009-10-19 13:36+0000\n"
 
 #: src/Bindings.cxx:81 src/Bindings.cxx:89
@@ -952,7 +952,7 @@ msgstr "파일이름"
 
 #: src/SearchPage.cxx:226
 msgid "Advanced"
-msgstr ""
+msgstr "고급"
 
 #: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:450
 #: src/SearchPage.cxx:520
