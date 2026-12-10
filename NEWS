@@ -1,5 +1,6 @@
 ncmpc 0.56 - not yet released
 * don't send the password twice
+* fix crash if MPD supports no tags
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

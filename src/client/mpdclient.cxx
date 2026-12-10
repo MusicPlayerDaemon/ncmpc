@@ -260,7 +260,8 @@ SendTagWhitelist(struct mpd_connection *c, const TagMask whitelist) noexcept
 {
 	const auto available_tags = ResetAndObtainTagList(c);
 	if (!available_tags.TestAny())
-		return false;
+		/* error or MPD has no tags */
+		return mpd_connection_get_error(c) == MPD_ERROR_SUCCESS;
 
 	/* enable only the tags supported by MPD (or else the
 	   "tagtypes" request will fail */
