@@ -9,8 +9,6 @@
 #include "ui/ListRenderer.hxx"
 #include "ui/ListText.hxx"
 
-#include <memory>
-
 struct mpdclient;
 struct MpdQueue;
 class ScreenManager;

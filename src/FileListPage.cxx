@@ -21,8 +21,6 @@
 
 #include <mpd/client.h>
 
-#include <string.h>
-
 using std::string_view_literals::operator""sv;
 
 #define BUFSIZE 1024
