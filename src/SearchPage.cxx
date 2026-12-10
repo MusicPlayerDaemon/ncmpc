@@ -20,12 +20,14 @@
 #include "co/Task.hxx"
 #include "util/LocaleString.hxx"
 #include "util/StringCompare.hxx"
+#include "util/StringSplit.hxx"
 #include "util/StringStrip.hxx"
 
 #include <fmt/format.h>
 
 #include <array>
 #include <iterator>
+#include <stdexcept> // for std::invalid_argument
 
 using std::string_view_literals::operator""sv;
 
