@@ -9,7 +9,6 @@
 #include "GlobalBindings.hxx"
 #include "i18n.h"
 #include "ui/Window.hxx"
-#include "util/LocaleString.hxx"
 
 static void
 PaintPageTab(const Window window, Command cmd, std::string_view label, bool selected,
