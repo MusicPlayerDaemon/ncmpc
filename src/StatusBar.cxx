@@ -14,8 +14,6 @@
 
 #include <mpd/client.h>
 
-#include <string.h>
-
 using std::string_view_literals::operator""sv;
 
 StatusBar::StatusBar(EventLoop &event_loop,
