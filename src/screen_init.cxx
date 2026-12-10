@@ -3,7 +3,6 @@
 
 #include "screen.hxx"
 #include "QueuePage.hxx"
-#include "config.h"
 #include "Styles.hxx"
 #include "Options.hxx"
 #include "page/Page.hxx"
