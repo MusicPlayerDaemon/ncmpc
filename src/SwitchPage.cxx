@@ -5,8 +5,6 @@
 #include "AllPages.hxx"
 #include "PageMeta.hxx"
 #include "Command.hxx"
-#include "Bindings.hxx"
-#include "GlobalBindings.hxx"
 #include "config.h"
 #include "i18n.h"
 #include "screen.hxx"
@@ -14,10 +12,6 @@
 #include "ui/ListRenderer.hxx"
 #include "ui/ListText.hxx"
 #include "ui/TextListRenderer.hxx"
-#include "ui/RowPaint.hxx"
-#include "util/LocaleString.hxx"
-
-#include <iterator>
 
 #include <assert.h>
 
