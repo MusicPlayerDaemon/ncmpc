@@ -55,6 +55,9 @@ ReceiveWelcome(SocketDescriptor socket, std::span<char> buffer)
 	if (nbytes < 0)
 		throw MakeSocketError("Failed to receive from MPD");
 
+	if (nbytes == 0)
+		throw SocketClosedPrematurelyError{};
+
 	const std::span<const char> line = buffer.first(nbytes);
 
 	if (std::find(line.begin(), line.end(), '\0') != line.end())

@@ -2,6 +2,7 @@ ncmpc 0.56 - not yet released
 * don't send the password twice
 * fix crash if MPD supports no tags
 * fix missing updates after unknown MPD idle events
+* fix error message if MPD closes the connection immediately
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
