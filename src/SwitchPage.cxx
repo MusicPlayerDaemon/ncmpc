@@ -4,6 +4,7 @@
 #include "SwitchPage.hxx"
 #include "AllPages.hxx"
 #include "PageMeta.hxx"
+#include "Command.hxx"
 #include "Bindings.hxx"
 #include "GlobalBindings.hxx"
 #include "config.h"
