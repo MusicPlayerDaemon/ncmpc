@@ -6,9 +6,7 @@
 #include "config.h"
 #include "gidle.hxx"
 #include "charset.hxx"
-#include "util/ScopeExit.hxx"
 
-#include <fmt/format.h>
 #include <mpd/client.h>
 
 #include <assert.h>
