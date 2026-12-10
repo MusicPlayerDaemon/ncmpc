@@ -55,8 +55,10 @@ KeyDialog::OnKey(Window, int key)
 {
 	if (IsCancelKey(key))
 		Cancel();
-	else
+	else {
+		Hide();
 		SetResult(key);
+	}
 
 	return true;
 }

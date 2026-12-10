@@ -300,6 +300,7 @@ TextInputDialog::OnKey(const Window window, int key)
 		}
 
 		CommitHistory();
+		Hide();
 		SetReady();
 		return true;
 	}
