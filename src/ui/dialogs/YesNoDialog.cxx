@@ -67,7 +67,9 @@ YesNoDialog::OnKey(Window, int key)
 	/* NOTE: if one day a translator decides to use a multi-byte character
 	   for one of the yes/no keys, we'll have to parse it properly */
 
-	key = tolower(key);
+	if (key < 256)
+		key = tolower(key);
+
 	if (key == YES_TRANSLATION[0]) {
 		Hide();
 		SetResult(YesNoResult::YES);
