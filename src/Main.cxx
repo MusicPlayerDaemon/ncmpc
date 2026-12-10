@@ -29,7 +29,6 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <string.h>
 
 #ifdef ENABLE_LOCALE
 #include <locale.h>
