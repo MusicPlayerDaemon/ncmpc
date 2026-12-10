@@ -15,7 +15,6 @@
 #include "ui/ListText.hxx"
 #include "ui/ListRenderer.hxx"
 #include "ui/RowPaint.hxx"
-#include "util/LocaleString.hxx"
 
 #ifdef HAVE_AVAHI
 #include "lib/avahi/Client.hxx"
