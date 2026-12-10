@@ -46,14 +46,21 @@ struct AsyncMpdConnect final : ConnectSocketHandler {
  * call.
  *
  * Throw on error.
+ *
+ * @return nullptr if no data is available yet
  */
 static const char *
 ReceiveWelcome(SocketDescriptor socket, std::span<char> buffer)
 {
 	ssize_t nbytes = socket.ReadNoWait(std::as_writable_bytes(buffer));
 
-	if (nbytes < 0)
-		throw MakeSocketError("Failed to receive from MPD");
+	if (nbytes < 0) {
+		const auto e = GetSocketError();
+		if (IsSocketErrorReceiveWouldBlock(e))
+			return nullptr;
+
+		throw MakeSocketError(e, "Failed to receive from MPD");
+	}
 
 	if (nbytes == 0)
 		throw SocketClosedPrematurelyError{};
@@ -78,6 +85,8 @@ try {
 	char buffer[256];
 
 	const char *welcome = ReceiveWelcome(socket.GetSocket(), buffer);
+	if (welcome == nullptr)
+		return;
 
 	struct mpd_async *async = mpd_async_new(socket.ReleaseSocket().Get());
 	if (async == nullptr)
