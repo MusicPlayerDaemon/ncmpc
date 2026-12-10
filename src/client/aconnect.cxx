@@ -6,15 +6,12 @@
 #include "net/SocketError.hxx"
 #include "net/SocketProtocolError.hxx"
 #include "net/UniqueSocketDescriptor.hxx"
-#include "system/Error.hxx"
 #include "event/SocketEvent.hxx"
 
 #include <mpd/client.h>
 #include <mpd/async.h>
 
 #include <algorithm> // for std::find()
-#include <cstdio>
-#include <cstring>
 
 struct AsyncMpdConnect final : ConnectSocketHandler {
 	AsyncMpdConnectHandler &handler;
