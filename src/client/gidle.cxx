@@ -8,7 +8,6 @@
 #include <mpd/parser.h>
 
 #include <assert.h>
-#include <string.h>
 
 MpdIdleSource::MpdIdleSource(EventLoop &event_loop,
 			     struct mpd_connection &_connection,
