@@ -5,7 +5,6 @@
 #include "ui/RowPaint.hxx"
 #include "ui/Window.hxx"
 #include "util/LocaleString.hxx"
-#include "charset.hxx"
 #include "Styles.hxx"
 
 FormRow::FormRow(std::string_view _label_locale) noexcept
