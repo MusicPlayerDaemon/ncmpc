@@ -15,6 +15,7 @@
 #include <exception>
 #include <utility>
 #include <span>
+#include <string>
 #include <string_view>
 
 enum class Command : unsigned;
