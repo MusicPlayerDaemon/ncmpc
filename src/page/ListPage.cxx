@@ -6,8 +6,6 @@
 #include "co/InvokeTask.hxx"
 #include "i18n.h"
 
-#include <fmt/format.h>
-
 Co::InvokeTask
 ListPage::Jump(ModalDock &modal_dock, const ListText &text) noexcept
 {
