@@ -703,12 +703,12 @@ mpdclient::RunDelete(unsigned pos) noexcept
 		   copy in sync */
 		playlist.version = mpd_status_get_queue_version(new_status);
 
-		/* remove the song from the local playlist */
-		playlist.RemoveIndex(pos);
-
 		/* remove references to the song */
 		if (current_song == &song)
 			current_song = nullptr;
+
+		/* remove the song from the local playlist */
+		playlist.RemoveIndex(pos);
 	}
 
 	return true;
