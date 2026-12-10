@@ -237,7 +237,7 @@ TextInputDialog::InsertByte([[maybe_unused]] const Window window, int key) noexc
 	value.insert(cursor, buffer, length);
 
 #else
-	value.insert(cursor, key);
+	value.insert(cursor, 1, (char)key);
 #endif
 
 	cursor += length;
