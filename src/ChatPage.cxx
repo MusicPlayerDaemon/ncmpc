@@ -16,7 +16,6 @@
 #include <fmt/format.h>
 #include <mpd/idle.h>
 
-#include <string.h>
 #include <stdlib.h>
 
 using std::string_view_literals::operator""sv;
