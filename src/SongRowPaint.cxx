@@ -13,8 +13,6 @@
 
 #include <mpd/client.h>
 
-#include <string.h>
-
 void
 paint_song_row(const Window window, [[maybe_unused]] unsigned y, unsigned width,
 	       bool selected, bool highlight, const struct mpd_song &song,
