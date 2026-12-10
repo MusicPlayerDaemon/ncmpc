@@ -5,7 +5,6 @@
 
 #include <string>
 #include <string_view>
-#include <utility>
 
 /**
  * This class is used to auto-scroll text which does not fit on the
