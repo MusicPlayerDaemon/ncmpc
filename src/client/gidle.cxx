@@ -57,7 +57,7 @@ MpdIdleSource::Feed(char *line) noexcept
 		event.Cancel();
 		io_events = 0;
 
-		InvokeCallback();
+		handler.OnIdle(idle_events);
 		return false;
 
 	case MPD_PARSER_ERROR:
