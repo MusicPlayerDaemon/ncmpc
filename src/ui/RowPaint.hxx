@@ -4,7 +4,6 @@
 #pragma once
 
 #include "Styles.hxx"
-#include "Options.hxx"
 #include "Window.hxx"
 
 /**
