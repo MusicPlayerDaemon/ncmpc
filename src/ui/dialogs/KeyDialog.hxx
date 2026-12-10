@@ -6,7 +6,6 @@
 #include "ModalDialog.hxx"
 #include "co/AwaitableHelper.hxx"
 
-#include <cstdint>
 #include <string_view>
 
 /**
