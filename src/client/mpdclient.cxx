@@ -347,15 +347,6 @@ mpdclient::OnAsyncMpdConnect(struct mpd_connection *_connection) noexcept
 	assert(async_connect != nullptr);
 	async_connect = nullptr;
 
-	const char *password2 =
-		mpd_settings_get_password(&GetSettings());
-	if (password2 != nullptr && !mpd_run_password(_connection, password2)) {
-		handler.OnMpdError(mpd_connection_get_error_message(_connection));
-		mpd_connection_free(_connection);
-		handler.OnMpdConnectFailed();
-		return;
-	}
-
 	OnConnected(_connection);
 }
 
