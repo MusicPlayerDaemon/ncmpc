@@ -5,7 +5,7 @@
 
 #include "mpd/client.h"
 
-#include <string>
+#include <memory>
 
 struct mpd_settings;
 
