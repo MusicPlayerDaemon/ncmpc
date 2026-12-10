@@ -38,8 +38,6 @@
 #include <set>
 #include <string>
 
-#include <string.h>
-
 #define MAX_SONG_LENGTH 512
 
 class QueuePage final : public ListPage, ListRenderer, ListText {
