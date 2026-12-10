@@ -11,7 +11,7 @@
  *
  * @param value in/out: old value and result value
  *
- * @return true no success, false if user has canceled
+ * @return true on success, false if user has canceled
  */
 Co::Task<bool>
 StringEditDialog(ModalDock &dock,
