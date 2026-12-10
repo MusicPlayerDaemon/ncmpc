@@ -108,6 +108,10 @@ MpdIdleSource::OnSocketReady(unsigned flags) noexcept
 		events |= MPD_ASYNC_EVENT_READ;
 	if (flags & SocketEvent::WRITE)
 		events |= MPD_ASYNC_EVENT_WRITE;
+	if (flags & SocketEvent::HANGUP)
+		events |= MPD_ASYNC_EVENT_HUP;
+	if (flags & SocketEvent::ERROR)
+		events |= MPD_ASYNC_EVENT_ERROR;
 
 	if (!mpd_async_io(async, (enum mpd_async_event)events)) {
 		event.Cancel();
