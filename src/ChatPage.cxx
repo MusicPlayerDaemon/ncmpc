@@ -132,7 +132,7 @@ ChatPage::GetPrefix() noexcept
 	if (user == nullptr)
 		user = "nobody";
 
-	prefix = fmt::format("<{}>"sv, user);
+	prefix = fmt::format("<{}> "sv, user);
 	return prefix;
 }
 
