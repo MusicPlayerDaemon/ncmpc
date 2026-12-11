@@ -31,6 +31,7 @@ ncmpc 0.56 - not yet released
 * fix display of unknown or empty song format specifiers
 * fix %shortalbum% with multi-byte characters
 * don't discard pending seek when another command is entered
+* don't try to seek in streams
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

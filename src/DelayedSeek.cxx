@@ -35,6 +35,11 @@ DelayedSeek::Seek(int offset) noexcept
 	if (current_id < 0)
 		return false;
 
+	const unsigned total_time = mpd_status_get_total_time(c.status);
+	if (total_time == 0)
+		/* not seekable, e.g. a stream */
+		return false;
+
 	int new_time;
 	if (current_id == id) {
 		new_time = time;
@@ -46,8 +51,8 @@ DelayedSeek::Seek(int offset) noexcept
 	new_time += offset;
 	if (new_time < 0)
 		new_time = 0;
-	else if ((unsigned)new_time > mpd_status_get_total_time(c.status))
-		new_time = mpd_status_get_total_time(c.status);
+	else if ((unsigned)new_time > total_time)
+		new_time = total_time;
 
 	time = new_time;
 
