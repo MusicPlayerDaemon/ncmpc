@@ -367,7 +367,8 @@ Song Format
 
 Format of song display for status and the list window.  The metadata
 delimiters are: ``%artist%``, ``%albumartist%``, ``%composer%``,
-``%performer%``, ``%title%``, ``%work%``, ``%album%``, ``%shortalbum%``,
+``%performer%``, ``%conductor%``, ``%title%``, ``%work%``, ``%grouping%``,
+``%album%``, ``%shortalbum%``, ``%label%``,
 ``%track%``, ``%disc%``, ``%genre%``, ``%name%``, ``%time%``,
 ``%date%``, ``%file%``, ``%shortfile%``.
 
