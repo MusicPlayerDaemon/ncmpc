@@ -295,19 +295,14 @@ PluginCycle::TryNextPlugin() noexcept
 	assert(pipe_stdout.IsEmpty());
 	assert(pipe_stderr.IsEmpty());
 
-	if (next_plugin >= list.plugins.size()) {
-		/* no plugins left */
-		ScheduleDelayedFail();
-		return;
+	while (next_plugin < list.plugins.size()) {
+		const char *plugin_path = list.plugins[next_plugin++].c_str();
+		if (LaunchPlugin(plugin_path) == 0)
+			return;
 	}
 
-	const char *plugin_path = (const char *)
-		list.plugins[next_plugin++].c_str();
-	if (LaunchPlugin(plugin_path) < 0) {
-		/* system error */
-		ScheduleDelayedFail();
-		return;
-	}
+	/* no plugins left */
+	ScheduleDelayedFail();
 }
 
 static auto
