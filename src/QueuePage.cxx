@@ -108,7 +108,8 @@ public:
 	void OnResize(Size size) noexcept override {
 		ListPage::OnResize(size);
 #ifndef NCMPC_MINI
-		table_layout.Calculate(size.width);
+		if (!song_table_structure.columns.empty())
+			table_layout.Calculate(size.width);
 #endif
 	}
 

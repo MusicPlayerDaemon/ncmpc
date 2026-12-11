@@ -5,15 +5,14 @@
 #include "TableStructure.hxx"
 
 #include <algorithm> // for std::fill()
+#include <cassert>
 
 #include <math.h>
 
 void
 TableLayout::Calculate(unsigned screen_width) noexcept
 {
-	if (structure.columns.empty())
-		/* shouldn't happen */
-		return;
+	assert(!structure.columns.empty());
 
 	std::fill(columns.begin(), columns.end(), TableColumnLayout{});
 
