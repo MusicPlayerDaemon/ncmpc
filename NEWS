@@ -37,6 +37,7 @@ ncmpc 0.56 - not yet released
 * fix paging of the completion list
 * complete paths in directories which were not completed before
 * text input: fix Alt keys inserting garbage and backspace over invalid bytes
+* distinguish Alt keys from non-ASCII characters
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

@@ -42,7 +42,7 @@ ParseKeyName(const char *s) noexcept
 	} else if (auto alt = StringAfterPrefixIgnoreCase(s, "alt-")) {
 		int ch = *alt++;
 		if (ch >= 0x40 && ch < 0x80)
-			return std::make_pair(0xc0 | (ch - 0x40), alt);
+			return std::make_pair(AltKey(ch), alt);
 
 		return std::make_pair(-1, s);
 	} else {
@@ -65,19 +65,17 @@ GetKeyName(int key) noexcept
 		return buf;
 	}
 
-	const char *name = keyname(key);
-	if (name != nullptr) {
-		if (name[0] == '^' && name[1] != 0 && name[2] == 0) {
-			/* translate "^X" to "Ctrl-X" */
-			snprintf(buf, sizeof(buf), "Ctrl-%c", name[1]);
-			return buf;
-		}
+	if (const int ch = key - AltKey(0);
+	    IsAltKey(key) && ch >= 0x40 && ch < 0x7f) {
+		snprintf(buf, sizeof(buf), "Alt-%c", ch);
+		return buf;
+	}
 
-		if (name[0] == 'M' && name[1] == '-' && name[2] != 0 && name[3] == 0) {
-			/* translate "M-X" to "Alt-X" */
-			snprintf(buf, sizeof(buf), "Alt-%c", name[2]);
-			return buf;
-		}
+	const char *name = keyname(key);
+	if (name != nullptr && name[0] == '^' && name[1] != 0 && name[2] == 0) {
+		/* translate "^X" to "Ctrl-X" */
+		snprintf(buf, sizeof(buf), "Ctrl-%c", name[1]);
+		return buf;
 	}
 
 	if (key < 256 && IsAlphaNumericASCII(char(key)))
@@ -135,6 +133,12 @@ GetLocalizedKeyName(int key) noexcept
 		return buf;
 	}
 
+	if (const int ch = key - AltKey(0);
+	    IsAltKey(key) && ch > 0x20 && ch < 0x7f) {
+		snprintf(buf, sizeof(buf), _("Alt-%c"), ch);
+		return buf;
+	}
+
 	const char *name = keyname(key);
 	if (name == nullptr) {
 		snprintf(buf, sizeof(buf), "0x%03X", key);
@@ -144,12 +148,6 @@ GetLocalizedKeyName(int key) noexcept
 	if (name[0] == '^' && name[1] != 0 && name[2] == 0) {
 		/* translate "^X" to "Ctrl-X" */
 		snprintf(buf, sizeof(buf), _("Ctrl-%c"), name[1]);
-		return buf;
-	}
-
-	if (name[0] == 'M' && name[1] == '-' && name[2] != 0 && name[3] == 0) {
-		/* translate "M-X" to "Alt-X" */
-		snprintf(buf, sizeof(buf), _("Alt-%c"), name[2]);
 		return buf;
 	}
 

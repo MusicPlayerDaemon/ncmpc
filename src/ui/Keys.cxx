@@ -32,9 +32,9 @@ InitKeys() noexcept
 	   default (tested with ncurses 6.1 on Linux) */
 
 	char buffer[] = {033, 0, 0};
-	for (int i = 0x81; i <= 0xff; ++i) {
-		buffer[1] = i & 0x7f;
-		define_key(buffer, i);
+	for (int ch = 1; ch < 0x80; ++ch) {
+		buffer[1] = ch;
+		define_key(buffer, AltKey(ch));
 	}
 
 	key_control_up = GetKeyCode("kUP5");

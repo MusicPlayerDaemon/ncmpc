@@ -16,6 +16,22 @@ enum : int {
 	KEY_BACKSPACE3 = 0x7f,
 };
 
+/**
+ * The key code for "Alt" (i.e. ESC) followed by the specified
+ * ASCII character; see InitKeys().
+ */
+constexpr int
+AltKey(int ch) noexcept
+{
+	return 0xe000 + ch;
+}
+
+constexpr bool
+IsAltKey(int key) noexcept
+{
+	return key >= AltKey(0) && key < AltKey(0x80);
+}
+
 #ifdef NCURSES_VERSION
 
 /**

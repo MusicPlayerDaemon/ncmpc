@@ -236,7 +236,7 @@ TextInputDialog::InsertByte([[maybe_unused]] const Window window, int key) noexc
 	}
 
 	if (std::mbstate_t mb{}; std::mbrlen(buffer, length, &mb) != length)
-		/* incomplete or invalid, e.g. an Alt key */
+		/* incomplete or invalid */
 		return;
 
 	value.insert(cursor, buffer, length);
