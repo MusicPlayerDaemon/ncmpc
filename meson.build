@@ -237,7 +237,16 @@ else
   curses_color = curses_enhanced or cc.has_header_symbol('curses.h', 'COLOR_PAIR', dependencies: curses_dep)
 endif
 conf.set('HAVE_CURSES_ENHANCED', curses_enhanced)
-conf.set('HAVE_CURSES_WIDECHAR', curses == 'ncursesw' or curses == 'pdcurses')
+
+if curses == 'pdcurses'
+  curses_widechar = true
+else
+  curses_widechar = cc.get_define('NCURSES_WIDECHAR',
+                                  prefix: '#include <curses.h>',
+                                  dependencies: curses_dep,
+                                  args: common_cppflags) == '1'
+endif
+conf.set('HAVE_CURSES_WIDECHAR', curses_widechar)
 
 enable_mouse = get_option('mouse')
 if enable_mouse.disabled()
