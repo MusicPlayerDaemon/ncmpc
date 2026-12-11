@@ -26,6 +26,81 @@ project(
 cc = meson.get_compiler('cpp')
 compiler = cc
 
+common_cppflags = [
+  # for getaddrinfo() and sigaction() with glibc
+  '-D_GNU_SOURCE',
+]
+
+test_global_common_flags = [
+  '-fvisibility=hidden',
+]
+
+test_common_flags = [
+  '-Wcast-qual',
+  '-Wcast-align',
+  '-Wdouble-promotion',
+  '-Wmissing-declarations',
+  '-Wmissing-format-attribute',
+  '-Wmissing-noreturn',
+  '-Wredundant-decls',
+  '-Wshadow',
+  '-Wundef',
+  '-Wvla',
+  '-Wwrite-strings',
+
+  # clang specific warning options:
+  '-Wunreachable-code-aggressive',
+  '-Wused-but-marked-unused',
+]
+
+test_global_cxxflags = test_global_common_flags + [
+]
+
+test_cxxflags = test_common_flags + [
+  '-fno-threadsafe-statics',
+  '-fmerge-all-constants',
+
+  '-Wcomma-subscript',
+  '-Wextra-semi',
+  '-Wmismatched-tags',
+  '-Woverloaded-virtual',
+  '-Wsign-promo',
+  '-Wvolatile',
+  '-Wvirtual-inheritance',
+
+  '-Wno-missing-field-initializers',
+
+  # a vtable without a dtor is just fine
+  '-Wno-non-virtual-dtor',
+
+  # the only warnings we got from this are from formatted error
+  # messages, and their truncation is harmless
+  '-Wno-format-truncation',
+
+  # clang specific warning options:
+  '-Wcomma',
+  '-Wheader-hygiene',
+  '-Winconsistent-missing-destructor-override',
+]
+
+test_ldflags = [
+]
+
+if get_option('buildtype') != 'debug'
+  test_global_cxxflags += [
+    '-ffunction-sections',
+    '-fdata-sections',
+  ]
+  test_ldflags += [
+    '-Wl,--gc-sections',
+  ]
+endif
+
+add_global_arguments(common_cppflags, language: 'cpp')
+add_global_arguments(cc.get_supported_arguments(test_global_cxxflags), language: 'cpp')
+add_project_arguments(cc.get_supported_arguments(test_cxxflags), language: 'cpp')
+add_project_link_arguments(cc.get_supported_link_arguments(test_ldflags), language: 'cpp')
+
 conf = configuration_data()
 conf.set_quoted('PACKAGE', meson.project_name())
 conf.set_quoted('VERSION', meson.project_version())
@@ -151,81 +226,6 @@ lirc_dep = dependency('lirc', required: get_option('lirc'))
 conf.set('ENABLE_LIRC', lirc_dep.found())
 
 conf.set('ENABLE_COLORS', curses_color and get_option('colors'))
-
-common_cppflags = [
-  # for getaddrinfo() and sigaction() with glibc
-  '-D_GNU_SOURCE',
-]
-
-test_global_common_flags = [
-  '-fvisibility=hidden',
-]
-
-test_common_flags = [
-  '-Wcast-qual',
-  '-Wcast-align',
-  '-Wdouble-promotion',
-  '-Wmissing-declarations',
-  '-Wmissing-format-attribute',
-  '-Wmissing-noreturn',
-  '-Wredundant-decls',
-  '-Wshadow',
-  '-Wundef',
-  '-Wvla',
-  '-Wwrite-strings',
-
-  # clang specific warning options:
-  '-Wunreachable-code-aggressive',
-  '-Wused-but-marked-unused',
-]
-
-test_global_cxxflags = test_global_common_flags + [
-]
-
-test_cxxflags = test_common_flags + [
-  '-fno-threadsafe-statics',
-  '-fmerge-all-constants',
-
-  '-Wcomma-subscript',
-  '-Wextra-semi',
-  '-Wmismatched-tags',
-  '-Woverloaded-virtual',
-  '-Wsign-promo',
-  '-Wvolatile',
-  '-Wvirtual-inheritance',
-
-  '-Wno-missing-field-initializers',
-
-  # a vtable without a dtor is just fine
-  '-Wno-non-virtual-dtor',
-
-  # the only warnings we got from this are from formatted error
-  # messages, and their truncation is harmless
-  '-Wno-format-truncation',
-
-  # clang specific warning options:
-  '-Wcomma',
-  '-Wheader-hygiene',
-  '-Winconsistent-missing-destructor-override',
-]
-
-test_ldflags = [
-]
-
-if get_option('buildtype') != 'debug'
-  test_global_cxxflags += [
-    '-ffunction-sections',
-    '-fdata-sections',
-  ]
-  test_ldflags += [
-    '-Wl,--gc-sections',
-  ]
-endif
-
-add_global_arguments(common_cppflags, language: 'cpp')
-add_global_arguments(cc.get_supported_arguments(test_global_cxxflags), language: 'cpp')
-add_project_arguments(cc.get_supported_arguments(test_cxxflags), language: 'cpp')
-add_project_link_arguments(cc.get_supported_link_arguments(test_ldflags), language: 'cpp')
 
 is_linux = host_machine.system() == 'linux'
 is_windows = host_machine.system() == 'windows'
