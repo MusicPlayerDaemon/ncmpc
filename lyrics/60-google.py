@@ -37,7 +37,7 @@ for artist in artists:
     artist = artist.replace(" ", "+")
     title = title.replace(" ", "+")
     r = requests.get(
-        f"{base_url}/search?q={artist}+{title}+lyrics",
+        f"{base_url}search?q={artist}+{title}+lyrics",
         headers={
             "authority": "www.google.com",
             # doesn't seem to work without this
