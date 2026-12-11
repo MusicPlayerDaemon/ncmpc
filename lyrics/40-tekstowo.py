@@ -42,7 +42,7 @@ for artist in artists:
     matches = [
         x
         for x in results
-        if re.search(title, normalize_parameter(x.text).split(" - ")[1])
+        if title in normalize_parameter(x.text).partition(" - ")[2]
     ]
     if not matches:
         continue
