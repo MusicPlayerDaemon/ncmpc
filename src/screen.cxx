@@ -457,10 +457,11 @@ ScreenManager::ShowModalDialog(ModalDialog &m) noexcept
 	assert(&m != modal);
 
 	status_bar.ClearMessage();
-	status_bar.SuspendScroll();
 
 	CancelModalDialog();
 	assert(modal == nullptr);
+
+	status_bar.SuspendScroll();
 
 	modal = &m;
 

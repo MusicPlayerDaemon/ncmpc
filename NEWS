@@ -22,6 +22,7 @@ ncmpc 0.56 - not yet released
 * fix attributes for "browser-directory" and "browser-playlist" colors
 * fix hardware cursor position in the queue table
 * reject unknown "song-table-column" attributes
+* fix status bar scroller overwriting a dialog which replaced another one
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
