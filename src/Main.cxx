@@ -259,7 +259,12 @@ try {
 	/* care about sorting order etc */
 	setlocale(LC_COLLATE,"");
 	/* charset */
+#ifdef _WIN32
+	/* PDCursesMod is built with PDC_FORCE_UTF8 */
+	setlocale(LC_CTYPE, ".UTF8");
+#else
 	setlocale(LC_CTYPE,"");
+#endif
 	/* initialize charset conversions */
 	charset_init();
 

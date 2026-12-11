@@ -13,6 +13,7 @@
 #endif
 
 #ifdef ENABLE_LOCALE
+#ifndef _WIN32
 #include <langinfo.h>
 
 static bool noconvert = true;
@@ -26,12 +27,15 @@ IsUTF8(const char *charset) noexcept
 	return StringIsEqualIgnoreCase(charset, "utf-8") ||
 		StringIsEqualIgnoreCase(charset, "utf8");
 }
+#endif
 
 void
 charset_init() noexcept
 {
+#ifndef _WIN32
 	const char *charset = nl_langinfo(CODESET);
 	noconvert = charset == nullptr || IsUTF8(charset);
+#endif
 }
 #endif
 
