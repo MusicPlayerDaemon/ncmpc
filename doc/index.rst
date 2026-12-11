@@ -129,7 +129,8 @@ cycle through when using the commands :command:`screen-next` (bound to
 choices, if enabled at compile time, are:
 
  ``help``, ``playlist``, ``browse``, ``library``, ``search``,
- ``lyrics``, ``outputs``, ``chat``, ``song``, ``keydef``
+ ``lyrics``, ``outputs``, ``connections``, ``chat``, ``song``,
+ ``keydef``, ``playlist_editor``
 
 The default is ``playlist browse``, i.e. the "Tab" key cycles only
 between those two pages.
