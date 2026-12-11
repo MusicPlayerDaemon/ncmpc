@@ -137,10 +137,6 @@ between those two pages.
 :command:`library-page-tags = TAG1 TAG2 ...` - A list of tags to group
 the library page.  The default is ``artist album``.
 
-:command:`search-mode = MODE` - Default search mode for the search
-screen. MODE must be one of title, artist, album, filename, and
-artist+title, or an integer index (0 for title, 1 for artist etc.).
-
 :command:`auto-center = yes|no` - Enable/disable auto center
 mode. When auto center mode is enabled ncmpc centers the current track
 in the playlist window.
@@ -222,9 +218,6 @@ songs on the status line.
 
 :command:`status-message-time = TIME` - The time, in seconds, for
 which status messages will be displayed.
-
-:command:`display-time = yes|no` - Display the time in the status bar
-when idle.
 
 :command:`timedisplay-type = elapsed|remaining|none` - Sets whether to
 display remaining or elapsed time in the status window.  Default is

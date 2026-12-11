@@ -30,11 +30,6 @@
 ## names: playlist browse help library search song keydef lyrics outputs chat
 #screen-list = playlist browse
 
-## Default search mode for the search screen. The mode is an
-## integer index, with  0  for title, 1 for artist, 2 for album,
-## 3 for filename, and 4 for artist+title.
-#search-mode = 0
-
 ## Auto center (center the playing track in the playlist)
 #auto-center = no
 
