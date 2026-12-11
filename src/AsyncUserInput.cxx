@@ -25,10 +25,9 @@ translate_key(int key) noexcept
 	return GetGlobalKeyBindings().FindKey(key);
 }
 
-void
-AsyncUserInput::OnSocketReady(unsigned) noexcept
+inline void
+AsyncUserInput::OnKey(int key) noexcept
 {
-	int key = wgetch(&w);
 	if (ignore_key(key))
 		return;
 
@@ -61,6 +60,12 @@ AsyncUserInput::OnSocketReady(unsigned) noexcept
 
 	if (Command cmd = translate_key(key); cmd != Command::NONE)
 		handler.OnCommand(cmd);
+}
+
+void
+AsyncUserInput::OnSocketReady(unsigned) noexcept
+{
+	OnKey(wgetch(&w));
 }
 
 AsyncUserInput::AsyncUserInput(EventLoop &event_loop, WINDOW &_w,

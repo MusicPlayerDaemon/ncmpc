@@ -24,6 +24,7 @@ public:
 	void InjectKey(int key) noexcept;
 
 private:
+	void OnKey(int key) noexcept;
 	void OnSocketReady(unsigned flags) noexcept;
 };
 
