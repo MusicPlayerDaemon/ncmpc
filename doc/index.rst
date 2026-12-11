@@ -54,7 +54,11 @@ Options
 
  Enable mouse.
 
-.. option:: --host=HOST
+.. option:: -M, --no-mouse
+
+ Disable mouse.
+
+.. option:: -h, --host=HOST
 
  The MPD host to connect to.
 
