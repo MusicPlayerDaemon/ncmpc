@@ -23,6 +23,7 @@ src/TabBar.cxx
 src/TagListPage.cxx
 src/TitleBar.cxx
 src/ui/dialogs/YesNoDialog.cxx
+src/i18n.h
 src/page/FindSupport.cxx
 src/page/ListPage.cxx
 src/player_command.cxx
