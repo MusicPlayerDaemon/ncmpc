@@ -56,7 +56,7 @@ TabBar::Paint(const Window window, const PageMeta &current_page_meta,
 			else if (key == '0')
 				n_pages.back() = &page;
 			else if (key >= KEY_F(1) && key <= KEY_F(10))
-				n_pages[key - KEY_F(1)] = &page;
+				f_pages[key - KEY_F(1)] = &page;
 		}
 	}
 
