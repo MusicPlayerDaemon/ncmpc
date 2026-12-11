@@ -41,6 +41,12 @@ IsAltKey(int key) noexcept
 extern int key_control_up, key_control_down, key_control_left, key_control_right;
 extern int key_control_delete;
 
+/**
+ * The key code of Ctrl-Backspace if it is different from Backspace
+ * (or 0).
+ */
+extern int key_control_backspace;
+
 #endif // NCURSES_VERSION
 
 constexpr bool

@@ -298,6 +298,11 @@ TextInputDialog::OnKey(const Window window, int key)
 {
 	const bool was_selected = std::exchange(selected, false);
 
+#ifdef NCURSES_VERSION
+	if (key_control_backspace != 0 && key == key_control_backspace)
+		key = KEY_CTL('W');
+#endif
+
 	if (key == KEY_RETURN || key == KEY_LINEFEED) {
 		if (fragile) {
 			Cancel();

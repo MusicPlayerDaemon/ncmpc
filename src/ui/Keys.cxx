@@ -2,10 +2,11 @@
 // Copyright The Music Player Daemon Project
 
 #include "Keys.hxx"
+#include "util/StringAPI.hxx"
 
 #ifdef NCURSES_VERSION
 int key_control_up, key_control_down, key_control_left, key_control_right;
-int key_control_delete;
+int key_control_delete, key_control_backspace;
 
 /**
  * Wrapper for key_defined(tigetstr()).
@@ -42,6 +43,12 @@ InitKeys() noexcept
 	key_control_left = GetKeyCode("kLFT5");
 	key_control_right = GetKeyCode("kRIT5");
 	key_control_delete = GetKeyCode("kDC5");
+
+	/* if Backspace sends DEL, then Ctrl-Backspace sends ^H */
+	if (const char *kbs = tigetstr(const_cast<char *>("kbs"));
+	    kbs != nullptr && kbs != reinterpret_cast<char *>(-1) &&
+	    StringIsEqual(kbs, "\177") && erasechar() == '\177')
+		key_control_backspace = KEY_BACKSPACE2;
 
 #endif // NCURSES_VERSION
 }
