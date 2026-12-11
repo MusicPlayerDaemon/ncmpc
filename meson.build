@@ -1,7 +1,7 @@
 project(
   'ncmpc',
   'cpp',
-  version: '0.56',
+  version: '0.57',
   meson_version: '>= 1.2',
   default_options: [
     'cpp_std=c++23',

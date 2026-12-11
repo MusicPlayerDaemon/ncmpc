@@ -1,3 +1,5 @@
+ncmpc 0.57 - not yet released
+
 ncmpc 0.56 - (2026-12-11)
 * don't send the password twice
 * fix crash if MPD supports no tags
