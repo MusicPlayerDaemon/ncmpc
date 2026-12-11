@@ -2,7 +2,7 @@
 // Copyright The Music Player Daemon Project
 
 /*
- * Basic libnucrses initialization.
+ * Basic libncurses initialization.
  */
 
 #ifndef NCU_H
