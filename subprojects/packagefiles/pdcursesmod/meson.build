@@ -72,7 +72,7 @@ pdcurses = static_library(
 
 pdcurses_dep = declare_dependency(
   compile_args: pdc_args,
-  include_directories: inc,
+  include_directories: include_directories('.', is_system: true),
   link_with: pdcurses,
   dependencies: cc.find_library('winmm'),
 )
