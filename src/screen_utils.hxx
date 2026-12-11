@@ -7,7 +7,17 @@
 
 struct Window;
 
+/**
+ * Remembers which page of a completion list was displayed.
+ */
+struct CompletionListState {
+	Completion::Range range;
+	std::size_t length = 0;
+	unsigned offset;
+};
+
 void
 screen_display_completion_list(Window window,
 			       std::string_view prefix,
-			       Completion::Range range) noexcept;
+			       Completion::Range range,
+			       CompletionListState &state) noexcept;

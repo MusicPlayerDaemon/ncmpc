@@ -243,6 +243,7 @@ class DatabaseCompletion final : public Completion {
 	ScreenManager &screen;
 	struct mpdclient &c;
 	std::set<std::string, std::less<>> dir_list;
+	CompletionListState list_state;
 
 public:
 	DatabaseCompletion(ScreenManager &_screen,
@@ -274,7 +275,8 @@ DatabaseCompletion::Post(std::string_view line, Range range) noexcept
 {
 	if (range.begin() != range.end() &&
 	    std::next(range.begin()) != range.end())
-		screen_display_completion_list(screen.main_window, line, range);
+		screen_display_completion_list(screen.main_window, line, range,
+					       list_state);
 
 	if (line.ends_with('/')) {
 		/* add directory content to list */

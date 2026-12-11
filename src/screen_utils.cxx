@@ -12,11 +12,9 @@ using std::string_view_literals::operator""sv;
 void
 screen_display_completion_list(const Window window,
 			       std::string_view prefix,
-			       Completion::Range range) noexcept
+			       Completion::Range range,
+			       CompletionListState &state) noexcept
 {
-	static Completion::Range prev_range;
-	static size_t prev_length = 0;
-	static unsigned offset = 0;
 	const unsigned height = window.GetHeight();
 
 	if (!prefix.ends_with('/')) {
@@ -32,19 +30,19 @@ screen_display_completion_list(const Window window,
 	}
 
 	size_t length = std::distance(range.begin(), range.end());
-	if (range == prev_range && length == prev_length) {
-		offset += height;
-		if (offset >= length)
-			offset = 0;
+	if (length == state.length && range == state.range) {
+		state.offset += height;
+		if (state.offset >= length)
+			state.offset = 0;
 	} else {
-		prev_range = range;
-		prev_length = length;
-		offset = 0;
+		state.range = range;
+		state.length = length;
+		state.offset = 0;
 	}
 
 	SelectStyle(window, Style::LIST);
 
-	auto i = std::next(range.begin(), offset);
+	auto i = std::next(range.begin(), state.offset);
 	for (unsigned y = 0; y < height; ++i) {
 		window.MoveCursor({0u, y});
 		if (i == range.end())
