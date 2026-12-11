@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ncmpc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-17 09:35+0200\n"
+"POT-Creation-Date: 2026-12-11 18:10+0100\n"
 "PO-Revision-Date: 2026-09-01 09:51+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/ncmpc/"
@@ -21,15 +21,15 @@ msgstr ""
 msgid "Key {:?} assigned to {:?} and {:?}"
 msgstr "מקש {:?} מוקצה ל {:?} ול־{:?}"
 
-#: src/ChatPage.cxx:58 src/ChatPage.cxx:183
+#: src/ChatPage.cxx:57 src/ChatPage.cxx:182
 msgid "Chat"
 msgstr "צ׳אט"
 
-#: src/ChatPage.cxx:152
+#: src/ChatPage.cxx:151
 msgid "Your message"
 msgstr "ההודעה שלך"
 
-#: src/ChatPage.cxx:162
+#: src/ChatPage.cxx:161
 msgid "Message could not be sent"
 msgstr "לא ניתן לשלוח את ההודעה"
 
@@ -109,7 +109,7 @@ msgstr "בחר בשיר שכרגע מנגן"
 msgid "Help screen"
 msgstr "מסך עזרה"
 
-#: src/Command.cxx:59
+#: src/Command.cxx:59 src/SwitchPage.cxx:44 src/SwitchPage.cxx:136
 msgid "Page Switcher"
 msgstr "בורר עמודים"
 
@@ -209,165 +209,169 @@ msgstr "התחל עדכון בסיס הנתונים המוזיקלי"
 msgid "Save queue"
 msgstr "שמירת תור"
 
-#: src/Command.cxx:112 src/HelpPage.cxx:162
+#: src/Command.cxx:112 src/HelpPage.cxx:163
 msgid "Append song to queue"
 msgstr "הוספת שיר לתור"
 
-#: src/Command.cxx:115
+#: src/Command.cxx:114
+msgid "Insert song after the current song"
+msgstr ""
+
+#: src/Command.cxx:117
 msgid "Go to root directory"
 msgstr "לך לתיקיה שורש"
 
-#: src/Command.cxx:117
+#: src/Command.cxx:119
 msgid "Go to parent directory"
 msgstr "לך לתיקיה עליונה"
 
-#: src/Command.cxx:120
+#: src/Command.cxx:122
 msgid "Locate song in browser"
 msgstr "מצא שיר בדפדפן"
 
-#: src/Command.cxx:124
+#: src/Command.cxx:126
 msgid "Move item up"
 msgstr "הזז למעלה"
 
-#: src/Command.cxx:126
+#: src/Command.cxx:128
 msgid "Move item down"
 msgstr "הזז למטה"
 
-#: src/Command.cxx:128
+#: src/Command.cxx:130
 msgid "Refresh screen"
 msgstr "רענן מסך"
 
 #. translators: toggle between wrapping and non-wrapping
 #. search
-#: src/Command.cxx:135
+#: src/Command.cxx:137
 msgid "Toggle find mode"
 msgstr "הפעל מצב חיפוש"
 
 #. translators: the auto center mode always centers the song
 #. currently being played
-#: src/Command.cxx:139
+#: src/Command.cxx:141
 msgid "Toggle auto center mode"
 msgstr "הפעל מירכוז אוטומטי"
 
-#: src/Command.cxx:144
+#: src/Command.cxx:146
 msgid "Next screen"
 msgstr "מסך הבא"
 
-#: src/Command.cxx:146
+#: src/Command.cxx:148
 msgid "Previous screen"
 msgstr "מסך קודם"
 
-#: src/Command.cxx:148
+#: src/Command.cxx:150
 msgid "Swap to most recent screen"
 msgstr "החלף למסך אחרון"
 
-#: src/Command.cxx:153
+#: src/Command.cxx:155
 msgid "Forward find"
 msgstr "מצא קדימה"
 
-#: src/Command.cxx:155
+#: src/Command.cxx:157
 msgid "Forward find next"
 msgstr "מצא קדימה הבא"
 
-#: src/Command.cxx:157
+#: src/Command.cxx:159
 msgid "Backward find"
 msgstr "מצא אחורה"
 
-#: src/Command.cxx:159
+#: src/Command.cxx:161
 msgid "Backward find previous"
 msgstr "מצא אחורה הבא"
 
 #. translators: this queries the user for a string
 #. * and jumps directly (while the user is typing)
 #. * to the entry which begins with this string
-#: src/Command.cxx:164
+#: src/Command.cxx:166
 msgid "Jump to"
 msgstr "קפוץ ל"
 
-#: src/Command.cxx:170
+#: src/Command.cxx:172
 msgid "Library page"
 msgstr "עמוד ספריה"
 
-#: src/Command.cxx:174 src/HelpPage.cxx:157
+#: src/Command.cxx:176 src/HelpPage.cxx:158
 msgid "Search screen"
 msgstr "חפש במסך"
 
-#: src/Command.cxx:176
+#: src/Command.cxx:178
 msgid "Change search mode"
 msgstr "שנה תצורת מסך"
 
-#: src/Command.cxx:180
+#: src/Command.cxx:182
 msgid "Playlist editor"
 msgstr "עורך רשימות נגינה"
 
-#: src/Command.cxx:184
+#: src/Command.cxx:186
 msgid "View the selected and the currently playing song"
 msgstr "הראה את השיר הנבחר והמנגן"
 
-#: src/Command.cxx:188 src/HelpPage.cxx:169
+#: src/Command.cxx:190 src/HelpPage.cxx:170
 msgid "Lyrics screen"
 msgstr "מסך מילות השיר"
 
 #. translators: interrupt the current background action,
 #. e.g. stop loading lyrics from the internet
-#: src/Command.cxx:192
+#: src/Command.cxx:194
 msgid "Interrupt action"
 msgstr "הפסק פעולה"
 
-#: src/Command.cxx:194
+#: src/Command.cxx:196
 msgid "Update Lyrics"
 msgstr "רענן מילים לשיר"
 
-#: src/Command.cxx:198
+#: src/Command.cxx:200
 msgid "Edit the current item"
 msgstr "עריכת הפריט הנוכחי"
 
-#: src/Command.cxx:203 src/HelpPage.cxx:184
+#: src/Command.cxx:205 src/HelpPage.cxx:185
 msgid "Outputs screen"
 msgstr "מסך הפלט"
 
-#: src/Command.cxx:208
+#: src/Command.cxx:210 src/ConnectionsPage.cxx:134 src/ConnectionsPage.cxx:360
 msgid "Connections"
 msgstr "חיבורים"
 
-#: src/Command.cxx:213 src/HelpPage.cxx:191
+#: src/Command.cxx:215 src/HelpPage.cxx:192
 msgid "Chat screen"
 msgstr "מסך צ׳אט"
 
-#: src/ConfigParser.cxx:110
+#: src/ConfigParser.cxx:109
 msgid "Word expected"
 msgstr "מילה צפויה"
 
-#: src/ConfigParser.cxx:154
+#: src/ConfigParser.cxx:153
 msgid "Whitespace expected"
 msgstr "אמור להיות רווח"
 
-#: src/ConfigParser.cxx:168
+#: src/ConfigParser.cxx:167
 msgid "Quoted value expected"
 msgstr "אמור להיות ערך במירכאות"
 
-#: src/ConfigParser.cxx:177
+#: src/ConfigParser.cxx:176
 msgid "Closing quote missing"
 msgstr "חסר מירכאות סוגרות"
 
-#: src/ConfigParser.cxx:195
+#: src/ConfigParser.cxx:194
 msgid "Syntax error"
 msgstr "שגיאת תחביר"
 
-#: src/ConfigParser.cxx:215
+#: src/ConfigParser.cxx:214
 msgid "Malformed hotkey definition"
 msgstr "הגדרת המקשים החמים שגויה"
 
 #. the hotkey configuration line
 #. is incomplete
-#: src/ConfigParser.cxx:234
+#: src/ConfigParser.cxx:233
 msgid "Incomplete hotkey configuration"
 msgstr "הגדרת המקשים החמים חסרה"
 
 #. the hotkey configuration
 #. contains an unknown
 #. command
-#: src/ConfigParser.cxx:248
+#: src/ConfigParser.cxx:247
 msgid "Unknown command"
 msgstr "פקודה לא ידועה"
 
@@ -378,29 +382,29 @@ msgstr "פקודה לא ידועה"
 #. the configuration file
 #. contained an invalid
 #. setting
-#: src/ConfigParser.cxx:285
+#: src/ConfigParser.cxx:284
 msgid "Bad time display type"
 msgstr "תצוגת זמן שגויה"
 
 #. an equals sign '=' was expected while parsing a
 #. configuration file line
-#: src/ConfigParser.cxx:299 src/ConfigParser.cxx:589
+#: src/ConfigParser.cxx:298 src/ConfigParser.cxx:613
 msgid "Missing '='"
 msgstr "חסר '='"
 
-#: src/ConfigParser.cxx:348
+#: src/ConfigParser.cxx:347
 msgid "Bad color name"
 msgstr "צבע שגוי"
 
-#: src/ConfigParser.cxx:357
+#: src/ConfigParser.cxx:356
 msgid "Incomplete color definition"
 msgstr "הגדרת צבעים חסרה"
 
-#: src/ConfigParser.cxx:363 src/time/Parser.cxx:56
+#: src/ConfigParser.cxx:362 src/time/Parser.cxx:56
 msgid "Invalid number"
 msgstr "מספר לא תקין"
 
-#: src/ConfigParser.cxx:370
+#: src/ConfigParser.cxx:369
 msgid "Malformed color definition"
 msgstr "הגדרת צבעים שגויה"
 
@@ -432,7 +436,18 @@ msgstr "רוחב העמודות שגוי"
 msgid "Invalid column fraction width"
 msgstr "רוחב עמודות בשבר עשרוני שגוי"
 
-#: src/ConfigParser.cxx:762
+#: src/ConfigParser.cxx:555
+#, fuzzy
+msgid "Unknown column attribute"
+msgstr "שדה הצבע אינו מוכר"
+
+#: src/ConfigParser.cxx:592
+msgid ""
+"Warning: color settings are ignored because ncmpc was built without color "
+"support"
+msgstr ""
+
+#: src/ConfigParser.cxx:795
 msgid "Unknown configuration parameter"
 msgstr "פרמטר קונפיג לא ידוע"
 
@@ -471,13 +486,13 @@ msgstr "רשימת שירים נמחקה"
 msgid "Browse"
 msgstr "דפדף"
 
-#: src/FileListPage.cxx:106
+#: src/FileListPage.cxx:104
 #, c++-format
 msgid "Loading playlist '{}'"
 msgstr "רשימת הנגינה ‚{}’ נטענת"
 
-#: src/FileListPage.cxx:147 src/FileListPage.cxx:248 src/FileListPage.cxx:268
-#: src/TagListPage.cxx:187
+#: src/FileListPage.cxx:145 src/FileListPage.cxx:246 src/FileListPage.cxx:266
+#: src/TagListPage.cxx:186
 #, c++-format
 msgid "Adding '{}' to queue"
 msgstr "‚{}’ נוסף לרשימת הנגינה"
@@ -502,158 +517,158 @@ msgstr "מרכז"
 msgid "Enter directory/Select and play song"
 msgstr "הכנס תיקיה/בחר ונגן שיר"
 
-#: src/HelpPage.cxx:149
+#: src/HelpPage.cxx:150
 msgid "Delete playlist"
 msgstr "מחק רשימת שירים"
 
-#: src/HelpPage.cxx:159
+#: src/HelpPage.cxx:160
 msgid "New search"
 msgstr "חיפוש חדש"
 
-#: src/HelpPage.cxx:160
+#: src/HelpPage.cxx:161
 msgid "Select and play"
 msgstr "בחר ונגן"
 
-#: src/HelpPage.cxx:171
+#: src/HelpPage.cxx:172
 msgid "View Lyrics"
 msgstr "הצג מילים לשיר"
 
-#: src/HelpPage.cxx:172
+#: src/HelpPage.cxx:173
 msgid "(Re)load lyrics"
 msgstr "הטען מחדש מילים לשיר"
 
 #. to translators: this hotkey aborts the retrieval of lyrics
 #. from the server
-#: src/HelpPage.cxx:175
+#: src/HelpPage.cxx:176
 msgid "Interrupt retrieval"
 msgstr "שליפת המידע הופסקה"
 
-#: src/HelpPage.cxx:176
+#: src/HelpPage.cxx:177
 msgid "Download lyrics for currently playing song"
 msgstr "הורד מילים לשיר המנגן כרגע"
 
-#: src/HelpPage.cxx:177
+#: src/HelpPage.cxx:178
 msgid "Add or edit lyrics"
 msgstr "עריכת או הוספת מילות שיר"
 
-#: src/HelpPage.cxx:178
+#: src/HelpPage.cxx:179
 msgid "Save lyrics"
 msgstr "שמור מילים לשיר"
 
-#: src/HelpPage.cxx:179
+#: src/HelpPage.cxx:180
 msgid "Delete saved lyrics"
 msgstr "מחיקת מילות שירים שמורות"
 
-#: src/HelpPage.cxx:186
+#: src/HelpPage.cxx:187
 msgid "Enable/disable output"
 msgstr "הפעלת/השבתת פלט"
 
-#: src/HelpPage.cxx:193
+#: src/HelpPage.cxx:194
 msgid "Write a message"
 msgstr "כתיבת הודעה"
 
-#: src/HelpPage.cxx:198
+#: src/HelpPage.cxx:199
 msgid "Keydef screen"
 msgstr "מסך שוני מקשים"
 
-#: src/HelpPage.cxx:200
+#: src/HelpPage.cxx:201
 msgid "Edit keydefs for selected command"
 msgstr "ערוך שוני מקשים לפקודות שונות"
 
-#: src/HelpPage.cxx:201
+#: src/HelpPage.cxx:202
 msgid "Remove selected keydef"
 msgstr "הסר שוני מקשים"
 
-#: src/HelpPage.cxx:202
+#: src/HelpPage.cxx:203
 msgid "Add a keydef"
 msgstr "הוספת שוני מקשים"
 
-#: src/HelpPage.cxx:203
+#: src/HelpPage.cxx:204
 msgid "Go up a level"
 msgstr "עלה רמה אחת"
 
-#: src/HelpPage.cxx:204
+#: src/HelpPage.cxx:205
 msgid "Apply and save changes"
 msgstr "ישם ושמור שינויים"
 
-#: src/HelpPage.cxx:233 src/HelpPage.cxx:330
+#: src/HelpPage.cxx:234 src/HelpPage.cxx:331
 msgid "Help"
 msgstr "עזרה"
 
-#: src/KeyDefPage.cxx:165
+#: src/KeyDefPage.cxx:164
 msgid "Deleted"
 msgstr "נמחק"
 
-#: src/KeyDefPage.cxx:176
+#: src/KeyDefPage.cxx:175
 #, c++-format
 msgid "Enter new key for {}"
 msgstr "הכנס מקש חדש ל {}"
 
-#: src/KeyDefPage.cxx:181
+#: src/KeyDefPage.cxx:180
 msgid "Aborted"
 msgstr "בוטל"
 
-#: src/KeyDefPage.cxx:186
+#: src/KeyDefPage.cxx:185
 msgid "Ctrl-Space can't be used"
 msgstr "אי אפשר להשתמש ב־Ctrl-רווח"
 
-#: src/KeyDefPage.cxx:192
+#: src/KeyDefPage.cxx:191
 #, c++-format
 msgid "Error: key {} is already used for {}"
 msgstr "שגיאה: המקש {} כבר קיים ל {}"
 
-#: src/KeyDefPage.cxx:202
+#: src/KeyDefPage.cxx:201
 #, c++-format
 msgid "Assigned {} to {}"
 msgstr "הוקצה {} אל {}"
 
-#: src/KeyDefPage.cxx:229 src/KeyDefPage.cxx:246
+#: src/KeyDefPage.cxx:228 src/KeyDefPage.cxx:245
 msgid "Add new key"
 msgstr "הוסף מקש חדש"
 
-#: src/KeyDefPage.cxx:276
+#: src/KeyDefPage.cxx:275
 #, c++-format
 msgid "Edit keys for {}"
 msgstr "ערוך את המקש ל {}"
 
-#: src/KeyDefPage.cxx:429
+#: src/KeyDefPage.cxx:428
 msgid "You have new key bindings"
 msgstr "יש תצורת מקשים חדשה"
 
-#: src/KeyDefPage.cxx:431
+#: src/KeyDefPage.cxx:430
 msgid "Keybindings unchanged."
 msgstr "תצורת מקשים לא שונתה."
 
-#: src/KeyDefPage.cxx:441
+#: src/KeyDefPage.cxx:440
 msgid "Unable to write configuration"
 msgstr "לא ניתן לכתוב את ההגדרות"
 
-#: src/KeyDefPage.cxx:450 src/KeyDefPage.cxx:459
+#: src/KeyDefPage.cxx:449 src/KeyDefPage.cxx:458
 msgid "Error"
 msgstr "שגיאה"
 
-#: src/KeyDefPage.cxx:457
+#: src/KeyDefPage.cxx:456
 #, c++-format
 msgid "Wrote {}"
 msgstr "נכתב {}"
 
-#: src/KeyDefPage.cxx:469 src/KeyDefPage.cxx:508
+#: src/KeyDefPage.cxx:468 src/KeyDefPage.cxx:507
 msgid "Apply key bindings"
 msgstr "ישם תצורת מקשים"
 
-#: src/KeyDefPage.cxx:471 src/KeyDefPage.cxx:513
+#: src/KeyDefPage.cxx:470 src/KeyDefPage.cxx:512
 msgid "Apply & Save key bindings"
 msgstr "ישם ושמור תצורת מקשים"
 
-#: src/KeyDefPage.cxx:542
+#: src/KeyDefPage.cxx:541
 msgid "Edit key bindings"
 msgstr "ערוך את תצורת המקשים"
 
-#: src/KeyDefPage.cxx:622
+#: src/KeyDefPage.cxx:621
 msgid "Note: Did you forget to 'Apply' your changes?"
 msgstr "אזהרה: שכחת ‚להחיל’ את השינויים?"
 
-#: src/KeyDefPage.cxx:672
+#: src/KeyDefPage.cxx:671
 msgid "Keys"
 msgstr "מקשים"
 
@@ -737,23 +752,23 @@ msgstr "Ctrl-%c"
 msgid "Alt-%c"
 msgstr "Alt-%c"
 
-#: src/LibraryPage.cxx:33
+#: src/LibraryPage.cxx:31
 msgid "Artists"
 msgstr "אומנים"
 
-#: src/LibraryPage.cxx:36
+#: src/LibraryPage.cxx:34
 msgid "Albums"
 msgstr "אלבומים"
 
-#: src/LibraryPage.cxx:139
+#: src/LibraryPage.cxx:134
 msgid "All"
 msgstr "הכול"
 
-#: src/LibraryPage.cxx:215
+#: src/LibraryPage.cxx:209
 msgid "Songs"
 msgstr "שירים"
 
-#: src/LibraryPage.cxx:341
+#: src/LibraryPage.cxx:335
 msgid "Library"
 msgstr "ספרייה"
 
@@ -808,23 +823,28 @@ msgstr "מילות השירים נמחקו"
 msgid "No saved lyrics"
 msgstr "אין מילות שירים שנשמרו"
 
-#: src/Main.cxx:100
+#: src/Main.cxx:99
 #, c++-format
 msgid "Connecting to {}"
 msgstr "מתבצעת התחברות אל {}"
 
-#: src/Main.cxx:118
+#: src/Main.cxx:117
 #, c++-format
 msgid "Error: MPD version {} is too old ({} needed)"
 msgstr "שגיאה: גרסת ה־MPD‏ {} ישנה מדי (צריך {})"
 
 #. To translators: these credits are shown
 #. when ncmpc is started with "--version"
-#: src/Options.cxx:195 src/Options.cxx:198
+#: src/Options.cxx:198 src/Options.cxx:201
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
 "  zeltak https://launchpad.net/~zeltak"
+
+#: src/Options.cxx:209
+msgid ""
+"Warning: --colors is ignored because ncmpc was built without color support"
+msgstr ""
 
 #: src/OutputsPage.cxx:140
 #, c++-format
@@ -857,20 +877,20 @@ msgstr "מחיצה"
 msgid "Create new partition"
 msgstr "יצירת מחיצה חדשה"
 
-#: src/QueuePage.cxx:305
+#: src/QueuePage.cxx:304
 msgid "Add"
 msgstr "הוסף"
 
-#: src/QueuePage.cxx:369 src/QueuePage.cxx:661
+#: src/QueuePage.cxx:368 src/QueuePage.cxx:660
 msgid "Queue"
 msgstr "תור"
 
-#: src/QueuePage.cxx:371
+#: src/QueuePage.cxx:370
 #, c++-format
 msgid "Queue on {}"
 msgstr "תור על {}"
 
-#: src/QueuePage.cxx:613 src/player_command.cxx:70
+#: src/QueuePage.cxx:612 src/player_command.cxx:70
 msgid "Shuffled queue"
 msgstr "תור מעורבב"
 
@@ -952,8 +972,8 @@ msgstr "שם קובץ"
 msgid "Advanced"
 msgstr ""
 
-#: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:450
-#: src/SearchPage.cxx:520
+#: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:449
+#: src/SearchPage.cxx:519
 msgid "Search"
 msgstr "חיפוש"
 
@@ -1049,44 +1069,44 @@ msgstr "זמן נגינה בסיס נתונים"
 msgid "Song viewer"
 msgstr "הצגת השיר"
 
-#: src/SongPage.cxx:358
+#: src/SongPage.cxx:361
 msgid "MPD statistics"
 msgstr "סטטיסטיקה MPD"
 
-#: src/SongPage.cxx:433
+#: src/SongPage.cxx:436
 msgid "Selected song"
 msgstr "בחר שיר"
 
-#: src/SongPage.cxx:443
+#: src/SongPage.cxx:446
 msgid "Currently playing song"
 msgstr "שיר עכשווי"
 
-#: src/SongPage.cxx:450
+#: src/SongPage.cxx:453
 #, c++-format
 msgid "{} kbps"
 msgstr "{} kbps"
 
-#: src/SongPage.cxx:498
+#: src/SongPage.cxx:501
 msgid "Song"
 msgstr "שיר"
 
-#: src/StatusBar.cxx:175
+#: src/StatusBar.cxx:177
 msgid "Playing:"
 msgstr "מנגן:"
 
-#: src/StatusBar.cxx:179
+#: src/StatusBar.cxx:181
 msgid "[Paused]"
 msgstr "[הפסקה]"
 
-#: src/Styles.cxx:260 src/Styles.cxx:316
+#: src/Styles.cxx:260 src/Styles.cxx:325
 msgid "Unknown color"
 msgstr "צבע לא ידוע"
 
-#: src/Styles.cxx:326
+#: src/Styles.cxx:335
 msgid "Unknown color field"
 msgstr "שדה הצבע אינו מוכר"
 
-#: src/Styles.cxx:359
+#: src/Styles.cxx:368
 msgid "Terminal lacks color capabilities"
 msgstr "למסוף אין תמיכה בצבעים"
 
@@ -1097,6 +1117,14 @@ msgstr "ווליום"
 #: src/TitleBar.cxx:85
 msgid "n/a"
 msgstr "n/a"
+
+#: src/i18n.h:27
+msgid "y"
+msgstr "כן"
+
+#: src/i18n.h:28
+msgid "n"
+msgstr "לא"
 
 #: src/page/FindSupport.cxx:17
 msgid "Find"
@@ -1111,7 +1139,7 @@ msgstr "חיפוש לאחור"
 msgid "Unable to find '{}'"
 msgstr "לא ניתן למצוא את '{}'"
 
-#: src/page/ListPage.cxx:17
+#: src/page/ListPage.cxx:14
 msgid "Jump"
 msgstr "קפיצה"
 
@@ -1119,17 +1147,17 @@ msgstr "קפיצה"
 msgid "Cleared queue"
 msgstr "התור התפנה"
 
-#: src/save_playlist.cxx:74
+#: src/save_playlist.cxx:72
 msgid "Save queue as"
 msgstr "שמירת התור בשם"
 
-#: src/save_playlist.cxx:96
+#: src/save_playlist.cxx:94
 #, c++-format
 msgid "Replace {:?}?"
 msgstr "להחליף את {:?}?"
 
 #. success
-#: src/save_playlist.cxx:121
+#: src/save_playlist.cxx:119
 #, c++-format
 msgid "Saved {}"
 msgstr "שמירת {}"
@@ -1250,12 +1278,6 @@ msgstr "סיומת לא מוכרת"
 
 #~ msgid "All tracks"
 #~ msgstr "כל השירים"
-
-#~ msgid "y"
-#~ msgstr "כן"
-
-#~ msgid "n"
-#~ msgstr "לא"
 
 #~ msgid "Range selection disabled"
 #~ msgstr "טווח בחירה מאושר"

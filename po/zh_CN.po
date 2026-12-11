@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ncmpc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-17 09:35+0200\n"
+"POT-Creation-Date: 2026-12-11 18:10+0100\n"
 "PO-Revision-Date: 2021-01-19 16:32+0000\n"
 "Last-Translator: Lilian Wang <li330wang@gmail.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -25,15 +25,15 @@ msgstr ""
 msgid "Key {:?} assigned to {:?} and {:?}"
 msgstr "按键 {:?} 分配给 {:?} 和 {:?}"
 
-#: src/ChatPage.cxx:58 src/ChatPage.cxx:183
+#: src/ChatPage.cxx:57 src/ChatPage.cxx:182
 msgid "Chat"
 msgstr "对话"
 
-#: src/ChatPage.cxx:152
+#: src/ChatPage.cxx:151
 msgid "Your message"
 msgstr "你的消息"
 
-#: src/ChatPage.cxx:162
+#: src/ChatPage.cxx:161
 msgid "Message could not be sent"
 msgstr "消息无法发出"
 
@@ -113,7 +113,7 @@ msgstr "选择当前播放曲目"
 msgid "Help screen"
 msgstr "帮助页面"
 
-#: src/Command.cxx:59
+#: src/Command.cxx:59 src/SwitchPage.cxx:44 src/SwitchPage.cxx:136
 msgid "Page Switcher"
 msgstr ""
 
@@ -213,169 +213,173 @@ msgstr "更新此数据库"
 msgid "Save queue"
 msgstr "保存播放列表"
 
-#: src/Command.cxx:112 src/HelpPage.cxx:162
+#: src/Command.cxx:112 src/HelpPage.cxx:163
 msgid "Append song to queue"
 msgstr "添加到播放列表"
 
-#: src/Command.cxx:115
+#: src/Command.cxx:114
+msgid "Insert song after the current song"
+msgstr ""
+
+#: src/Command.cxx:117
 msgid "Go to root directory"
 msgstr "进入根目录"
 
-#: src/Command.cxx:117
+#: src/Command.cxx:119
 msgid "Go to parent directory"
 msgstr "进入父目录"
 
-#: src/Command.cxx:120
+#: src/Command.cxx:122
 msgid "Locate song in browser"
 msgstr "定位到音乐所在目录"
 
-#: src/Command.cxx:124
+#: src/Command.cxx:126
 msgid "Move item up"
 msgstr "上移"
 
-#: src/Command.cxx:126
+#: src/Command.cxx:128
 msgid "Move item down"
 msgstr "下移"
 
-#: src/Command.cxx:128
+#: src/Command.cxx:130
 msgid "Refresh screen"
 msgstr "刷新页面"
 
 #. translators: toggle between wrapping and non-wrapping
 #. search
-#: src/Command.cxx:135
+#: src/Command.cxx:137
 msgid "Toggle find mode"
 msgstr "切换查找模式"
 
 #. translators: the auto center mode always centers the song
 #. currently being played
-#: src/Command.cxx:139
+#: src/Command.cxx:141
 msgid "Toggle auto center mode"
 msgstr "切换自动居中模式"
 
-#: src/Command.cxx:144
+#: src/Command.cxx:146
 msgid "Next screen"
 msgstr "下一页面"
 
-#: src/Command.cxx:146
+#: src/Command.cxx:148
 msgid "Previous screen"
 msgstr "上一页面"
 
-#: src/Command.cxx:148
+#: src/Command.cxx:150
 msgid "Swap to most recent screen"
 msgstr "切换到最近一个页面"
 
-#: src/Command.cxx:153
+#: src/Command.cxx:155
 msgid "Forward find"
 msgstr "前向查找"
 
-#: src/Command.cxx:155
+#: src/Command.cxx:157
 msgid "Forward find next"
 msgstr "查找下一个"
 
-#: src/Command.cxx:157
+#: src/Command.cxx:159
 msgid "Backward find"
 msgstr "后向查找"
 
-#: src/Command.cxx:159
+#: src/Command.cxx:161
 msgid "Backward find previous"
 msgstr "查找前一个"
 
 #. translators: this queries the user for a string
 #. * and jumps directly (while the user is typing)
 #. * to the entry which begins with this string
-#: src/Command.cxx:164
+#: src/Command.cxx:166
 msgid "Jump to"
 msgstr "跳转到"
 
-#: src/Command.cxx:170
+#: src/Command.cxx:172
 msgid "Library page"
 msgstr "曲库页面"
 
-#: src/Command.cxx:174 src/HelpPage.cxx:157
+#: src/Command.cxx:176 src/HelpPage.cxx:158
 msgid "Search screen"
 msgstr "查找页面"
 
-#: src/Command.cxx:176
+#: src/Command.cxx:178
 msgid "Change search mode"
 msgstr "更改搜索模式"
 
-#: src/Command.cxx:180
+#: src/Command.cxx:182
 #, fuzzy
 msgid "Playlist editor"
 msgstr "播放列表已删除"
 
-#: src/Command.cxx:184
+#: src/Command.cxx:186
 msgid "View the selected and the currently playing song"
 msgstr "查看所选和当前播放的歌曲"
 
-#: src/Command.cxx:188 src/HelpPage.cxx:169
+#: src/Command.cxx:190 src/HelpPage.cxx:170
 msgid "Lyrics screen"
 msgstr "歌词页面"
 
 #. translators: interrupt the current background action,
 #. e.g. stop loading lyrics from the internet
-#: src/Command.cxx:192
+#: src/Command.cxx:194
 msgid "Interrupt action"
 msgstr "中断后台操作"
 
-#: src/Command.cxx:194
+#: src/Command.cxx:196
 msgid "Update Lyrics"
 msgstr "更新歌词"
 
-#: src/Command.cxx:198
+#: src/Command.cxx:200
 msgid "Edit the current item"
 msgstr "编辑当前条目"
 
-#: src/Command.cxx:203 src/HelpPage.cxx:184
+#: src/Command.cxx:205 src/HelpPage.cxx:185
 msgid "Outputs screen"
 msgstr "输出页面"
 
-#: src/Command.cxx:208
+#: src/Command.cxx:210 src/ConnectionsPage.cxx:134 src/ConnectionsPage.cxx:360
 #, fuzzy
 msgid "Connections"
 msgstr "连接到服务器 {}"
 
-#: src/Command.cxx:213 src/HelpPage.cxx:191
+#: src/Command.cxx:215 src/HelpPage.cxx:192
 msgid "Chat screen"
 msgstr "对话页面"
 
-#: src/ConfigParser.cxx:110
+#: src/ConfigParser.cxx:109
 msgid "Word expected"
 msgstr "建议字符"
 
-#: src/ConfigParser.cxx:154
+#: src/ConfigParser.cxx:153
 #, fuzzy
 msgid "Whitespace expected"
 msgstr "建议字符"
 
-#: src/ConfigParser.cxx:168
+#: src/ConfigParser.cxx:167
 #, fuzzy
 msgid "Quoted value expected"
 msgstr "建议字符"
 
-#: src/ConfigParser.cxx:177
+#: src/ConfigParser.cxx:176
 msgid "Closing quote missing"
 msgstr ""
 
-#: src/ConfigParser.cxx:195
+#: src/ConfigParser.cxx:194
 msgid "Syntax error"
 msgstr ""
 
-#: src/ConfigParser.cxx:215
+#: src/ConfigParser.cxx:214
 msgid "Malformed hotkey definition"
 msgstr "不正确的快捷键定义"
 
 #. the hotkey configuration line
 #. is incomplete
-#: src/ConfigParser.cxx:234
+#: src/ConfigParser.cxx:233
 msgid "Incomplete hotkey configuration"
 msgstr "不完整的快捷键配置"
 
 #. the hotkey configuration
 #. contains an unknown
 #. command
-#: src/ConfigParser.cxx:248
+#: src/ConfigParser.cxx:247
 msgid "Unknown command"
 msgstr "未知命令"
 
@@ -386,29 +390,29 @@ msgstr "未知命令"
 #. the configuration file
 #. contained an invalid
 #. setting
-#: src/ConfigParser.cxx:285
+#: src/ConfigParser.cxx:284
 msgid "Bad time display type"
 msgstr "错误的时间显示类型"
 
 #. an equals sign '=' was expected while parsing a
 #. configuration file line
-#: src/ConfigParser.cxx:299 src/ConfigParser.cxx:589
+#: src/ConfigParser.cxx:298 src/ConfigParser.cxx:613
 msgid "Missing '='"
 msgstr "缺少 '='"
 
-#: src/ConfigParser.cxx:348
+#: src/ConfigParser.cxx:347
 msgid "Bad color name"
 msgstr "错误的颜色名"
 
-#: src/ConfigParser.cxx:357
+#: src/ConfigParser.cxx:356
 msgid "Incomplete color definition"
 msgstr "不完整的颜色定义"
 
-#: src/ConfigParser.cxx:363 src/time/Parser.cxx:56
+#: src/ConfigParser.cxx:362 src/time/Parser.cxx:56
 msgid "Invalid number"
 msgstr "无效的数字"
 
-#: src/ConfigParser.cxx:370
+#: src/ConfigParser.cxx:369
 msgid "Malformed color definition"
 msgstr "不正确的颜色定义"
 
@@ -440,7 +444,18 @@ msgstr ""
 msgid "Invalid column fraction width"
 msgstr ""
 
-#: src/ConfigParser.cxx:762
+#: src/ConfigParser.cxx:555
+#, fuzzy
+msgid "Unknown column attribute"
+msgstr "未知的颜色块"
+
+#: src/ConfigParser.cxx:592
+msgid ""
+"Warning: color settings are ignored because ncmpc was built without color "
+"support"
+msgstr ""
+
+#: src/ConfigParser.cxx:795
 msgid "Unknown configuration parameter"
 msgstr "未知的配置参数"
 
@@ -480,13 +495,13 @@ msgstr "播放列表已删除"
 msgid "Browse"
 msgstr "目录"
 
-#: src/FileListPage.cxx:106
+#: src/FileListPage.cxx:104
 #, c++-format
 msgid "Loading playlist '{}'"
 msgstr "加载播放列表 {}"
 
-#: src/FileListPage.cxx:147 src/FileListPage.cxx:248 src/FileListPage.cxx:268
-#: src/TagListPage.cxx:187
+#: src/FileListPage.cxx:145 src/FileListPage.cxx:246 src/FileListPage.cxx:266
+#: src/TagListPage.cxx:186
 #, c++-format
 msgid "Adding '{}' to queue"
 msgstr "添加 '{}' 到播放列表"
@@ -511,158 +526,158 @@ msgstr "当前播放项居中显示"
 msgid "Enter directory/Select and play song"
 msgstr "进入选中目录/播放选中歌曲"
 
-#: src/HelpPage.cxx:149
+#: src/HelpPage.cxx:150
 msgid "Delete playlist"
 msgstr "删除播放列表"
 
-#: src/HelpPage.cxx:159
+#: src/HelpPage.cxx:160
 msgid "New search"
 msgstr "新的查找"
 
-#: src/HelpPage.cxx:160
+#: src/HelpPage.cxx:161
 msgid "Select and play"
 msgstr "选中并播放"
 
-#: src/HelpPage.cxx:171
+#: src/HelpPage.cxx:172
 msgid "View Lyrics"
 msgstr "查看歌词"
 
-#: src/HelpPage.cxx:172
+#: src/HelpPage.cxx:173
 msgid "(Re)load lyrics"
 msgstr "(重新)加载歌词"
 
 #. to translators: this hotkey aborts the retrieval of lyrics
 #. from the server
-#: src/HelpPage.cxx:175
+#: src/HelpPage.cxx:176
 msgid "Interrupt retrieval"
 msgstr "中断歌词下载"
 
-#: src/HelpPage.cxx:176
+#: src/HelpPage.cxx:177
 msgid "Download lyrics for currently playing song"
 msgstr "为当前曲目下载歌词"
 
-#: src/HelpPage.cxx:177
+#: src/HelpPage.cxx:178
 msgid "Add or edit lyrics"
 msgstr "添加或编辑歌词"
 
-#: src/HelpPage.cxx:178
+#: src/HelpPage.cxx:179
 msgid "Save lyrics"
 msgstr "保存歌词"
 
-#: src/HelpPage.cxx:179
+#: src/HelpPage.cxx:180
 msgid "Delete saved lyrics"
 msgstr "删除已保存歌词"
 
-#: src/HelpPage.cxx:186
+#: src/HelpPage.cxx:187
 msgid "Enable/disable output"
 msgstr "启用/禁用音频输出"
 
-#: src/HelpPage.cxx:193
+#: src/HelpPage.cxx:194
 msgid "Write a message"
 msgstr "写消息"
 
-#: src/HelpPage.cxx:198
+#: src/HelpPage.cxx:199
 msgid "Keydef screen"
 msgstr "键定义页面"
 
-#: src/HelpPage.cxx:200
+#: src/HelpPage.cxx:201
 msgid "Edit keydefs for selected command"
 msgstr "为选择的命令定义快捷键"
 
-#: src/HelpPage.cxx:201
+#: src/HelpPage.cxx:202
 msgid "Remove selected keydef"
 msgstr "去除选择的快捷键设定"
 
-#: src/HelpPage.cxx:202
+#: src/HelpPage.cxx:203
 msgid "Add a keydef"
 msgstr "添加新的快捷键"
 
-#: src/HelpPage.cxx:203
+#: src/HelpPage.cxx:204
 msgid "Go up a level"
 msgstr "上一级"
 
-#: src/HelpPage.cxx:204
+#: src/HelpPage.cxx:205
 msgid "Apply and save changes"
 msgstr "应用并保存更改"
 
-#: src/HelpPage.cxx:233 src/HelpPage.cxx:330
+#: src/HelpPage.cxx:234 src/HelpPage.cxx:331
 msgid "Help"
 msgstr "帮助"
 
-#: src/KeyDefPage.cxx:165
+#: src/KeyDefPage.cxx:164
 msgid "Deleted"
 msgstr "已删除"
 
-#: src/KeyDefPage.cxx:176
+#: src/KeyDefPage.cxx:175
 #, c++-format
 msgid "Enter new key for {}"
 msgstr "为 {} 输入新的按键"
 
-#: src/KeyDefPage.cxx:181
+#: src/KeyDefPage.cxx:180
 msgid "Aborted"
 msgstr "已放弃"
 
-#: src/KeyDefPage.cxx:186
+#: src/KeyDefPage.cxx:185
 msgid "Ctrl-Space can't be used"
 msgstr "Ctrl-空格键无法使用"
 
-#: src/KeyDefPage.cxx:192
+#: src/KeyDefPage.cxx:191
 #, c++-format
 msgid "Error: key {} is already used for {}"
 msgstr "错误：{} 键已经绑定到 {}"
 
-#: src/KeyDefPage.cxx:202
+#: src/KeyDefPage.cxx:201
 #, c++-format
 msgid "Assigned {} to {}"
 msgstr "分配 {} 到 {}"
 
-#: src/KeyDefPage.cxx:229 src/KeyDefPage.cxx:246
+#: src/KeyDefPage.cxx:228 src/KeyDefPage.cxx:245
 msgid "Add new key"
 msgstr "添加新的键"
 
-#: src/KeyDefPage.cxx:276
+#: src/KeyDefPage.cxx:275
 #, c++-format
 msgid "Edit keys for {}"
 msgstr "为 {} 编辑快捷键"
 
-#: src/KeyDefPage.cxx:429
+#: src/KeyDefPage.cxx:428
 msgid "You have new key bindings"
 msgstr "你有新绑定的快捷键"
 
-#: src/KeyDefPage.cxx:431
+#: src/KeyDefPage.cxx:430
 msgid "Keybindings unchanged."
 msgstr "取消快捷键变更."
 
-#: src/KeyDefPage.cxx:441
+#: src/KeyDefPage.cxx:440
 msgid "Unable to write configuration"
 msgstr "无法保存配置"
 
-#: src/KeyDefPage.cxx:450 src/KeyDefPage.cxx:459
+#: src/KeyDefPage.cxx:449 src/KeyDefPage.cxx:458
 msgid "Error"
 msgstr "错误"
 
-#: src/KeyDefPage.cxx:457
+#: src/KeyDefPage.cxx:456
 #, c++-format
 msgid "Wrote {}"
 msgstr "写入 {}"
 
-#: src/KeyDefPage.cxx:469 src/KeyDefPage.cxx:508
+#: src/KeyDefPage.cxx:468 src/KeyDefPage.cxx:507
 msgid "Apply key bindings"
 msgstr "应用快捷键设置"
 
-#: src/KeyDefPage.cxx:471 src/KeyDefPage.cxx:513
+#: src/KeyDefPage.cxx:470 src/KeyDefPage.cxx:512
 msgid "Apply & Save key bindings"
 msgstr "应用并保存快捷键设置"
 
-#: src/KeyDefPage.cxx:542
+#: src/KeyDefPage.cxx:541
 msgid "Edit key bindings"
 msgstr "编辑快捷键设置"
 
-#: src/KeyDefPage.cxx:622
+#: src/KeyDefPage.cxx:621
 msgid "Note: Did you forget to 'Apply' your changes?"
 msgstr "提示: 你忘记了保存你的设置?"
 
-#: src/KeyDefPage.cxx:672
+#: src/KeyDefPage.cxx:671
 msgid "Keys"
 msgstr "快捷键"
 
@@ -746,23 +761,23 @@ msgstr "Ctrl-%c"
 msgid "Alt-%c"
 msgstr "Alt-%c"
 
-#: src/LibraryPage.cxx:33
+#: src/LibraryPage.cxx:31
 msgid "Artists"
 msgstr "艺术家"
 
-#: src/LibraryPage.cxx:36
+#: src/LibraryPage.cxx:34
 msgid "Albums"
 msgstr "专辑"
 
-#: src/LibraryPage.cxx:139
+#: src/LibraryPage.cxx:134
 msgid "All"
 msgstr "全部"
 
-#: src/LibraryPage.cxx:215
+#: src/LibraryPage.cxx:209
 msgid "Songs"
 msgstr "歌曲"
 
-#: src/LibraryPage.cxx:341
+#: src/LibraryPage.cxx:335
 msgid "Library"
 msgstr "曲库"
 
@@ -817,19 +832,19 @@ msgstr "歌词已被删除"
 msgid "No saved lyrics"
 msgstr "没有歌词"
 
-#: src/Main.cxx:100
+#: src/Main.cxx:99
 #, c++-format
 msgid "Connecting to {}"
 msgstr "连接到服务器 {}"
 
-#: src/Main.cxx:118
+#: src/Main.cxx:117
 #, c++-format
 msgid "Error: MPD version {} is too old ({} needed)"
 msgstr "错误: MPD版本{}过低 (需要 {})"
 
 #. To translators: these credits are shown
 #. when ncmpc is started with "--version"
-#: src/Options.cxx:195 src/Options.cxx:198
+#: src/Options.cxx:198 src/Options.cxx:201
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -837,6 +852,11 @@ msgstr ""
 "  Kyle WANG https://launchpad.net/~osfans-deactivatedaccount-"
 "deactivatedaccount\n"
 "  snowdream https://launchpad.net/~yanghui"
+
+#: src/Options.cxx:209
+msgid ""
+"Warning: --colors is ignored because ncmpc was built without color support"
+msgstr ""
 
 #: src/OutputsPage.cxx:140
 #, c++-format
@@ -869,20 +889,20 @@ msgstr "分区"
 msgid "Create new partition"
 msgstr "创建新分区"
 
-#: src/QueuePage.cxx:305
+#: src/QueuePage.cxx:304
 msgid "Add"
 msgstr "增加"
 
-#: src/QueuePage.cxx:369 src/QueuePage.cxx:661
+#: src/QueuePage.cxx:368 src/QueuePage.cxx:660
 msgid "Queue"
 msgstr "播放列表"
 
-#: src/QueuePage.cxx:371
+#: src/QueuePage.cxx:370
 #, c++-format
 msgid "Queue on {}"
 msgstr "播放列表 {}"
 
-#: src/QueuePage.cxx:613 src/player_command.cxx:70
+#: src/QueuePage.cxx:612 src/player_command.cxx:70
 msgid "Shuffled queue"
 msgstr "随机播放列表"
 
@@ -964,8 +984,8 @@ msgstr "文件名"
 msgid "Advanced"
 msgstr ""
 
-#: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:450
-#: src/SearchPage.cxx:520
+#: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:449
+#: src/SearchPage.cxx:519
 msgid "Search"
 msgstr "搜索"
 
@@ -1061,44 +1081,44 @@ msgstr "数据库播放时间"
 msgid "Song viewer"
 msgstr "歌曲查看器"
 
-#: src/SongPage.cxx:358
+#: src/SongPage.cxx:361
 msgid "MPD statistics"
 msgstr "MPD统计信息"
 
-#: src/SongPage.cxx:433
+#: src/SongPage.cxx:436
 msgid "Selected song"
 msgstr "选中曲目"
 
-#: src/SongPage.cxx:443
+#: src/SongPage.cxx:446
 msgid "Currently playing song"
 msgstr "当前播放曲目"
 
-#: src/SongPage.cxx:450
+#: src/SongPage.cxx:453
 #, c++-format
 msgid "{} kbps"
 msgstr "码率 {} kbps"
 
-#: src/SongPage.cxx:498
+#: src/SongPage.cxx:501
 msgid "Song"
 msgstr "歌曲"
 
-#: src/StatusBar.cxx:175
+#: src/StatusBar.cxx:177
 msgid "Playing:"
 msgstr "播放中:"
 
-#: src/StatusBar.cxx:179
+#: src/StatusBar.cxx:181
 msgid "[Paused]"
 msgstr "[暂停]"
 
-#: src/Styles.cxx:260 src/Styles.cxx:316
+#: src/Styles.cxx:260 src/Styles.cxx:325
 msgid "Unknown color"
 msgstr "未知颜色"
 
-#: src/Styles.cxx:326
+#: src/Styles.cxx:335
 msgid "Unknown color field"
 msgstr "未知的颜色块"
 
-#: src/Styles.cxx:359
+#: src/Styles.cxx:368
 msgid "Terminal lacks color capabilities"
 msgstr "终端不支持彩色"
 
@@ -1109,6 +1129,14 @@ msgstr "音量"
 #: src/TitleBar.cxx:85
 msgid "n/a"
 msgstr "n/a"
+
+#: src/i18n.h:27
+msgid "y"
+msgstr "y"
+
+#: src/i18n.h:28
+msgid "n"
+msgstr "n"
 
 #: src/page/FindSupport.cxx:17
 msgid "Find"
@@ -1123,7 +1151,7 @@ msgstr "查找前一个"
 msgid "Unable to find '{}'"
 msgstr "找不到 '{}'"
 
-#: src/page/ListPage.cxx:17
+#: src/page/ListPage.cxx:14
 msgid "Jump"
 msgstr "跳转"
 
@@ -1131,17 +1159,17 @@ msgstr "跳转"
 msgid "Cleared queue"
 msgstr "清空播放列表"
 
-#: src/save_playlist.cxx:74
+#: src/save_playlist.cxx:72
 msgid "Save queue as"
 msgstr "播放列表另存为"
 
-#: src/save_playlist.cxx:96
+#: src/save_playlist.cxx:94
 #, c++-format
 msgid "Replace {:?}?"
 msgstr "替换 {:?}?"
 
 #. success
-#: src/save_playlist.cxx:121
+#: src/save_playlist.cxx:119
 #, c++-format
 msgid "Saved {}"
 msgstr "保存到 {}"
@@ -1262,12 +1290,6 @@ msgstr "未识别后缀"
 
 #~ msgid "All tracks"
 #~ msgstr "全部音轨"
-
-#~ msgid "y"
-#~ msgstr "y"
-
-#~ msgid "n"
-#~ msgstr "n"
 
 #~ msgid "Range selection disabled"
 #~ msgstr "范围选择取消"

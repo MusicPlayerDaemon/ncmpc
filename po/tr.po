@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ncmpc\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-24 15:23+0200\n"
+"POT-Creation-Date: 2026-12-11 18:10+0100\n"
 "PO-Revision-Date: 2022-11-26 17:48+0000\n"
 "Last-Translator: Oğuz Ersen <oguz@ersen.moe>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/ncmpc/"
@@ -19,1198 +19,1281 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.15-dev\n"
 
-#: src/Bindings.cxx:80 src/Bindings.cxx:86
-#, c-format
+#: src/Bindings.cxx:81 src/Bindings.cxx:89
+#, c++-format
 msgid "Key {:?} assigned to {:?} and {:?}"
 msgstr "{:?} tuşu, {:?} ve {:?} komutlarına atandı"
 
-#: src/ChatPage.cxx:64 src/ChatPage.cxx:182
+#: src/ChatPage.cxx:57 src/ChatPage.cxx:182
 msgid "Chat"
 msgstr "Sohbet"
 
-#: src/ChatPage.cxx:163
+#: src/ChatPage.cxx:151
 msgid "Your message"
 msgstr "Mesajınız"
 
-#: src/ChatPage.cxx:172
+#: src/ChatPage.cxx:161
 msgid "Message could not be sent"
 msgstr "Mesaj gönderilemedi"
 
-#: src/Command.cxx:30
+#: src/Command.cxx:15
 msgid "Key configuration screen"
 msgstr "Tuş yapılandırma ekranı"
 
-#: src/Command.cxx:33
+#: src/Command.cxx:18
 msgid "Quit"
 msgstr "Çıkış"
 
-#: src/Command.cxx:37
+#: src/Command.cxx:20
+msgid "Suspend"
+msgstr ""
+
+#: src/Command.cxx:24
 msgid "Move cursor up"
 msgstr "İmleci yukarı taşı"
 
-#: src/Command.cxx:39
+#: src/Command.cxx:26
 msgid "Move cursor down"
 msgstr "İmleci aşağı taşı"
 
-#: src/Command.cxx:41
+#: src/Command.cxx:28
 msgid "Move cursor to the top of screen"
 msgstr "İmleci ekranın en üstüne taşı"
 
-#: src/Command.cxx:43
+#: src/Command.cxx:30
 msgid "Move cursor to the middle of screen"
 msgstr "İmleci ekranın ortasına taşı"
 
-#: src/Command.cxx:45
+#: src/Command.cxx:32
 msgid "Move cursor to the bottom of screen"
 msgstr "İmleci ekranın en altına taşı"
 
-#: src/Command.cxx:47
+#: src/Command.cxx:34
 msgid "Move cursor to the top of the list"
 msgstr "İmleci listenin en üstüne taşı"
 
-#: src/Command.cxx:49
+#: src/Command.cxx:36
 msgid "Move cursor to the bottom of the list"
 msgstr "İmleci listenin en altına taşı"
 
-#: src/Command.cxx:51
+#: src/Command.cxx:38
 msgid "Page up"
 msgstr "Bir sayfa yukarı"
 
-#: src/Command.cxx:53
+#: src/Command.cxx:40
 msgid "Page down"
 msgstr "Bir sayfa aşağı"
 
-#: src/Command.cxx:55
+#: src/Command.cxx:42
 msgid "Range selection"
 msgstr "Aralık seçimi"
 
-#: src/Command.cxx:57
+#: src/Command.cxx:44
 msgid "Scroll down one line"
 msgstr "Bir satır aşağı kaydır"
 
-#: src/Command.cxx:59
+#: src/Command.cxx:46
 msgid "Scroll up one line"
 msgstr "Bir satır yukarı kaydır"
 
-#: src/Command.cxx:61
+#: src/Command.cxx:48
 msgid "Scroll up half a screen"
 msgstr "Yarım ekran yukarı kaydır"
 
-#: src/Command.cxx:63
+#: src/Command.cxx:50
 msgid "Scroll down half a screen"
 msgstr "Yarım ekran aşağı kaydır"
 
-#: src/Command.cxx:65
+#: src/Command.cxx:52
 msgid "Select currently playing song"
 msgstr "O anda çalan şarkıyı seçin"
 
-#: src/Command.cxx:70
+#: src/Command.cxx:57
 msgid "Help screen"
 msgstr "Yardım ekranı"
 
-#: src/Command.cxx:72 src/HelpPage.cxx:141
+#: src/Command.cxx:59 src/SwitchPage.cxx:44 src/SwitchPage.cxx:136
+msgid "Page Switcher"
+msgstr ""
+
+#: src/Command.cxx:61 src/HelpPage.cxx:125
 msgid "Queue screen"
 msgstr "Kuyruk ekranı"
 
-#: src/Command.cxx:74 src/HelpPage.cxx:156
+#: src/Command.cxx:63 src/HelpPage.cxx:140
 msgid "Browse screen"
 msgstr "Göz atma ekranı"
 
-#: src/Command.cxx:79
+#: src/Command.cxx:68
 msgid "Play/Enter directory"
 msgstr "Oynat/Dizine gir"
 
-#: src/Command.cxx:81
+#: src/Command.cxx:70
 msgid "Pause"
 msgstr "Duraklat"
 
-#: src/Command.cxx:83
+#: src/Command.cxx:72
 msgid "Stop"
 msgstr "Durdur"
 
-#: src/Command.cxx:85
+#: src/Command.cxx:74
 msgid "Crop"
 msgstr "Kırp"
 
-#: src/Command.cxx:87
+#: src/Command.cxx:76
 msgid "Next track"
 msgstr "Sonraki parça"
 
-#: src/Command.cxx:89
+#: src/Command.cxx:78
 msgid "Previous track"
 msgstr "Önceki parça"
 
-#: src/Command.cxx:91
+#: src/Command.cxx:80
 msgid "Seek forward"
 msgstr "İleri sar"
 
-#: src/Command.cxx:93
+#: src/Command.cxx:82
 msgid "Seek backward"
 msgstr "Geri sar"
 
-#: src/Command.cxx:95
+#: src/Command.cxx:84
 msgid "Increase volume"
 msgstr "Sesi arttır"
 
-#: src/Command.cxx:97
+#: src/Command.cxx:86
 msgid "Decrease volume"
 msgstr "Sesi azalt"
 
-#: src/Command.cxx:99
+#: src/Command.cxx:88
 msgid "Select/deselect song in queue"
 msgstr "Kuyruktaki şarkıyı seç/seçimini kaldır"
 
-#: src/Command.cxx:101
+#: src/Command.cxx:90
 msgid "Select all listed items"
 msgstr "Listelenen tüm ögeleri seç"
 
-#: src/Command.cxx:103
+#: src/Command.cxx:92
 msgid "Delete song from queue"
 msgstr "Şarkıyı kuyruktan sil"
 
-#: src/Command.cxx:105
+#: src/Command.cxx:94
 msgid "Shuffle queue"
 msgstr "Kuyruğu karıştır"
 
-#: src/Command.cxx:107
+#: src/Command.cxx:96
 msgid "Clear queue"
 msgstr "Kuyruğu temizle"
 
-#: src/Command.cxx:109
+#: src/Command.cxx:98
 msgid "Toggle repeat mode"
 msgstr "Tekrar modunu değiştir"
 
-#: src/Command.cxx:111
+#: src/Command.cxx:100
 msgid "Toggle random mode"
 msgstr "Rastgele modu değiştir"
 
-#: src/Command.cxx:113
+#: src/Command.cxx:102
 msgid "Toggle single mode"
 msgstr "Tekli modunu değiştir"
 
-#: src/Command.cxx:115
+#: src/Command.cxx:104
 msgid "Toggle consume mode"
 msgstr "Tüketim modunu değiştir"
 
-#: src/Command.cxx:117
+#: src/Command.cxx:106
 msgid "Toggle crossfade mode"
 msgstr "Şarkı geçiş modunu değiştir"
 
-#: src/Command.cxx:119
+#: src/Command.cxx:108
 msgid "Start a music database update"
 msgstr "Müzik veri tabanı güncellemesi başlat"
 
-#: src/Command.cxx:121
+#: src/Command.cxx:110
 msgid "Save queue"
 msgstr "Kuyruğu kaydet"
 
-#: src/Command.cxx:123 src/HelpPage.cxx:175
+#: src/Command.cxx:112 src/HelpPage.cxx:163
 msgid "Append song to queue"
 msgstr "Şarkıyı kuyruğa ekle"
 
-#: src/Command.cxx:126
+#: src/Command.cxx:114
+msgid "Insert song after the current song"
+msgstr ""
+
+#: src/Command.cxx:117
 msgid "Go to root directory"
 msgstr "Kök dizine git"
 
-#: src/Command.cxx:128
+#: src/Command.cxx:119
 msgid "Go to parent directory"
 msgstr "Üst dizine git"
 
-#: src/Command.cxx:131
+#: src/Command.cxx:122
 msgid "Locate song in browser"
 msgstr "Şarkıyı tarayıcıda bul"
 
-#: src/Command.cxx:135
+#: src/Command.cxx:126
 msgid "Move item up"
 msgstr "Ögeyi yukarı taşı"
 
-#: src/Command.cxx:137
+#: src/Command.cxx:128
 msgid "Move item down"
 msgstr "Ögeyi aşağı taşı"
 
-#: src/Command.cxx:139
+#: src/Command.cxx:130
 msgid "Refresh screen"
 msgstr "Ekranı yenile"
 
 #. translators: toggle between wrapping and non-wrapping
 #. search
-#: src/Command.cxx:146
+#: src/Command.cxx:137
 msgid "Toggle find mode"
 msgstr "Bulma modunu değiştir"
 
 #. translators: the auto center mode always centers the song
 #. currently being played
-#: src/Command.cxx:150
+#: src/Command.cxx:141
 msgid "Toggle auto center mode"
 msgstr "Otomatik merkez modunu değiştir"
 
-#: src/Command.cxx:155
+#: src/Command.cxx:146
 msgid "Next screen"
 msgstr "Sonraki ekran"
 
-#: src/Command.cxx:157
+#: src/Command.cxx:148
 msgid "Previous screen"
 msgstr "Önceki ekran"
 
-#: src/Command.cxx:159
+#: src/Command.cxx:150
 msgid "Swap to most recent screen"
 msgstr "En son ekrana geç"
 
-#: src/Command.cxx:164
+#: src/Command.cxx:155
 msgid "Forward find"
 msgstr "İleri doğru bul"
 
-#: src/Command.cxx:166
+#: src/Command.cxx:157
 msgid "Forward find next"
 msgstr "İleri doğru sonrakini bul"
 
-#: src/Command.cxx:168
+#: src/Command.cxx:159
 msgid "Backward find"
 msgstr "Geriye doğru bul"
 
-#: src/Command.cxx:170
+#: src/Command.cxx:161
 msgid "Backward find previous"
 msgstr "Geriye doğru öncekini bul"
 
 #. translators: this queries the user for a string
 #. * and jumps directly (while the user is typing)
 #. * to the entry which begins with this string
-#: src/Command.cxx:175
+#: src/Command.cxx:166
 msgid "Jump to"
 msgstr "Atla"
 
-#: src/Command.cxx:181
+#: src/Command.cxx:172
 msgid "Library page"
 msgstr "Kütüphane sayfası"
 
-#: src/Command.cxx:185 src/HelpPage.cxx:170
+#: src/Command.cxx:176 src/HelpPage.cxx:158
 msgid "Search screen"
 msgstr "Arama ekranı"
 
-#: src/Command.cxx:187
+#: src/Command.cxx:178
 msgid "Change search mode"
 msgstr "Arama modunu değiştir"
 
-#: src/Command.cxx:191
+#: src/Command.cxx:182
+#, fuzzy
+msgid "Playlist editor"
+msgstr "Oynatma listesi silindi"
+
+#: src/Command.cxx:186
 msgid "View the selected and the currently playing song"
 msgstr "Seçilen ve çalmakta olan şarkıyı görüntüle"
 
-#: src/Command.cxx:195 src/HelpPage.cxx:182
+#: src/Command.cxx:190 src/HelpPage.cxx:170
 msgid "Lyrics screen"
 msgstr "Şarkı sözü ekranı"
 
 #. translators: interrupt the current background action,
 #. e.g. stop loading lyrics from the internet
-#: src/Command.cxx:199
+#: src/Command.cxx:194
 msgid "Interrupt action"
 msgstr "Eylemi durdur"
 
-#: src/Command.cxx:201
+#: src/Command.cxx:196
 msgid "Update Lyrics"
 msgstr "Şarkı Sözlerini Güncelle"
 
-#: src/Command.cxx:205
+#: src/Command.cxx:200
 msgid "Edit the current item"
 msgstr "Geçerli ögeyi düzenle"
 
-#: src/Command.cxx:210 src/HelpPage.cxx:197
+#: src/Command.cxx:205 src/HelpPage.cxx:185
 msgid "Outputs screen"
 msgstr "Çıktı ekranı"
 
-#: src/Command.cxx:215 src/HelpPage.cxx:204
+#: src/Command.cxx:210 src/ConnectionsPage.cxx:134 src/ConnectionsPage.cxx:360
+#, fuzzy
+msgid "Connections"
+msgstr "{} ile bağlantı kuruluyor"
+
+#: src/Command.cxx:215 src/HelpPage.cxx:192
 msgid "Chat screen"
 msgstr "Sohbet ekranı"
 
-#: src/ConfigParser.cxx:120
+#: src/ConfigParser.cxx:109
 msgid "Word expected"
 msgstr "Beklenen sözcük"
 
-#: src/ConfigParser.cxx:139
+#: src/ConfigParser.cxx:153
+#, fuzzy
+msgid "Whitespace expected"
+msgstr "Beklenen sözcük"
+
+#: src/ConfigParser.cxx:167
+#, fuzzy
+msgid "Quoted value expected"
+msgstr "Beklenen sözcük"
+
+#: src/ConfigParser.cxx:176
+msgid "Closing quote missing"
+msgstr ""
+
+#: src/ConfigParser.cxx:194
+msgid "Syntax error"
+msgstr ""
+
+#: src/ConfigParser.cxx:214
 msgid "Malformed hotkey definition"
 msgstr "Hatalı kısayol tuşu tanımı"
 
-#. the hotkey configuration
-#. line is incomplete
-#: src/ConfigParser.cxx:158
+#. the hotkey configuration line
+#. is incomplete
+#: src/ConfigParser.cxx:233
 msgid "Incomplete hotkey configuration"
 msgstr "Eksik kısayol tuşu yapılandırması"
 
 #. the hotkey configuration
 #. contains an unknown
 #. command
-#: src/ConfigParser.cxx:172
+#: src/ConfigParser.cxx:247
 msgid "Unknown command"
 msgstr "Bilinmeyen komut"
 
-#. translators: ncmpc
-#. supports displaying the
-#. "elapsed" or "remaining"
-#. time of a song being
-#. played; in this case, the
-#. configuration file
+#. translators: ncmpc supports
+#. displaying the "elapsed" or
+#. "remaining" time of a song
+#. being played; in this case,
+#. the configuration file
 #. contained an invalid
 #. setting
-#: src/ConfigParser.cxx:210
+#: src/ConfigParser.cxx:284
 msgid "Bad time display type"
 msgstr "Hatalı zaman görüntüleme türü"
 
 #. an equals sign '=' was expected while parsing a
 #. configuration file line
-#: src/ConfigParser.cxx:224 src/ConfigParser.cxx:454
+#: src/ConfigParser.cxx:298 src/ConfigParser.cxx:613
 msgid "Missing '='"
 msgstr "Eksik '='"
 
-#: src/ConfigParser.cxx:273
+#: src/ConfigParser.cxx:347
 msgid "Bad color name"
 msgstr "Hatalı renk adı"
 
-#: src/ConfigParser.cxx:282
+#: src/ConfigParser.cxx:356
 msgid "Incomplete color definition"
 msgstr "Eksik renk tanımı"
 
-#: src/ConfigParser.cxx:288 src/SearchPage.cxx:244
+#: src/ConfigParser.cxx:362 src/time/Parser.cxx:56
 msgid "Invalid number"
 msgstr "Geçersiz sayı"
 
-#: src/ConfigParser.cxx:295
+#: src/ConfigParser.cxx:369
 msgid "Malformed color definition"
 msgstr "Hatalı renk tanımı"
 
 #. an unknown screen
-#. name was specified
-#. in the
-#. configuration
+#. name was specified in
+#. the configuration
 #. file
-#: src/ConfigParser.cxx:359
+#: src/ConfigParser.cxx:435
 msgid "Unknown screen name"
 msgstr "Bilinmeyen ekran adı"
 
-#: src/ConfigParser.cxx:388
+#: src/ConfigParser.cxx:464
 msgid "Unknown MPD tag"
 msgstr "Bilinmeyen MPD etiketi"
 
-#: src/ConfigParser.cxx:415
+#: src/ConfigParser.cxx:491
 msgid "Invalid search mode"
 msgstr "Geçersiz arama modu"
 
-#: src/ConfigParser.cxx:433
+#: src/ConfigParser.cxx:509
 msgid "Unknown search mode"
 msgstr "Bilinmeyen arama modu"
 
-#: src/ConfigParser.cxx:621
+#: src/ConfigParser.cxx:542
+msgid "Invalid column width"
+msgstr ""
+
+#: src/ConfigParser.cxx:551
+msgid "Invalid column fraction width"
+msgstr ""
+
+#: src/ConfigParser.cxx:555
+#, fuzzy
+msgid "Unknown column attribute"
+msgstr "Bilinmeyen renk alanı"
+
+#: src/ConfigParser.cxx:592
+msgid ""
+"Warning: color settings are ignored because ncmpc was built without color "
+"support"
+msgstr ""
+
+#: src/ConfigParser.cxx:795
 msgid "Unknown configuration parameter"
 msgstr "Bilinmeyen yapılandırma parametresi"
 
-#: src/CustomColors.cxx:57
+#: src/CustomColors.cxx:41
 msgid "Terminal lacks support for changing colors"
 msgstr "Terminalin renklerin değiştirilmesi desteği yok"
+
+#: src/EditPlaylistPage.cxx:120 src/EditPlaylistPage.cxx:122
+#, fuzzy
+msgid "Playlist"
+msgstr "Oynatma listesi silindi"
+
+#: src/EditPlaylistPage.cxx:293
+#, fuzzy
+msgid "Playlist Editor"
+msgstr "Oynatma listesi silindi"
 
 #. translators: the "delete" command is only possible
 #. for playlists; the user attempted to delete a song
 #. or a directory or something else
-#: src/FileBrowserPage.cxx:246
+#: src/FileBrowserPage.cxx:245
 msgid "Deleting this item is not possible"
 msgstr "Bu öge silinemez"
 
-#: src/FileBrowserPage.cxx:254
-#, c-format
+#: src/FileBrowserPage.cxx:255
+#, c++-format
 msgid "Delete playlist {}?"
 msgstr "{} oynatma listesi silinsin mi?"
 
-#. translators: a dialog was aborted by the user
-#: src/FileBrowserPage.cxx:259 src/KeyDefPage.cxx:182 src/LyricsPage.cxx:388
-#: src/save_playlist.cxx:111
-msgid "Aborted"
-msgstr "İptal edildi"
-
 #. translators: MPD deleted the playlist, as requested by the
 #. user
-#: src/FileBrowserPage.cxx:272
+#: src/FileBrowserPage.cxx:274
 msgid "Playlist deleted"
 msgstr "Oynatma listesi silindi"
 
 #. translators: caption of the browser screen
-#: src/FileBrowserPage.cxx:299 src/FileBrowserPage.cxx:381
+#: src/FileBrowserPage.cxx:301 src/FileBrowserPage.cxx:372
 msgid "Browse"
 msgstr "Göz at"
 
-#: src/FileListPage.cxx:125
-#, c-format
+#: src/FileListPage.cxx:104
+#, c++-format
 msgid "Loading playlist '{}'"
 msgstr "'{}' oynatma listesi yükleniyor"
 
-#: src/FileListPage.cxx:165 src/FileListPage.cxx:254 src/FileListPage.cxx:277
-#: src/TagListPage.cxx:184
-#, c-format
+#: src/FileListPage.cxx:145 src/FileListPage.cxx:246 src/FileListPage.cxx:266
+#: src/TagListPage.cxx:186
+#, c++-format
 msgid "Adding '{}' to queue"
 msgstr "'{}' kuyruğa ekleniyor"
 
-#: src/HelpPage.cxx:61
+#: src/HelpPage.cxx:45
 msgid "Movement"
 msgstr "Hareket"
 
-#: src/HelpPage.cxx:106
+#: src/HelpPage.cxx:90
 msgid "Global"
 msgstr "Genel"
 
-#: src/HelpPage.cxx:143
+#: src/HelpPage.cxx:127
 msgid "Play"
 msgstr "Oynat"
 
-#: src/HelpPage.cxx:150
+#: src/HelpPage.cxx:134
 msgid "Center"
 msgstr "Merkez"
 
-#: src/HelpPage.cxx:158
+#: src/HelpPage.cxx:142
 msgid "Enter directory/Select and play song"
 msgstr "Dizin gir/Şarkı seç ve oynat"
 
-#: src/HelpPage.cxx:162
+#: src/HelpPage.cxx:150
 msgid "Delete playlist"
 msgstr "Oynatma listesini sil"
 
-#: src/HelpPage.cxx:172
+#: src/HelpPage.cxx:160
 msgid "New search"
 msgstr "Yeni arama"
 
-#: src/HelpPage.cxx:173
+#: src/HelpPage.cxx:161
 msgid "Select and play"
 msgstr "Seç ve oynat"
 
-#: src/HelpPage.cxx:184
+#: src/HelpPage.cxx:172
 msgid "View Lyrics"
 msgstr "Şarkı Sözlerini Görüntüle"
 
-#: src/HelpPage.cxx:185
+#: src/HelpPage.cxx:173
 msgid "(Re)load lyrics"
 msgstr "Şarkı sözlerini (yeniden) yükle"
 
 #. to translators: this hotkey aborts the retrieval of lyrics
 #. from the server
-#: src/HelpPage.cxx:188
+#: src/HelpPage.cxx:176
 msgid "Interrupt retrieval"
 msgstr "İndirmeyi iptal et"
 
-#: src/HelpPage.cxx:189
+#: src/HelpPage.cxx:177
 msgid "Download lyrics for currently playing song"
 msgstr "Şu anda çalan şarkının sözlerini indir"
 
-#: src/HelpPage.cxx:190
+#: src/HelpPage.cxx:178
 msgid "Add or edit lyrics"
 msgstr "Şarkı sözü ekle veya düzenle"
 
-#: src/HelpPage.cxx:191
+#: src/HelpPage.cxx:179
 msgid "Save lyrics"
 msgstr "Şarkı sözlerini kaydet"
 
-#: src/HelpPage.cxx:192
+#: src/HelpPage.cxx:180
 msgid "Delete saved lyrics"
 msgstr "Kaydedilen şarkı sözlerini sil"
 
-#: src/HelpPage.cxx:199
+#: src/HelpPage.cxx:187
 msgid "Enable/disable output"
 msgstr "Çıktıyı etkinleştir/devre dışı bırak"
 
-#: src/HelpPage.cxx:206
+#: src/HelpPage.cxx:194
 msgid "Write a message"
 msgstr "Bir mesaj yaz"
 
-#: src/HelpPage.cxx:211
+#: src/HelpPage.cxx:199
 msgid "Keydef screen"
 msgstr "Tuş tanımlama ekranı"
 
-#: src/HelpPage.cxx:213
+#: src/HelpPage.cxx:201
 msgid "Edit keydefs for selected command"
 msgstr "Seçili komut için tuş tanımlarını düzenle"
 
-#: src/HelpPage.cxx:214
+#: src/HelpPage.cxx:202
 msgid "Remove selected keydef"
 msgstr "Seçilen tuş tanımını kaldır"
 
-#: src/HelpPage.cxx:215
+#: src/HelpPage.cxx:203
 msgid "Add a keydef"
 msgstr "Bir tuş tanımı ekle"
 
-#: src/HelpPage.cxx:216
+#: src/HelpPage.cxx:204
 msgid "Go up a level"
 msgstr "Bir seviye yukarı git"
 
-#: src/HelpPage.cxx:217
+#: src/HelpPage.cxx:205
 msgid "Apply and save changes"
 msgstr "Değişiklikleri uygula ve kaydet"
 
-#: src/HelpPage.cxx:246 src/HelpPage.cxx:330
+#: src/HelpPage.cxx:234 src/HelpPage.cxx:331
 msgid "Help"
 msgstr "Yardım"
 
-#: src/i18n.h:43
-msgid "y"
-msgstr "e"
-
-#: src/i18n.h:44
-msgid "n"
-msgstr "h"
-
-#: src/KeyDefPage.cxx:161
+#: src/KeyDefPage.cxx:164
 msgid "Deleted"
 msgstr "Silindi"
 
-#: src/KeyDefPage.cxx:177
-#, c-format
+#: src/KeyDefPage.cxx:175
+#, c++-format
 msgid "Enter new key for {}"
 msgstr "{} için yeni tuş girin"
 
-#: src/KeyDefPage.cxx:187
+#: src/KeyDefPage.cxx:180
+msgid "Aborted"
+msgstr "İptal edildi"
+
+#: src/KeyDefPage.cxx:185
 msgid "Ctrl-Space can't be used"
 msgstr "Ctrl-Space kullanılamaz"
 
-#: src/KeyDefPage.cxx:193
-#, c-format
+#: src/KeyDefPage.cxx:191
+#, c++-format
 msgid "Error: key {} is already used for {}"
 msgstr "Hata: {} tuşu zaten {} için kullanılıyor"
 
-#: src/KeyDefPage.cxx:203
-#, c-format
+#: src/KeyDefPage.cxx:201
+#, c++-format
 msgid "Assigned {} to {}"
 msgstr "{} tuşu, {} komutuna atandı"
 
-#: src/KeyDefPage.cxx:230
+#: src/KeyDefPage.cxx:228 src/KeyDefPage.cxx:245
 msgid "Add new key"
 msgstr "Yeni tuş ekle"
 
-#: src/KeyDefPage.cxx:252
-#, c-format
+#: src/KeyDefPage.cxx:275
+#, c++-format
 msgid "Edit keys for {}"
 msgstr "{} komutu için tuşları düzenle"
 
-#: src/KeyDefPage.cxx:395
+#: src/KeyDefPage.cxx:428
 msgid "You have new key bindings"
 msgstr "Yeni tuş atamalarınız var"
 
-#: src/KeyDefPage.cxx:397
+#: src/KeyDefPage.cxx:430
 msgid "Keybindings unchanged."
 msgstr "Tuş atamaları değişmedi."
 
-#: src/KeyDefPage.cxx:407
+#: src/KeyDefPage.cxx:440
 msgid "Unable to write configuration"
 msgstr "Yapılandırma yazılamıyor"
 
-#: src/KeyDefPage.cxx:416 src/KeyDefPage.cxx:425
+#: src/KeyDefPage.cxx:449 src/KeyDefPage.cxx:458
 msgid "Error"
 msgstr "Hata"
 
-#: src/KeyDefPage.cxx:423
-#, c-format
+#: src/KeyDefPage.cxx:456
+#, c++-format
 msgid "Wrote {}"
 msgstr "{} yazıldı"
 
-#: src/KeyDefPage.cxx:436
+#: src/KeyDefPage.cxx:468 src/KeyDefPage.cxx:507
 msgid "Apply key bindings"
 msgstr "Tuş atamalarını uygula"
 
-#: src/KeyDefPage.cxx:438
+#: src/KeyDefPage.cxx:470 src/KeyDefPage.cxx:512
 msgid "Apply & Save key bindings"
 msgstr "Tuş atamalarını uygula ve kaydet"
 
-#: src/KeyDefPage.cxx:475
+#: src/KeyDefPage.cxx:541
 msgid "Edit key bindings"
 msgstr "Tuş atamalarını düzenle"
 
-#: src/KeyDefPage.cxx:557
+#: src/KeyDefPage.cxx:621
 msgid "Note: Did you forget to 'Apply' your changes?"
 msgstr "Not: Değişikliklerinizi 'uygulamayı' mı unuttunuz?"
 
-#: src/KeyDefPage.cxx:607
+#: src/KeyDefPage.cxx:671
 msgid "Keys"
 msgstr "Tuşlar"
 
-#: src/KeyName.cxx:115
+#: src/KeyName.cxx:96
 msgid "Undefined"
 msgstr "Tanımlanmadı"
 
-#: src/KeyName.cxx:117
+#: src/KeyName.cxx:98
 msgid "Space"
 msgstr "Space"
 
-#: src/KeyName.cxx:119
+#: src/KeyName.cxx:100
 msgid "Enter"
 msgstr "Enter"
 
-#: src/KeyName.cxx:121
+#: src/KeyName.cxx:102
 msgid "Backspace"
 msgstr "Backspace"
 
-#: src/KeyName.cxx:123
+#: src/KeyName.cxx:104
 msgid "Delete"
 msgstr "Delete"
 
-#: src/KeyName.cxx:125
+#: src/KeyName.cxx:106
 msgid "Up"
 msgstr "Yukarı"
 
-#: src/KeyName.cxx:127
+#: src/KeyName.cxx:108
 msgid "Down"
 msgstr "Aşağı"
 
-#: src/KeyName.cxx:129
+#: src/KeyName.cxx:110
 msgid "Left"
 msgstr "Sol"
 
-#: src/KeyName.cxx:131
+#: src/KeyName.cxx:112
 msgid "Right"
 msgstr "Sağ"
 
-#: src/KeyName.cxx:133
+#: src/KeyName.cxx:114
 msgid "Home"
 msgstr "Home"
 
-#: src/KeyName.cxx:135
+#: src/KeyName.cxx:116
 msgid "End"
 msgstr "End"
 
-#: src/KeyName.cxx:137
+#: src/KeyName.cxx:118
 msgid "PageDown"
 msgstr "PageDown"
 
-#: src/KeyName.cxx:139
+#: src/KeyName.cxx:120
 msgid "PageUp"
 msgstr "PageUp"
 
-#: src/KeyName.cxx:141
+#: src/KeyName.cxx:122
 msgid "Tab"
 msgstr "Tab"
 
-#: src/KeyName.cxx:143
+#: src/KeyName.cxx:124
 msgid "Shift+Tab"
 msgstr "Shift+Tab"
 
-#: src/KeyName.cxx:145
+#: src/KeyName.cxx:126
 msgid "Esc"
 msgstr "Esc"
 
-#: src/KeyName.cxx:147
+#: src/KeyName.cxx:128
 msgid "Insert"
 msgstr "Insert"
 
 #. translate "^X" to "Ctrl-X"
-#: src/KeyName.cxx:167
+#: src/KeyName.cxx:146
 #, c-format
 msgid "Ctrl-%c"
 msgstr "Ctrl-%c"
 
 #. translate "M-X" to "Alt-X"
-#: src/KeyName.cxx:173
+#: src/KeyName.cxx:152
 #, c-format
 msgid "Alt-%c"
 msgstr "Alt-%c"
 
-#: src/LibraryPage.cxx:45
+#: src/LibraryPage.cxx:31
 msgid "Artists"
 msgstr "Sanatçılar"
 
-#: src/LibraryPage.cxx:48 src/LibraryPage.cxx:175
+#: src/LibraryPage.cxx:34
 msgid "Albums"
 msgstr "Albümler"
 
-#: src/LibraryPage.cxx:123
+#: src/LibraryPage.cxx:134
 msgid "All"
 msgstr "Tümü"
 
-#: src/LibraryPage.cxx:197
+#: src/LibraryPage.cxx:209
 msgid "Songs"
 msgstr "Şarkılar"
 
-#: src/LibraryPage.cxx:314
+#: src/LibraryPage.cxx:335
 msgid "Library"
 msgstr "Kütüphane"
 
-#: src/ListWindow.cxx:213
-msgid "Range selection disabled"
-msgstr "Aralık seçimi devre dışı"
-
-#: src/ListWindow.cxx:216
-msgid "Range selection enabled"
-msgstr "Aralık seçimi etkin"
-
 #. translators: no lyrics were found for the song
-#: src/LyricsPage.cxx:253
+#: src/LyricsPage.cxx:204
 msgid "No lyrics"
 msgstr "Şarkı sözü yok"
 
-#: src/LyricsPage.cxx:270
-#, c-format
+#: src/LyricsPage.cxx:218
+#, c++-format
 msgid "Lyrics timeout occurred after {} seconds"
 msgstr "{} saniye sonra şarkı sözü zaman aşımı gerçekleşti"
 
-#: src/LyricsPage.cxx:353 src/LyricsPage.cxx:361 src/LyricsPage.cxx:371
-#: src/LyricsPage.cxx:507
+#: src/LyricsPage.cxx:326 src/LyricsPage.cxx:334 src/LyricsPage.cxx:337
+#: src/LyricsPage.cxx:339 src/LyricsPage.cxx:472
 msgid "Lyrics"
 msgstr "Şarkı sözleri"
 
-#. translators: this message is displayed
-#. while data is retrieved
-#: src/LyricsPage.cxx:356
+#. translators: this message is
+#. displayed while data is
+#. retrieved
+#: src/LyricsPage.cxx:330
 msgid "loading..."
 msgstr "yükleniyor..."
 
-#: src/LyricsPage.cxx:378
+#: src/LyricsPage.cxx:350
+msgid "Lyrics cache is unavailable"
+msgstr ""
+
+#: src/LyricsPage.cxx:355
 msgid "Editor not configured"
 msgstr "Düzenleyici yapılandırılmadı"
 
-#: src/LyricsPage.cxx:385
-msgid "Do you really want to start an editor and edit these lyrics?"
-msgstr ""
-"Gerçekten bir düzenleyici başlatmak ve bu şarkı sözlerini düzenlemek istiyor "
-"musunuz?"
-
-#: src/LyricsPage.cxx:403 src/LyricsPage.cxx:427
+#: src/LyricsPage.cxx:390 src/LyricsPage.cxx:413
 msgid "Can't start editor"
 msgstr "Düzenleyici başlatılamıyor"
 
-#: src/LyricsPage.cxx:430 src/LyricsPage.cxx:434
+#: src/LyricsPage.cxx:406 src/LyricsPage.cxx:416 src/LyricsPage.cxx:420
 msgid "Editor exited unexpectedly"
 msgstr "Düzenleyici beklenmedik şekilde sonlandı"
 
 #. lyrics for the song were saved on hard disk
-#: src/LyricsPage.cxx:456
+#: src/LyricsPage.cxx:442
 msgid "Lyrics saved"
 msgstr "Şarkı sözleri kaydedildi"
 
-#: src/LyricsPage.cxx:462
+#: src/LyricsPage.cxx:448
 msgid "Lyrics deleted"
 msgstr "Şarkı sözleri silindi"
 
-#: src/LyricsPage.cxx:463
+#: src/LyricsPage.cxx:449
 msgid "No saved lyrics"
 msgstr "Kaydedilen şarkı sözü yok"
 
-#: src/Main.cxx:133
-#, c-format
+#: src/Main.cxx:99
+#, c++-format
 msgid "Connecting to {}"
 msgstr "{} ile bağlantı kuruluyor"
 
-#: src/Main.cxx:149
-#, c-format
+#: src/Main.cxx:117
+#, c++-format
 msgid "Error: MPD version {} is too old ({} needed)"
 msgstr "Hata: MPD sürümü {} çok eski ({} gerekli)"
 
 #. To translators: these credits are shown
 #. when ncmpc is started with "--version"
-#: src/Options.cxx:216 src/Options.cxx:219
+#: src/Options.cxx:198 src/Options.cxx:201
 msgid "translator-credits"
 msgstr "Oğuz Ersen <oguz@ersen.moe>"
 
-#: src/OutputsPage.cxx:168
-#, c-format
+#: src/Options.cxx:209
+msgid ""
+"Warning: --colors is ignored because ncmpc was built without color support"
+msgstr ""
+
+#: src/OutputsPage.cxx:140
+#, c++-format
 msgid "Switched to partition '{}'"
 msgstr "'{}' bölümüne geçildi"
 
-#: src/OutputsPage.cxx:180 src/SongPage.cxx:69
+#: src/OutputsPage.cxx:152 src/SongPage.cxx:59
 msgid "Name"
 msgstr "Ad"
 
-#: src/OutputsPage.cxx:230
-#, c-format
+#: src/OutputsPage.cxx:201
+#, c++-format
 msgid "Output '{}' enabled"
 msgstr "'{}' çıktısı etkin"
 
-#: src/OutputsPage.cxx:241
-#, c-format
+#: src/OutputsPage.cxx:212
+#, c++-format
 msgid "Output '{}' disabled"
 msgstr "'{}' çıktısı devre dışı"
 
-#: src/OutputsPage.cxx:371 src/OutputsPage.cxx:480
+#: src/OutputsPage.cxx:333 src/OutputsPage.cxx:428
 msgid "Outputs"
 msgstr "Çıktılar"
 
-#: src/OutputsPage.cxx:383
+#: src/OutputsPage.cxx:343
 msgid "Partition"
 msgstr "Bölüm"
 
-#: src/OutputsPage.cxx:407
+#: src/OutputsPage.cxx:362
 msgid "Create new partition"
 msgstr "Yeni bölüm oluştur"
 
-#: src/player_command.cxx:94 src/QueuePage.cxx:651
-msgid "Shuffled queue"
-msgstr "Kuyruk karıştırıldı"
-
-#: src/player_command.cxx:100
-msgid "Cleared queue"
-msgstr "Kuyruk temizlendi"
-
-#. get path
-#: src/QueuePage.cxx:314
+#: src/QueuePage.cxx:304
 msgid "Add"
 msgstr "Ekle"
 
-#: src/QueuePage.cxx:379 src/QueuePage.cxx:697
+#: src/QueuePage.cxx:368 src/QueuePage.cxx:660
 msgid "Queue"
 msgstr "Kuyruk"
 
-#: src/QueuePage.cxx:381
-#, c-format
+#: src/QueuePage.cxx:370
+#, c++-format
 msgid "Queue on {}"
 msgstr "{} kuyruğu"
 
-#. query the user for a filename
-#: src/save_playlist.cxx:86
+#: src/QueuePage.cxx:612 src/player_command.cxx:70
+msgid "Shuffled queue"
+msgstr "Kuyruk karıştırıldı"
+
+#: src/SearchPage.cxx:45
+msgid "artist"
+msgstr "sanatçı"
+
+#: src/SearchPage.cxx:46
+msgid "album"
+msgstr "albüm"
+
+#: src/SearchPage.cxx:47
+msgid "title"
+msgstr "başlık"
+
+#: src/SearchPage.cxx:48
+msgid "track"
+msgstr "parça"
+
+#: src/SearchPage.cxx:49
+msgid "name"
+msgstr "ad"
+
+#: src/SearchPage.cxx:50
+msgid "genre"
+msgstr "tür"
+
+#: src/SearchPage.cxx:51
+msgid "date"
+msgstr "tarih"
+
+#: src/SearchPage.cxx:52
+msgid "composer"
+msgstr "besteci"
+
+#: src/SearchPage.cxx:53
+msgid "performer"
+msgstr "söyleyen"
+
+#: src/SearchPage.cxx:54
+msgid "label"
+msgstr ""
+
+#: src/SearchPage.cxx:55
+msgid "comment"
+msgstr "yorum"
+
+#: src/SearchPage.cxx:63
+msgid "file"
+msgstr "dosya"
+
+#: src/SearchPage.cxx:125
+#, c++-format
+msgid "Bad search tag {}"
+msgstr "Hatalı arama etiketi {}"
+
+#: src/SearchPage.cxx:131
+#, c++-format
+msgid "No argument for search tag {}"
+msgstr "Arama etiketi için argüman yok {}"
+
+#: src/SearchPage.cxx:222 src/SongPage.cxx:51
+msgid "Title"
+msgstr "Başlık"
+
+#: src/SearchPage.cxx:223 src/SongPage.cxx:50
+msgid "Artist"
+msgstr "Sanatçı"
+
+#: src/SearchPage.cxx:224 src/SongPage.cxx:52
+msgid "Album"
+msgstr "Albüm"
+
+#: src/SearchPage.cxx:225
+msgid "Filename"
+msgstr "Dosya adı"
+
+#: src/SearchPage.cxx:226
+msgid "Advanced"
+msgstr ""
+
+#: src/SearchPage.cxx:344 src/SearchPage.cxx:353 src/SearchPage.cxx:449
+#: src/SearchPage.cxx:519
+msgid "Search"
+msgstr "Ara"
+
+#: src/SongPage.cxx:53
+msgid "Work"
+msgstr ""
+
+#: src/SongPage.cxx:54
+msgid "Length"
+msgstr "Uzunluk"
+
+#: src/SongPage.cxx:55
+msgid "Position"
+msgstr "Konum"
+
+#: src/SongPage.cxx:56
+msgid "Composer"
+msgstr "Besteci"
+
+#: src/SongPage.cxx:57
+msgid "Performer"
+msgstr "Söyleyen"
+
+#: src/SongPage.cxx:58
+msgid "Conductor"
+msgstr ""
+
+#: src/SongPage.cxx:60
+msgid "Disc"
+msgstr "Disk"
+
+#: src/SongPage.cxx:61
+msgid "Track"
+msgstr "Parça"
+
+#: src/SongPage.cxx:62
+msgid "Date"
+msgstr "Tarih"
+
+#: src/SongPage.cxx:63
+msgid "Genre"
+msgstr "Tür"
+
+#: src/SongPage.cxx:64
+msgid "Label"
+msgstr ""
+
+#: src/SongPage.cxx:65
+msgid "Comment"
+msgstr "Yorum"
+
+#: src/SongPage.cxx:66
+msgid "Path"
+msgstr "Yol"
+
+#: src/SongPage.cxx:67
+msgid "Bitrate"
+msgstr "Bit hızı"
+
+#: src/SongPage.cxx:68
+msgid "Format"
+msgstr "Biçim"
+
+#: src/SongPage.cxx:85
+msgid "Number of artists"
+msgstr "Sanatçı sayısı"
+
+#: src/SongPage.cxx:86
+msgid "Number of albums"
+msgstr "Albüm sayısı"
+
+#: src/SongPage.cxx:87
+msgid "Number of songs"
+msgstr "Şarkı sayısı"
+
+#: src/SongPage.cxx:88
+msgid "Uptime"
+msgstr "Çalışma süresi"
+
+#: src/SongPage.cxx:89
+msgid "Most recent db update"
+msgstr "En son v.t. güncellemesi"
+
+#: src/SongPage.cxx:90
+msgid "Playtime"
+msgstr "Çalma süresi"
+
+#: src/SongPage.cxx:91
+msgid "DB playtime"
+msgstr "V.T. çalma süresi"
+
+#: src/SongPage.cxx:201
+msgid "Song viewer"
+msgstr "Şarkı görüntüleyici"
+
+#: src/SongPage.cxx:361
+msgid "MPD statistics"
+msgstr "MPD istatistikleri"
+
+#: src/SongPage.cxx:436
+msgid "Selected song"
+msgstr "Seçilen şarkı"
+
+#: src/SongPage.cxx:446
+msgid "Currently playing song"
+msgstr "Çalan şarkı"
+
+#: src/SongPage.cxx:453
+#, c++-format
+msgid "{} kbps"
+msgstr "{} kbps"
+
+#: src/SongPage.cxx:501
+msgid "Song"
+msgstr "Şarkı"
+
+#: src/StatusBar.cxx:177
+msgid "Playing:"
+msgstr "Oynatılıyor:"
+
+#: src/StatusBar.cxx:181
+msgid "[Paused]"
+msgstr "[Duraklatıldı]"
+
+#: src/Styles.cxx:260 src/Styles.cxx:325
+msgid "Unknown color"
+msgstr "Bilinmeyen renk"
+
+#: src/Styles.cxx:335
+msgid "Unknown color field"
+msgstr "Bilinmeyen renk alanı"
+
+#: src/Styles.cxx:368
+msgid "Terminal lacks color capabilities"
+msgstr "Terminal renk özelliklerine sahip değil"
+
+#: src/TitleBar.cxx:85 src/TitleBar.cxx:87
+msgid "Volume"
+msgstr "Ses"
+
+#: src/TitleBar.cxx:85
+msgid "n/a"
+msgstr "yok"
+
+#: src/i18n.h:27
+msgid "y"
+msgstr "e"
+
+#: src/i18n.h:28
+msgid "n"
+msgstr "h"
+
+#: src/page/FindSupport.cxx:17
+msgid "Find"
+msgstr "Bul"
+
+#: src/page/FindSupport.cxx:18
+msgid "Find backward"
+msgstr "Geriye doğru bul"
+
+#: src/page/FindSupport.cxx:45
+#, c++-format
+msgid "Unable to find '{}'"
+msgstr "'{}' bulunamıyor"
+
+#: src/page/ListPage.cxx:14
+msgid "Jump"
+msgstr "Atla"
+
+#: src/player_command.cxx:78
+msgid "Cleared queue"
+msgstr "Kuyruk temizlendi"
+
+#: src/save_playlist.cxx:72
 msgid "Save queue as"
 msgstr "Kuyruğu farklı kaydet"
 
-#: src/save_playlist.cxx:108
-#, c-format
+#: src/save_playlist.cxx:94
+#, c++-format
 msgid "Replace {:?}?"
 msgstr "{:?} değiştirilsin mi?"
 
 #. success
-#: src/save_playlist.cxx:129
-#, c-format
+#: src/save_playlist.cxx:119
+#, c++-format
 msgid "Saved {}"
 msgstr "{} kaydedildi"
 
-#: src/screen_client.cxx:41
-msgid "Database update running"
-msgstr "Veri tabanı güncellemesi çalışıyor"
-
-#: src/screen_client.cxx:48
-#, c-format
-msgid "Database update of {} started"
-msgstr "{} veri tabanı güncellemesi başladı"
-
-#: src/screen_client.cxx:51
-msgid "Database update started"
-msgstr "Veri tabanı güncellemesi başladı"
-
-#: src/screen.cxx:158
+#: src/screen.cxx:151
 msgid "Repeat mode is on"
 msgstr "Tekrar modu açık"
 
-#: src/screen.cxx:159
+#: src/screen.cxx:152
 msgid "Repeat mode is off"
 msgstr "Tekrar modu kapalı"
 
-#: src/screen.cxx:163
+#: src/screen.cxx:156
 msgid "Random mode is on"
 msgstr "Rastgele modu açık"
 
-#: src/screen.cxx:164
+#: src/screen.cxx:157
 msgid "Random mode is off"
 msgstr "Rastgele modu kapalı"
 
-#. "single" mode means
-#. that MPD will
-#. automatically stop
-#. after playing one
+#. "single" mode means that MPD will
+#. automatically stop after playing one
 #. single song
-#: src/screen.cxx:173
+#: src/screen.cxx:164
 msgid "Single mode is on"
 msgstr "Tekli modu açık"
 
-#: src/screen.cxx:174
+#: src/screen.cxx:165
 msgid "Single mode is off"
 msgstr "Tekli modu kapalı"
 
-#. "consume" mode means
-#. that MPD removes each
-#. song which has
-#. finished playing
-#: src/screen.cxx:182
+#. "consume" mode means that MPD removes
+#. each song which has finished
+#. playing
+#: src/screen.cxx:172
 msgid "Consume mode is on"
 msgstr "Tüketim modu açık"
 
-#: src/screen.cxx:183
+#: src/screen.cxx:173
 msgid "Consume mode is off"
 msgstr "Tüketim modu kapalı"
 
-#: src/screen.cxx:186
-#, c-format
+#: src/screen.cxx:176
+#, c++-format
 msgid "Crossfade {} seconds"
 msgstr "{} saniye şarkı geçişi"
 
-#: src/screen.cxx:198
+#: src/screen.cxx:188
 msgid "Database updated"
 msgstr "Veri tabanı güncellendi"
 
-#: src/screen.cxx:248
+#: src/screen.cxx:233
 msgid "Find mode: Wrapped"
 msgstr "Bulma modu: Başa dön"
 
-#: src/screen.cxx:249
+#: src/screen.cxx:234
 msgid "Find mode: Normal"
 msgstr "Bulma modu: Normal"
 
-#: src/screen.cxx:254
+#: src/screen.cxx:240
 msgid "Auto center mode: On"
 msgstr "Otomatik merkez modu: Açık"
 
-#: src/screen.cxx:255
+#: src/screen.cxx:241
 msgid "Auto center mode: Off"
 msgstr "Otomatik merkez modu: Kapalı"
 
-#: src/screen_find.cxx:33
-msgid "Find"
-msgstr "Bul"
-
-#: src/screen_find.cxx:34
-msgid "Find backward"
-msgstr "Geriye doğru bul"
-
-#: src/screen_find.cxx:35
-msgid "Jump"
-msgstr "Atla"
-
-#: src/screen_find.cxx:81
-#, c-format
-msgid "Unable to find '{}'"
-msgstr "'{}' bulunamıyor"
-
-#: src/screen_utils.cxx:150
+#: src/screen.cxx:397
 msgid "Password"
 msgstr "Parola"
 
-#: src/SearchPage.cxx:51
-msgid "artist"
-msgstr "sanatçı"
+#: src/screen_client.cxx:26
+msgid "Database update running"
+msgstr "Veri tabanı güncellemesi çalışıyor"
 
-#: src/SearchPage.cxx:52
-msgid "album"
-msgstr "albüm"
+#: src/screen_client.cxx:33
+#, c++-format
+msgid "Database update of {} started"
+msgstr "{} veri tabanı güncellemesi başladı"
 
-#: src/SearchPage.cxx:53
-msgid "title"
-msgstr "başlık"
+#: src/screen_client.cxx:36
+msgid "Database update started"
+msgstr "Veri tabanı güncellemesi başladı"
 
-#: src/SearchPage.cxx:54
-msgid "track"
-msgstr "parça"
-
-#: src/SearchPage.cxx:55
-msgid "name"
-msgstr "ad"
-
-#: src/SearchPage.cxx:56
-msgid "genre"
-msgstr "tür"
-
-#: src/SearchPage.cxx:57
-msgid "date"
-msgstr "tarih"
-
-#: src/SearchPage.cxx:58
-msgid "composer"
-msgstr "besteci"
-
-#: src/SearchPage.cxx:59
-msgid "performer"
-msgstr "söyleyen"
-
-#: src/SearchPage.cxx:60
-msgid "comment"
-msgstr "yorum"
-
-#: src/SearchPage.cxx:68
-msgid "file"
-msgstr "dosya"
-
-#: src/SearchPage.cxx:90 src/SongPage.cxx:63
-msgid "Title"
-msgstr "Başlık"
-
-#: src/SearchPage.cxx:91 src/SongPage.cxx:62
-msgid "Artist"
-msgstr "Sanatçı"
-
-#: src/SearchPage.cxx:92 src/SongPage.cxx:64
-msgid "Album"
-msgstr "Albüm"
-
-#: src/SearchPage.cxx:93
-msgid "Filename"
-msgstr "Dosya adı"
-
-#: src/SearchPage.cxx:94
-msgid "Artist + Title"
-msgstr "Sanatçı + Başlık"
-
-#: src/SearchPage.cxx:285 src/SearchPage.cxx:289
-msgid "Unrecognized suffix"
-msgstr "Tanınmayan son ek"
-
-#: src/SearchPage.cxx:337
-#, c-format
-msgid "Bad search tag {}"
-msgstr "Hatalı arama etiketi {}"
-
-#: src/SearchPage.cxx:351
-#, c-format
-msgid "No argument for search tag {}"
-msgstr "Arama etiketi için argüman yok {}"
-
-#: src/SearchPage.cxx:446 src/SearchPage.cxx:479 src/SearchPage.cxx:483
-#: src/SearchPage.cxx:487 src/SearchPage.cxx:546
-msgid "Search"
-msgstr "Ara"
-
-#: src/SearchPage.cxx:509
-#, c-format
-msgid "Search mode"
-msgstr "Arama modu"
-
-#: src/SongPage.cxx:65
-msgid "Length"
-msgstr "Uzunluk"
-
-#: src/SongPage.cxx:66
-msgid "Position"
-msgstr "Konum"
-
-#: src/SongPage.cxx:67
-msgid "Composer"
-msgstr "Besteci"
-
-#: src/SongPage.cxx:68
-msgid "Performer"
-msgstr "Söyleyen"
-
-#: src/SongPage.cxx:70
-msgid "Disc"
-msgstr "Disk"
-
-#: src/SongPage.cxx:71
-msgid "Track"
-msgstr "Parça"
-
-#: src/SongPage.cxx:72
-msgid "Date"
-msgstr "Tarih"
-
-#: src/SongPage.cxx:73
-msgid "Genre"
-msgstr "Tür"
-
-#: src/SongPage.cxx:74
-msgid "Comment"
-msgstr "Yorum"
-
-#: src/SongPage.cxx:75
-msgid "Path"
-msgstr "Yol"
-
-#: src/SongPage.cxx:76
-msgid "Bitrate"
-msgstr "Bit hızı"
-
-#: src/SongPage.cxx:77
-msgid "Format"
-msgstr "Biçim"
-
-#: src/SongPage.cxx:94
-msgid "Number of artists"
-msgstr "Sanatçı sayısı"
-
-#: src/SongPage.cxx:95
-msgid "Number of albums"
-msgstr "Albüm sayısı"
-
-#: src/SongPage.cxx:96
-msgid "Number of songs"
-msgstr "Şarkı sayısı"
-
-#: src/SongPage.cxx:97
-msgid "Uptime"
-msgstr "Çalışma süresi"
-
-#: src/SongPage.cxx:98
-msgid "Most recent db update"
-msgstr "En son v.t. güncellemesi"
-
-#: src/SongPage.cxx:99
-msgid "Playtime"
-msgstr "Çalma süresi"
-
-#: src/SongPage.cxx:100
-msgid "DB playtime"
-msgstr "V.T. çalma süresi"
-
-#: src/SongPage.cxx:205
-msgid "Song viewer"
-msgstr "Şarkı görüntüleyici"
-
-#: src/SongPage.cxx:371
-msgid "MPD statistics"
-msgstr "MPD istatistikleri"
-
-#: src/SongPage.cxx:457
-msgid "Selected song"
-msgstr "Seçilen şarkı"
-
-#: src/SongPage.cxx:467
-msgid "Currently playing song"
-msgstr "Çalan şarkı"
-
-#: src/SongPage.cxx:472
-#, c-format
-msgid "{} kbps"
-msgstr "{} kbps"
-
-#: src/SongPage.cxx:556
-msgid "Song"
-msgstr "Şarkı"
-
-#: src/StatusBar.cxx:165
-msgid "Playing:"
-msgstr "Oynatılıyor:"
-
-#: src/StatusBar.cxx:169
-msgid "[Paused]"
-msgstr "[Duraklatıldı]"
-
-#: src/Styles.cxx:252 src/Styles.cxx:313
-msgid "Unknown color"
-msgstr "Bilinmeyen renk"
-
-#: src/Styles.cxx:323
-msgid "Unknown color field"
-msgstr "Bilinmeyen renk alanı"
-
-#: src/Styles.cxx:356
-msgid "Terminal lacks color capabilities"
-msgstr "Terminal renk özelliklerine sahip değil"
-
-#: src/TagListPage.cxx:71
-msgid "All tracks"
-msgstr "Tüm parçalar"
-
-#: src/time_format.cxx:44
+#: src/time/Format.cxx:31
 msgid "year"
 msgstr "yıl"
 
-#: src/time_format.cxx:46
+#: src/time/Format.cxx:33
 msgid "years"
 msgstr "yıl"
 
-#: src/time_format.cxx:54
+#: src/time/Format.cxx:44
 msgid "week"
 msgstr "hafta"
 
-#: src/time_format.cxx:57
+#: src/time/Format.cxx:47
 msgid "weeks"
 msgstr "hafta"
 
-#: src/time_format.cxx:65
+#: src/time/Format.cxx:58
 msgid "day"
 msgstr "gün"
 
-#: src/time_format.cxx:68
+#: src/time/Format.cxx:61
 msgid "days"
 msgstr "gün"
 
-#: src/TitleBar.cxx:101
-msgid "n/a"
-msgstr "yok"
+#: src/time/Parser.cxx:15 src/time/Parser.cxx:44
+msgid "Unrecognized suffix"
+msgstr "Tanınmayan son ek"
 
-#: src/TitleBar.cxx:103
+#~ msgid "Range selection disabled"
+#~ msgstr "Aralık seçimi devre dışı"
+
+#~ msgid "Range selection enabled"
+#~ msgstr "Aralık seçimi etkin"
+
+#~ msgid "Do you really want to start an editor and edit these lyrics?"
+#~ msgstr ""
+#~ "Gerçekten bir düzenleyici başlatmak ve bu şarkı sözlerini düzenlemek "
+#~ "istiyor musunuz?"
+
+#~ msgid "Artist + Title"
+#~ msgstr "Sanatçı + Başlık"
+
 #, c-format
-msgid "Volume"
-msgstr "Ses"
+#~ msgid "Search mode"
+#~ msgstr "Arama modu"
+
+#~ msgid "All tracks"
+#~ msgstr "Tüm parçalar"
