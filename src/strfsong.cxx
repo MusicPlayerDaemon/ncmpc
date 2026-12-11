@@ -237,7 +237,7 @@ _strfsong(char *const s0, char *const end,
 
 		if (value.data() == nullptr) {
 			/* just pass-through any unknown specifiers (including esc) */
-			value = p;
+			value = {p - n, n};
 
 			missed = true;
 		} else {
