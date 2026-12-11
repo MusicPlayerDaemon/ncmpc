@@ -445,6 +445,30 @@ default prefix), and then sent to the "chat" channel for others to
 read.
 
 
+Lyrics
+------
+
+The lyrics page displays the lyrics of the selected song.  ncmpc
+looks them up in its cache directory
+(:file:`$XDG_CACHE_HOME/ncmpc/lyrics`, usually
+:file:`~/.cache/ncmpc/lyrics`), in a file called
+:file:`ARTIST - TITLE.txt`.
+
+If the lyrics are not cached, ncmpc runs the lyrics plugins one after
+another until one succeeds.  Plugins are executables in the directory
+:file:`$LIBDIR/ncmpc/lyrics` (the build option ``lyrics_plugin_dir``
+can change this location); they are run in alphabetical order, with
+the artist and the title as arguments.  A plugin prints the lyrics to
+standard output and exits with status 0 on success.  On failure, it
+exits with a non-zero status and may print an error message to
+standard error; the status 69 (``EX_UNAVAILABLE``) means "no lyrics
+found".  ncmpc displays the error messages of all plugins if none
+succeeded.
+
+With :command:`lyrics-autosave`, lyrics received from a plugin are
+saved to the cache automatically.
+
+
 Bugs
 ----
 
