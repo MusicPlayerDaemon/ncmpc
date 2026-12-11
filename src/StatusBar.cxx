@@ -136,9 +136,11 @@ StatusBar::UpdateScrollLayout() noexcept
 		return;
 
 	const unsigned window_width = window.GetWidth();
-	if (left_width + right_width >= window_width)
+	if (left_width + right_width >= window_width) {
 		/* there's no room for the center_text */
+		hscroll.Clear();
 		return;
+	}
 
 	const unsigned remaining_width = window_width - (left_width + right_width);
 
@@ -236,7 +238,7 @@ StatusBar::Paint() const noexcept
 		window.String({x, 0}, {right_buffer, right_length});
 	}
 
-	if (!center_text.empty() && left_width + right_length < window_width) {
+	if (!center_text.empty() && left_width + right_width < window_width) {
 		/* display song name */
 
 		SelectStyle(window, Style::STATUS);
@@ -247,7 +249,9 @@ StatusBar::Paint() const noexcept
 			hscroll.Paint();
 		else
 #endif
-			window.String({left_width, 0u}, center_text);
+			window.String({left_width, 0u},
+				      TruncateAtWidthMB(center_text,
+							window_width - left_width - right_width));
 	}
 
 	window.RefreshNoOut();
