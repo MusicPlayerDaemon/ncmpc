@@ -302,6 +302,7 @@ SongPage::AddSong(const struct mpd_song *song) noexcept
 	AppendTag(song, MPD_TAG_ARTIST);
 	AppendTag(song, MPD_TAG_TITLE);
 	AppendTag(song, MPD_TAG_ALBUM);
+	AppendTag(song, MPD_TAG_WORK);
 
 	/* create time string and add it */
 	if (mpd_song_get_duration(song) > 0) {
@@ -330,6 +331,8 @@ SongPage::AddSong(const struct mpd_song *song) noexcept
 	}
 
 	AppendTag(song, MPD_TAG_COMPOSER);
+	AppendTag(song, MPD_TAG_PERFORMER);
+	AppendTag(song, MPD_TAG_CONDUCTOR);
 	AppendTag(song, MPD_TAG_NAME);
 	AppendTag(song, MPD_TAG_DISC);
 	AppendTag(song, MPD_TAG_TRACK);
