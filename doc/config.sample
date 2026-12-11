@@ -16,7 +16,7 @@
 #timeout = 30
 
 ## Use Zeroconf to obtain a list of MPD servers?
-#enable-zeroconf = no
+#enable-zeroconf = yes
 
 ############## Interface ####################
 ## Enable mouse support (if enabled at compile time).
@@ -78,10 +78,10 @@
 #wide-cursor = yes
 
 ## Use the terminal's hardware cursor instead of inverse colors
-#hardware-cursor = yes
+#hardware-cursor = no
 
 ## Hide playlist cursor after x seconds (0 disables this feature).
-#hide-cursor = 5
+#hide-cursor = 0
 
 ## Scroll the title if it is too long for the screen.
 #scroll = yes
@@ -91,13 +91,13 @@
 
 ## list-format
 ## The format used to display songs in the main window.
-#list-format = "%name%|[[%artist%|%performer%|%composer%] - ][%title%|%shortfile%]"
+#list-format = "%name%|[[%artist%|%performer%|%composer%|%albumartist%] - ][%title%|%shortfile%]"
 
 ## The format used to display songs in the search window.
-#search-format = "%name%|[[%artist%|%performer%|%composer%] - ][%title%|%shortfile%]"
+#search-format = "%name%|[[%artist%|%performer%|%composer%|%albumartist%] - ][%title%|%shortfile%]"
 
 ## The format used to display songs on the status line.
-#status-format = "[[%artist%|%performer%|%composer%] - ][%title%|%shortfile%]"
+#status-format = "[[%artist%|%performer%|%composer%|%albumartist%] - ][%title%|%shortfile%]"
 
 ## The time, in seconds, for which status messages will be displayed.
 #status-message-time = 3
@@ -138,7 +138,7 @@
 ## color code. The special color, none, represents the terminals default color.
 
 ## Enable/disable colors.
-#enable-colors = no
+#enable-colors = yes
 
 ## Set the background color.
 #color background = black

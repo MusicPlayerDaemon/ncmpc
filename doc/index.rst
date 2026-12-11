@@ -109,7 +109,7 @@ is 30 seconds.
 
 :command:`enable-zeroconf = yes|no` - Use Zeroconf to obtain a list of
 MPD servers on the local network?  (Requires a ncmpc build with
-``libavahi-client``)
+``libavahi-client``)  Default is ``yes``.
 
 
 Interface
