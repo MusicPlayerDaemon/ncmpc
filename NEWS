@@ -10,6 +10,7 @@ ncmpc 0.56 - not yet released
 * lyrics: fix songs with multiple artists
 * lyrics/google: fail if no lyrics were found
 * lyrics/tekstowo: fix titles with special characters
+* lyrics: fix artists after a comma and titles with parentheses
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

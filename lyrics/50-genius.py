@@ -29,9 +29,9 @@ def normalize_parameter(s):
 base_url = "https://genius.com/"
 artists = normalize_parameter(sys.argv[1])
 title = normalize_parameter(sys.argv[2])
-artists = [artist for artist in artists.split(",")]
+artists = [artist.strip() for artist in artists.split(",")]
 
-title = re.sub(r"\(.*\)", "", title)
+title = re.sub(r"\(.*\)", "", title).strip()
 
 for artist in artists:
     title = title.replace(" ", "-").replace("'", "")
