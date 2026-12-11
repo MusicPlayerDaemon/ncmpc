@@ -18,5 +18,25 @@ gtest = dependency('gtest', main: true,
                    disabler: true,
                    required: get_option('test'))
 
+test(
+  'TestStrfSong',
+  executable(
+    'TestStrfSong',
+    'TestStrfSong.cxx',
+    objects: ncmpc.extract_objects(
+      'src/strfsong.cxx',
+      'src/charset.cxx',
+    ),
+    include_directories: inc,
+    dependencies: [
+      gtest,
+      util_dep,
+      time_dep,
+      fmt_dep,
+      libmpdclient_dep,
+    ],
+  ),
+)
+
 subdir('util')
 subdir('co')
