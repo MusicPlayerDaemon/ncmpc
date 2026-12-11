@@ -6,6 +6,7 @@
 #include "Point.hxx"
 #include "Size.hxx"
 #include "util/TagStructs.hxx"
+#include "config.h"
 
 #include <curses.h>
 
@@ -129,7 +130,7 @@ struct Window {
 		mvwvline(w, p.y, p.x, ch, height);
 	}
 
-#if NCURSES_WIDECHAR
+#ifdef HAVE_CURSES_WIDECHAR
 	void Char(const cchar_t *ch) const noexcept {
 		wadd_wch(w, ch);
 	}
@@ -145,7 +146,7 @@ struct Window {
 	void HLine(Point p, unsigned width, const cchar_t *ch) const noexcept {
 		mvwhline_set(w, p.y, p.x, ch, width);
 	}
-#endif // NCURSES_WIDECHAR
+#endif // HAVE_CURSES_WIDECHAR
 
 	void RefreshNoOut() const noexcept {
 		wnoutrefresh(w);

@@ -237,6 +237,7 @@ else
   curses_color = curses_enhanced or cc.has_header_symbol('curses.h', 'COLOR_PAIR', dependencies: curses_dep)
 endif
 conf.set('HAVE_CURSES_ENHANCED', curses_enhanced)
+conf.set('HAVE_CURSES_WIDECHAR', curses == 'ncursesw' or curses == 'pdcurses')
 
 enable_mouse = get_option('mouse')
 if enable_mouse.disabled()

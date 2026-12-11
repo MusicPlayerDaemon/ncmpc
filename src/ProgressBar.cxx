@@ -4,6 +4,7 @@
 #include "ProgressBar.hxx"
 #include "Styles.hxx"
 #include "ui/Options.hxx"
+#include "config.h"
 
 #include <assert.h>
 
@@ -27,7 +28,7 @@ ProgressBar::Paint() const noexcept
 		SelectStyle(window, Style::PROGRESSBAR);
 
 		if (width > 0) {
-#if NCURSES_WIDECHAR
+#ifdef HAVE_CURSES_WIDECHAR
 			window.HLine({0, 0}, width, WACS_D_HLINE);
 #else
 			window.HLine({0, 0}, width, '=');
