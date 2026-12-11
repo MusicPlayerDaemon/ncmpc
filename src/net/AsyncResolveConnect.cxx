@@ -2,10 +2,13 @@
 // Copyright The Music Player Daemon Project
 
 #include "AsyncResolveConnect.hxx"
-#include "LocalSocketAddress.hxx"
 #include "AddressInfo.hxx"
 #include "Resolver.hxx"
 #include "Features.hxx"
+
+#ifdef HAVE_UN
+#include "LocalSocketAddress.hxx"
+#endif
 
 #include <exception>
 
