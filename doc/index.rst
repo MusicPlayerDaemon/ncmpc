@@ -278,7 +278,7 @@ though many of them are not supported by prevalent terminals:
 
 Example::
 
-  color alert = red blink
+  color alert = red,blink
 
 :command:`color background = COLOR` - Set the default background
 color.
@@ -292,6 +292,9 @@ switching to a specific page.
 
 :command:`color line = COLOR` - Set the color of the line on the
 second row.
+
+:command:`color line-bold = COLOR[,ATTRIBUTE]...` - Set the bold text
+color on the second row.
 
 :command:`color line-flags = COLOR[,ATTRIBUTE]...` - Set the text
 color used to indicate mpd flags on the second row.
