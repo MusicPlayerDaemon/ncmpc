@@ -304,7 +304,7 @@ CommandKeysPage::OnCommand(struct mpdclient &c, Command cmd)
 			CoStart(OverwriteKey(PositionToKeyIndex(lw.GetCursorIndex())));
 		}
 		return true;
-	case Command::DELETE:
+	case Command::DELETE_ITEM:
 		if (IsKeyPosition(lw.GetCursorIndex()))
 			DeleteKey(PositionToKeyIndex(lw.GetCursorIndex()));
 

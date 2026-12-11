@@ -348,7 +348,7 @@ FileBrowserPage::OnCommand(struct mpdclient &c, Command cmd)
 		return false;
 
 	switch(cmd) {
-	case Command::DELETE:
+	case Command::DELETE_ITEM:
 		CoStart(HandleDelete(c));
 		return true;
 

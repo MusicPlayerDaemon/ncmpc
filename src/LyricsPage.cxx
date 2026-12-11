@@ -441,7 +441,7 @@ LyricsPage::OnCommand(struct mpdclient &c, Command cmd)
 			/* lyrics for the song were saved on hard disk */
 			Alert (_("Lyrics saved"));
 		return true;
-	case Command::DELETE:
+	case Command::DELETE_ITEM:
 		if (plugin_cycle == nullptr && artist != nullptr &&
 		    title != nullptr) {
 			Alert(cache.Delete(artist, title)

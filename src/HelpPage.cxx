@@ -125,7 +125,7 @@ static constexpr HelpRow help_text[] = {
 	Heading(N_("Queue screen")),
 	HLINE,
 	{ Command::PLAY, N_("Play") },
-	Command::DELETE,
+	Command::DELETE_ITEM,
 	Command::CLEAR,
 	Command::LIST_MOVE_UP,
 	Command::LIST_MOVE_DOWN,
@@ -146,7 +146,7 @@ static constexpr HelpRow help_text[] = {
 	Command::EDIT,
 #endif
 	Command::SAVE_PLAYLIST,
-	{ Command::DELETE, N_("Delete playlist") },
+	{ Command::DELETE_ITEM, N_("Delete playlist") },
 	Command::GO_PARENT_DIRECTORY,
 	Command::GO_ROOT_DIRECTORY,
 	Command::SCREEN_UPDATE,
@@ -175,7 +175,7 @@ static constexpr HelpRow help_text[] = {
 	{ Command::LYRICS_UPDATE, N_("Download lyrics for currently playing song") },
 	{ Command::EDIT, N_("Add or edit lyrics") },
 	{ Command::SAVE_PLAYLIST, N_("Save lyrics") },
-	{ Command::DELETE, N_("Delete saved lyrics") },
+	{ Command::DELETE_ITEM, N_("Delete saved lyrics") },
 #endif
 #ifdef ENABLE_OUTPUTS_SCREEN
 	Command::NONE,
@@ -197,7 +197,7 @@ static constexpr HelpRow help_text[] = {
 	Heading(N_("Keydef screen")),
 	HLINE,
 	{ Command::PLAY, N_("Edit keydefs for selected command") },
-	{ Command::DELETE, N_("Remove selected keydef") },
+	{ Command::DELETE_ITEM, N_("Remove selected keydef") },
 	{ Command::ADD, N_("Add a keydef") },
 	{ Command::GO_PARENT_DIRECTORY, N_("Go up a level") },
 	{ Command::SAVE_PLAYLIST, N_("Apply and save changes") },

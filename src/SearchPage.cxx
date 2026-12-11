@@ -319,7 +319,7 @@ SearchFilterPage::OnCommand(struct mpdclient &c, Command cmd)
 
 		return false;
 
-	case Command::DELETE:
+	case Command::DELETE_ITEM:
 		if (unsigned i = lw.GetCursorIndex(); i < filter.rows.size()) {
 			filter.rows[i].Clear();
 			SchedulePaint();

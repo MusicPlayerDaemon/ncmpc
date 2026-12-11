@@ -413,7 +413,7 @@ OutputsPage::OnCommand(struct mpdclient &c, Command cmd)
 		Reload(c);
 		return true;
 
-	case Command::DELETE:
+	case Command::DELETE_ITEM:
 		return Delete(c, lw.GetCursorIndex());
 
 	default:

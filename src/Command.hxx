@@ -51,7 +51,7 @@ enum class Command : unsigned {
 	VOLUME_DOWN,
 	SELECT,
 	SELECT_ALL,
-	DELETE,
+	DELETE_ITEM,
 	SHUFFLE,
 	CLEAR,
 	REPEAT,

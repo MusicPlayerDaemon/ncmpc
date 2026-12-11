@@ -580,7 +580,7 @@ QueuePage::OnCommand(struct mpdclient &c, Command cmd)
 		} else
 			return false;
 
-	case Command::DELETE: {
+	case Command::DELETE_ITEM: {
 		const auto range = lw.GetRange();
 		c.RunDeleteRange(range.start_index, range.end_index);
 

@@ -263,7 +263,7 @@ EditPlaylistPage::OnCommand(struct mpdclient &c, Command cmd)
 		return false;
 
 	switch (cmd) {
-	case Command::DELETE:
+	case Command::DELETE_ITEM:
 		return HandleDelete(c);
 
 	case Command::SAVE_PLAYLIST:
