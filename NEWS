@@ -19,6 +19,7 @@ ncmpc 0.56 - not yet released
 * chat: fix missing space after the default prefix
 * song page: show performer, conductor and work
 * search page: find and jump match the displayed "search-format"
+* fix attributes for "browser-directory" and "browser-playlist" colors
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

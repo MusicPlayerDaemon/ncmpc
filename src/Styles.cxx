@@ -260,6 +260,15 @@ ParseBackgroundColor(std::string_view s)
 	throw FmtRuntimeError("{}: {:?}", _("Unknown color"), s);
 }
 
+static void
+AddAttribute(StyleData &d, attr_t attr) noexcept
+{
+	if (d.attr == A_INHERIT)
+		d.attr = A_NORMAL;
+
+	d.attr |= attr;
+}
+
 /**
  * Throws on error.
  */
@@ -280,7 +289,7 @@ ParseStyle(StyleData &d, std::string_view str)
 
 		/* Legacy colors (brightblue,etc) */
 		if (SkipPrefixIgnoreCase(cur, "bright"sv)) {
-			d.attr |= A_BOLD;
+			AddAttribute(d, A_BOLD);
 		}
 
 		/* Colors */
@@ -295,22 +304,22 @@ ParseStyle(StyleData &d, std::string_view str)
 		else if (StringIsEqualIgnoreCase(cur, "grey") ||
 			 StringIsEqualIgnoreCase(cur, "gray")) {
 			d.fg_color = COLOR_BLACK;
-			d.attr |= A_BOLD;
+			AddAttribute(d, A_BOLD);
 		}
 
 		/* Attributes */
 		else if (StringIsEqualIgnoreCase(cur, "standout"))
-			d.attr |= A_STANDOUT;
+			AddAttribute(d, A_STANDOUT);
 		else if (StringIsEqualIgnoreCase(cur, "underline"))
-			d.attr |= A_UNDERLINE;
+			AddAttribute(d, A_UNDERLINE);
 		else if (StringIsEqualIgnoreCase(cur, "reverse"))
-			d.attr |= A_REVERSE;
+			AddAttribute(d, A_REVERSE);
 		else if (StringIsEqualIgnoreCase(cur, "blink"))
-			d.attr |= A_BLINK;
+			AddAttribute(d, A_BLINK);
 		else if (StringIsEqualIgnoreCase(cur, "dim"))
-			d.attr |= A_DIM;
+			AddAttribute(d, A_DIM);
 		else if (StringIsEqualIgnoreCase(cur, "bold"))
-			d.attr |= A_BOLD;
+			AddAttribute(d, A_BOLD);
 		else
 			throw FmtRuntimeError("{}: {:?}",
 					      _("Unknown color"), str);
