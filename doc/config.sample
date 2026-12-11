@@ -116,7 +116,7 @@
 ## Change the XTerm title (ncmpc will not restore the title).
 #set-xterm-title = no
 
-## The format used to for the xterm title when ncmpc is playing.
+## The format used for the xterm title when ncmpc is playing.
 #xterm-title-format = "ncmpc: [%name%|[[%artist%|%performer%|%composer%] - ][%title%|%shortfile%]]"
 
 ## Automatically save the lyrics after receiving them.

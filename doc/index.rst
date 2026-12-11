@@ -6,7 +6,7 @@ Description
 -----------
 
 ncmpc is a command-line client for the `Music Player Daemon
-<http://www.musicpd.org/>`__ (MPD).
+<https://www.musicpd.org/>`__ (MPD).
 
 By default, ncmpc connects to the local MPD instance.  A different MPD
 instance can be selected using the command line options
@@ -127,7 +127,7 @@ choices, if enabled at compile time, are:
  ``help``, ``playlist``, ``browse``, ``library``, ``search``,
  ``lyrics``, ``outputs``, ``chat``, ``song``, ``keydef``
 
-The default is ``playlist browser``, i.e. the "Tab" key cycles only
+The default is ``playlist browse``, i.e. the "Tab" key cycles only
 between those two pages.
 
 :command:`library-page-tags = TAG1 TAG2 ...` - A list of tags to group
@@ -178,7 +178,7 @@ used to receive lyrics on the lyrics screen.
 :command:`text-editor = EDITOR` - The text editor used for editing
 lyrics.
 
-:command:`chat-prefix = PREFIX` - Prefix messages send with the chat
+:command:`chat-prefix = PREFIX` - Prefix messages sent with the chat
 screen with PREFIX.  By default they are prefixed with the current
 user name enclosed by ``<`` and ``>`` and a space (i.e. "<name> ").
 
@@ -232,7 +232,7 @@ bar when playing a stream.
 :command:`set-xterm-title = yes|no` - Change the XTerm title (ncmpc
 will not restore the title).
 
-:command:`xterm-title-format = SONG FORMAT` - The format used to for
+:command:`xterm-title-format = SONG FORMAT` - The format used for
 the xterm title when ncmpc is playing.
 
 
@@ -419,7 +419,7 @@ client-to-client protocol available in MPD 0.17 or higher to
 communicate with other clients.  In order to receive messages it
 subscribes to the channel with the name "chat", and displays any
 message sent there as-is.  When the user enters a message, it is first
-with the prefix specified by the :command:`chat-prefix` option (or the
+prefixed as specified by the :command:`chat-prefix` option (or with the
 default prefix), and then sent to the "chat" channel for others to
 read.
 
@@ -431,11 +431,11 @@ Report bugs on https://github.com/MusicPlayerDaemon/ncmpc/issues
 
 
 Note
----
+----
 
 Since MPD uses UTF-8, ncmpc needs to convert characters to the charset
 used by the local system.  If you get character conversion errors when
-your running ncmpc you probably need to set up your locale.  This is
+you are running ncmpc you probably need to set up your locale.  This is
 done by setting any of the :envvar:`LC_CTYPE`, :envvar:`LANG` or
 :envvar:`LC_ALL` environment variables (:envvar:`LC_CTYPE` only
 affects character handling).
