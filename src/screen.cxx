@@ -479,6 +479,9 @@ ScreenManager::HideModalDialog([[maybe_unused]] ModalDialog &m) noexcept
 	m.OnLeave(status_bar.GetWindow());
 
 	status_bar.ResumeScroll();
+
+	/* the completion list may have been painted on it */
+	main_dirty = true;
 	SchedulePaint();
 }
 
@@ -492,6 +495,7 @@ ScreenManager::CancelModalDialog(ModalDialog &m) noexcept
 	m.InvokeCancel();
 
 	status_bar.ResumeScroll();
+	main_dirty = true;
 	SchedulePaint();
 }
 
