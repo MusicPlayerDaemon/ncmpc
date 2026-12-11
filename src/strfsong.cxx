@@ -5,6 +5,7 @@
 #include "charset.hxx"
 #include "time/Format.hxx"
 #include "util/CharUtil.hxx"
+#include "util/LocaleString.hxx"
 #include "util/UriUtil.hxx"
 #include "TagMask.hxx"
 
@@ -221,8 +222,10 @@ _strfsong(char *const s0, char *const end,
 			if (s != old) {
 				found = true;
 
-				if (short_tag && s > old + 25)
-					s = std::copy_n("...", 3, old + 22);
+				if (const std::string_view v{old, s};
+				    short_tag && StringWidthMB(v) > 25)
+					s = std::copy_n("...", 3,
+							old + TruncateAtWidthMB(v, 22).size());
 			} else
 				missed = true;
 

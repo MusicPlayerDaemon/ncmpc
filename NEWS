@@ -29,6 +29,7 @@ ncmpc 0.56 - not yet released
 * new command "insert" to insert songs after the current song
 * install the Turkish translation
 * fix display of unknown or empty song format specifiers
+* fix %shortalbum% with multi-byte characters
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
