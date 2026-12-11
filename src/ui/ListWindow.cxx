@@ -38,9 +38,12 @@ ListWindow::Paint(Window window, const ListRenderer &renderer) const noexcept
 
 	EndRowStyle(window);
 
-	if (ui_options.hardware_cursor && IsVisible(GetCursorIndex())) {
-		curs_set(1);
-		window.MoveCursor({0u, GetCursorIndex() - GetOrigin()});
+	if (ui_options.hardware_cursor) {
+		if (IsCursorVisible() && IsVisible(GetCursorIndex())) {
+			curs_set(1);
+			window.MoveCursor({0u, GetCursorIndex() - GetOrigin()});
+		} else
+			curs_set(0);
 	}
 }
 
