@@ -48,7 +48,7 @@ for artist in artists:
     try:
         r.raise_for_status()
     except:
-        exit(1)
+        continue
     soup = bs4.BeautifulSoup(r.text, "html5lib")
     try:
         lyrics_container = soup.select_one("div[data-lyricid]")
@@ -60,8 +60,10 @@ for artist in artists:
             break
         exit(0)
     except IndexError:
-        print("Lyrics not found :(")
-        exit(1)
+        continue
     except Exception as e:
         print("Unknown error: ", e)
         exit(2)
+
+print("Lyrics not found :(", file=sys.stderr)
+exit(1)

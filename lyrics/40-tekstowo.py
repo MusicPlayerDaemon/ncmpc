@@ -45,8 +45,7 @@ for artist in artists:
         if re.search(title, normalize_parameter(x.text).split(" - ")[1])
     ]
     if not matches:
-        print("Lyrics not found :(", file=sys.stderr)
-        exit(1)
+        continue
 
     # first match is a good match
     song_url = f'https://www.tekstowo.pl{matches[0].get("href")}'
@@ -55,3 +54,6 @@ for artist in artists:
     soup = bs4.BeautifulSoup(r.text, "lxml")
     print(soup.select_one("#songText .inner-text").text)
     exit(0)
+
+print("Lyrics not found :(", file=sys.stderr)
+exit(1)

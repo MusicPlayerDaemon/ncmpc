@@ -40,7 +40,7 @@ for artist in artists:
     try:
         r.raise_for_status()
     except:
-        exit(1)
+        continue
     soup = bs4.BeautifulSoup(r.text, "html5lib")
     lyrics = [
         x.getText("\n") for x in soup.find(attrs={"data-lyrics-container": "true"})
@@ -53,3 +53,5 @@ for artist in artists:
         )
     )
     exit(0)
+
+exit(1)

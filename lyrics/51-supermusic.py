@@ -57,8 +57,7 @@ for artist in artists:
     # filter on artist name
     results = [x for x in results if normalize_parameter(x.text) == artist]
     if not results:
-        print("Lyrics not found :(", file=sys.stderr)
-        exit(1)
+        continue
     song_url = f'{base_url}{results[0]["href"]}'
     song_id = re.search(r"idpiesne=(.*)", song_url).group(1)
     r = requests.get(f"{base_url}export.php?idpiesne={song_id}&typ=TXT")
@@ -74,3 +73,6 @@ for artist in artists:
         )
     )
     exit(0)
+
+print("Lyrics not found :(", file=sys.stderr)
+exit(1)

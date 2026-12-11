@@ -45,8 +45,7 @@ for artist in artists:
         x for x in matches if f"{artist} - {title}" == normalize_parameter(x.text)
     ]
     if not matches:
-        print("Lyrics not found :(", file=sys.stderr)
-        exit(1)
+        continue
 
     # first match is a good match
     song_url = f'{base_url}{matches[0].get("href")}'
@@ -67,3 +66,6 @@ for artist in artists:
     )
     print("\n".join(["\n".join([x.text for x in x]) for x in lyrics_paragraphs]))
     exit(0)
+
+print("Lyrics not found :(", file=sys.stderr)
+exit(1)
