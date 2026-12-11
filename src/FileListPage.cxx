@@ -81,7 +81,7 @@ FileListPage::GetListItemText(std::span<char> buffer,
 	} else if (mpd_entity_get_type(entity) == MPD_ENTITY_TYPE_SONG) {
 		const auto *song = mpd_entity_get_song(entity);
 
-		return strfsong(buffer, options.list_format.c_str(), *song);
+		return strfsong(buffer, song_format, *song);
 	} else if (mpd_entity_get_type(entity) == MPD_ENTITY_TYPE_PLAYLIST) {
 		const auto *playlist = mpd_entity_get_playlist(entity);
 		const char *name = GetUriFilename(mpd_playlist_get_path(playlist));
