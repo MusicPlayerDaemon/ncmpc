@@ -74,6 +74,9 @@ ListWindow::Find(const ListText &text,
 {
 	unsigned i = GetCursorIndex() + 1;
 
+	if (GetLength() == 0)
+		return false;
+
 	MatchExpression m;
 	if (!m.Compile(str, false))
 		return false;
@@ -92,8 +95,6 @@ ListWindow::Find(const ListText &text,
 			i++;
 		}
 		if (wrap) {
-			if (i == 0) /* empty list */
-				return 1;
 			i=0; /* first item */
 			if (ui_options.bell_on_wrap) {
 				Bell();
