@@ -33,7 +33,7 @@ CharSizeMB(std::string_view s) noexcept;
 
 /**
  * Find the start of the last multi-byte character in the given
- * string.
+ * string.  An invalid byte counts as one character.
  */
 [[gnu::pure]]
 const char *

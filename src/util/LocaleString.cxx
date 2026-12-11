@@ -72,18 +72,26 @@ const char *
 LastCharMB(std::string_view s) noexcept
 {
 	const char *const end = s.data() + s.size();
-	const char *p = s.data() + s.size();
 
-	while (p > s.data()) {
-		--p;
+	for (std::size_t n = 1; n <= s.size(); ++n) {
+		const char *p = end - n;
 
 		std::mbstate_t mb{};
-		const std::size_t length = std::mbrlen(p, end - p, &mb);
-		if (length != static_cast<std::size_t>(-1))
-			break;
+		const std::size_t length = std::mbrlen(p, n, &mb);
+		if (length == static_cast<std::size_t>(-1))
+			/* maybe a continuation byte; go back further */
+			continue;
+
+		if (length == n || length == static_cast<std::size_t>(-2))
+			/* a (possibly incomplete) character which ends
+			   at the end of the string */
+			return p;
+
+		break;
 	}
 
-	return p;
+	/* invalid sequence: treat the last byte as a character */
+	return s.empty() ? end : end - 1;
 }
 
 const char *
