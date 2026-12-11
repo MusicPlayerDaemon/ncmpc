@@ -40,7 +40,6 @@ def main():
 
         for p in p_tags:
             print(p.text)
-            exit(1)
 
     except Exception as e:
         print("Unknown error: ", e, file=sys.stderr)
