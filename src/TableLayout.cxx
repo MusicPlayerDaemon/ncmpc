@@ -25,27 +25,21 @@ TableLayout::Calculate(unsigned screen_width) noexcept
 
 	/* check how many columns fit on the screen */
 
-	unsigned remaining_width = screen_width - structure.columns.front().min_width - 1;
+	unsigned remaining_width = screen_width - structure.columns.front().min_width;
 	size_t n_visible = 1;
 	float fraction_sum = structure.columns.front().fraction_width;
 
 	for (size_t i = 1; i < structure.columns.size(); ++i) {
 		auto &c = structure.columns[i];
 
-		if (remaining_width < c.min_width)
+		/* plus one for the vertical line */
+		if (remaining_width < c.min_width + 1)
 			/* this column doesn't fit, stop here */
 			break;
 
 		++n_visible;
 		fraction_sum += c.fraction_width;
-		remaining_width -= c.min_width;
-
-		if (remaining_width == 0)
-			/* no room for the vertical line */
-			break;
-
-		/* subtract the vertical line */
-		--remaining_width;
+		remaining_width -= c.min_width + 1;
 	}
 
 	/* distribute the remaining width */

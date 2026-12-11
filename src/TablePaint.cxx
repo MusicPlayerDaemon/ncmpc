@@ -24,6 +24,7 @@ PaintTableRow(const Window window, unsigned width,
 	const auto color = highlight ? Style::LIST_BOLD : Style::LIST;
 	SelectRowStyle(window, color, selected);
 
+	unsigned x = 0;
 	const size_t n_columns = layout.structure.columns.size();
 	for (size_t i = 0; i < n_columns; ++i) {
 		const auto &cl = layout.columns[i];
@@ -31,20 +32,26 @@ PaintTableRow(const Window window, unsigned width,
 		if (cl.width == 0)
 			break;
 
-		if (i > 0)
+		if (i > 0) {
 			/* this space is a placeholder just to move
 			   the cursor and will be overwritten with
 			   ACS_VLINE by PaintTableLines() */
 			window.Char(' ');
+			++x;
+		}
 
 		char buffer[1024];
 
 		std::string_view s = TruncateAtWidthMB(strfsong(buffer, cs.format.c_str(), song), cl.width);
 		window.String(s);
 		FillSpace(window, cl.width - StringWidthMB(s));
+		x += cl.width;
 	}
 
-	ClearRowEnd(window, width, selected);
+	/* on a full row, the cursor has already wrapped (or, on the
+	   bottom row, would erase the last character) */
+	if (x < width)
+		ClearRowEnd(window, width, selected);
 }
 
 void
