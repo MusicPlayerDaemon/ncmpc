@@ -34,6 +34,13 @@ common_cppflags = [
   '-D_GNU_SOURCE',
 ]
 
+if host_machine.system() == 'windows'
+  common_cppflags += [
+    # don't let <windows.h> include <winsock.h>
+    '-DWIN32_LEAN_AND_MEAN',
+  ]
+endif
+
 test_global_common_flags = [
   '-fvisibility=hidden',
 ]
