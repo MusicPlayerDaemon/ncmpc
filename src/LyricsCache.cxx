@@ -157,6 +157,7 @@ DeleteFile(const std::string &path) noexcept
 bool
 LyricsCache::Delete(const char *artist, const char *title) noexcept
 {
-	return DeleteFile(::MakePath(directory, artist, title)) ||
-		DeleteFile(::MakePath(legacy_directory, artist, title));
+	const bool deleted = DeleteFile(::MakePath(directory, artist, title));
+	return DeleteFile(::MakePath(legacy_directory, artist, title)) ||
+		deleted;
 }
