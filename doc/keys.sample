@@ -2,9 +2,9 @@
 ## Key bindings for ncmpc (~/.config/ncmpc/keys)
 ## 
 ##
-## Its possible to bind maximum three keys to a command
+## It's possible to bind a maximum of three keys to a command.
 ## Keys can be defined with a character or a decimal/hexadecimal value.
-## A command can be disabled by binding it to 0 (key bind quit = 0).
+## A command can be disabled by binding it to 0 (key quit = 0).
 ## 
 ## Example - bind the Q key to quit in three different ways:
 ## (character, decimal [81], hexadecimal [51])
@@ -110,7 +110,7 @@ key move-down = 10
 ## Update screen
 key update = 12
 
-## Toggle find mode
+## Toggle wrapped find mode
 key wrap-mode = 'w'
 
 ## Toggle auto center mode
