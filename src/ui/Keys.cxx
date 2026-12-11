@@ -4,10 +4,6 @@
 #include "Keys.hxx"
 
 #ifdef NCURSES_VERSION
-#include <string.h>
-#endif
-
-#ifdef NCURSES_VERSION
 int key_control_up, key_control_down, key_control_left, key_control_right;
 int key_control_delete;
 
@@ -35,19 +31,10 @@ InitKeys() noexcept
 	/* define Alt-* keys which for some reasons aren't defined by
 	   default (tested with ncurses 6.1 on Linux) */
 
-	if (!key_defined("M-^@")) {
-		char buffer[8];
-		buffer[0] = 033;
-
-		for (int i = 0x80; i <= 0xff; ++i) {
-			const char *name = keyname(i);
-			if (name != nullptr && name[0] == 'M' &&
-			    name[1] == '-' && name[2] != 0 &&
-			    (name[3] == 0 || name[4] == 0)) {
-				strcpy(buffer + 1, name + 2);
-				define_key(buffer, i);
-			}
-		}
+	char buffer[] = {033, 0, 0};
+	for (int i = 0x81; i <= 0xff; ++i) {
+		buffer[1] = i & 0x7f;
+		define_key(buffer, i);
 	}
 
 	key_control_up = GetKeyCode("kUP5");

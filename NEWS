@@ -15,6 +15,7 @@ ncmpc 0.56 - not yet released
 * fix searching in an empty list
 * fix mouse clicks below the last item of a scrolled list
 * hide the hardware cursor if the list cursor is hidden
+* fix Alt+Ctrl hotkeys
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
