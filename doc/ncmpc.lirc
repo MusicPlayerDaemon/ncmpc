@@ -1,225 +1,198 @@
 #
-# Sample .lirc file for usage with irpty and ncmpc
-# 
-# $ irpty ./ncmpc.lirc -- ncmpc
-# 
+# Sample LIRC configuration for ncmpc
+#
+# Copy these entries to ~/.lircrc (see lircrc(5)); the "config" value
+# is the name of an ncmpc command (see keys.sample).
+#
 
-
-
-Begin
+begin
+	prog   = ncmpc
 	remote = *
 	button = CD_VOL-
-	prog   = irpty
 	repeat = 1
-	config = -
+	config = volume-down
 end
 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_VOL+
-	prog   = irpty
 	repeat = 1
-	config = +
+	config = volume-up
 end
 
-Begin
+begin
+	prog   = ncmpc
 	remote = *
 	button = CD_SEEK_BACK
-	prog   = irpty
 	repeat = 1
-	config = b
+	config = seek-backward
 end
 
 begin
+	prog   = ncmpc
 	remote = *
-	button = CD_SEEL_FORW
-	prog   = irpty
+	button = CD_SEEK_FORW
 	repeat = 1
-	config = f
+	config = seek-forward
 end
 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_STOP
-	prog   = irpty
-	repeat = 0
-	config = s
+	repeat = 1
+	config = stop
 end
 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_NEXT
-	prog   = irpty
-	repeat = 0
-	config = >
+	repeat = 1
+	config = next
 end
 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_PREV
-	prog   = irpty
-	repeat = 0
-	config = <
+	repeat = 1
+	config = prev
 end
 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_PAUSE
-	prog   = irpty
-	repeat = 0
-	config = P
+	repeat = 1
+	config = pause
 end
 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_PLAY
-	prog   = irpty
-	repeat = 0
-	config = \r
+	repeat = 1
+	config = play
 end
 
-# Switch screen (Playlist/Browse)
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_EJECT
-	prog   = irpty
-	repeat = 0
-	config = \x9
+	repeat = 1
+	config = screen-next
 end
 
-
-# move: Up
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_2
-	prog   = irpty
-	repeat = 2
-	config = k
+	repeat = 1
+	config = up
 end
 
-# move: Down
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_8
-	prog   = irpty
-	repeat = 2
-	config = j
+	repeat = 1
+	config = down
 end
 
-# move: Center (update)
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_5
-	prog   = irpty
-	repeat = 0
-	config = u
+	repeat = 1
+	config = update
 end
 
-# Auto center
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_CHECK
-	prog   = irpty
-	config = U
+	repeat = 1
+	config = autocenter-mode
 end
 
-
-# move: home
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_1
-	prog   = irpty
-	repeat = 0
-	config = \A
+	repeat = 1
+	config = home
 end
 
-# move: end
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_7
-	prog   = irpty
-	repeat = 0
-	config = \E
+	repeat = 1
+	config = end
 end
 
-# move: PgUp
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_3
-	prog   = irpty
-	repeat = 0
-	config = A
+	repeat = 1
+	config = pgup
 end
 
-# move: PgDn
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_9
-	prog   = irpty
-	repeat = 0
-	config = B
+	repeat = 1
+	config = pgdn
 end
 
-
-# Add/Select song 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_INDEX_NEXT
-	prog   = irpty
-	repeat = 0
-	config = \x20
+	repeat = 1
+	config = select
 end
 
-# Delete song 
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_INDEX_PREV
-	prog   = irpty
-	repeat = 0
-	config = d
+	repeat = 1
+	config = delete
 end
 
-# Clear playlist
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_CLEAR
-	prog   = irpty
-	repeat = 0
-	config = c
+	repeat = 1
+	config = clear
 end
 
-# Random
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_RANDOM
-	prog   = irpty
-	repeat = 0
-	config = z
+	repeat = 1
+	config = random
 end
 
-# repeat
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_REPEAT
-	prog   = irpty
-	repeat = 0
-	config = r
+	repeat = 1
+	config = repeat
 end
 
-# crossfade
 begin
+	prog   = ncmpc
 	remote = *
 	button = CD_TIME_FADE
-	prog   = irpty
-	repeat = 0
-	config = x
+	repeat = 1
+	config = crossfade
 end
-
-begin
-	remote = *
-	button = CD_TIME
-	prog   = irpty
-	repeat = 0
-	config = t
-end
-
