@@ -2,6 +2,7 @@ src/Bindings.cxx
 src/ChatPage.cxx
 src/Command.cxx
 src/ConfigParser.cxx
+src/ConnectionsPage.cxx
 src/CustomColors.cxx
 src/EditPlaylistPage.cxx
 src/FileBrowserPage.cxx
@@ -19,10 +20,9 @@ src/SearchPage.cxx
 src/SongPage.cxx
 src/StatusBar.cxx
 src/Styles.cxx
-src/TabBar.cxx
+src/SwitchPage.cxx
 src/TagListPage.cxx
 src/TitleBar.cxx
-src/ui/dialogs/YesNoDialog.cxx
 src/i18n.h
 src/page/FindSupport.cxx
 src/page/ListPage.cxx
