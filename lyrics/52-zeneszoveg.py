@@ -48,7 +48,7 @@ def get_artist_url(artist):
             break
     else:
         print("Artist not found :(", file=sys.stderr)
-        exit(1)
+        return None
     return match[0].get("href")
 
 
@@ -63,7 +63,7 @@ def get_title_url(artist_url, title):
     ]
     if not match:
         print("Song not found :(", file=sys.stderr)
-        exit(1)
+        return None
     return match[0]
 
 
@@ -74,7 +74,7 @@ def get_lyrics(title_url):
     lyrics = soup.select_one("div.lyrics-plain-text")
     if not lyrics:
         print("Lyrics not found :(", file=sys.stderr)
-        exit(1)
+        return None
     lyrics = lyrics.text.lstrip()
     return lyrics
 
@@ -88,7 +88,15 @@ base_url = "https://kulfoldi.zeneszoveg.hu/"
 
 for artist in artists:
     artist_url = get_artist_url(artist)
+    if not artist_url:
+        continue
     title_url = get_title_url(artist_url, title)
+    if not title_url:
+        continue
     lyrics = get_lyrics(title_url)
+    if not lyrics:
+        continue
     print(lyrics)
     exit(0)
+
+exit(1)
