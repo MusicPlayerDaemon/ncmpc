@@ -46,6 +46,9 @@
 ## Wrapped cursor movement.
 #wrap-around = no
 
+## When using the jump command, search for the prefix of an entry.
+#jump-prefix-only = yes
+
 ## Ring bell when find wraps around.
 #bell-on-wrap = yes
 
