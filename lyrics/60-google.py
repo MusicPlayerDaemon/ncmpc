@@ -62,7 +62,7 @@ for artist in artists:
     except IndexError:
         continue
     except Exception as e:
-        print("Unknown error: ", e)
+        print("Unknown error: ", e, file=sys.stderr)
         exit(2)
 
 print("Lyrics not found :(", file=sys.stderr)

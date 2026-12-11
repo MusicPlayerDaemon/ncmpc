@@ -35,7 +35,7 @@ def main():
         p_tags = soup.find_all("p", {"class": "mxm-lyrics__content"})
         if len(p_tags) == 0:
             # Sometimes musixmatch shows a "Restricted Lyrics" page with a 200 status code
-            print("Unable to get lyrics :(")
+            print("Unable to get lyrics :(", file=sys.stderr)
             exit(1)
 
         for p in p_tags:
