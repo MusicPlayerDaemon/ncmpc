@@ -16,6 +16,7 @@
 #endif
 
 #include <cassert>
+#include <cwchar>
 #include <utility> // for std::exchange()
 
 #include <string.h>
@@ -233,6 +234,10 @@ TextInputDialog::InsertByte([[maybe_unused]] const Window window, int key) noexc
 
 		buffer[length++] = window.GetChar();
 	}
+
+	if (std::mbstate_t mb{}; std::mbrlen(buffer, length, &mb) != length)
+		/* incomplete or invalid, e.g. an Alt key */
+		return;
 
 	value.insert(cursor, buffer, length);
 
