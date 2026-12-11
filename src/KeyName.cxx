@@ -80,7 +80,7 @@ GetKeyName(int key) noexcept
 		}
 	}
 
-	if (key < 256 && IsAlphaNumericASCII(key))
+	if (key < 256 && IsAlphaNumericASCII(char(key)))
 		snprintf(buf, sizeof(buf), "\'%c\'", key);
 	else
 		snprintf(buf, sizeof(buf), "%d", key);
