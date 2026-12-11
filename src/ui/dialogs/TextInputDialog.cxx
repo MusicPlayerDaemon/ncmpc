@@ -415,6 +415,8 @@ TextInputDialog::OnKey(const Window window, int key)
 		cursor = 0;
 		InvokeModifiedCallback();
 		break;
+	case AltKey(KEY_BACKSPACE2):
+	case AltKey(KEY_BACKSPACE3):
 	case KEY_CTL('W'):
 		if (const std::size_t old_cursor = cursor;
 		    MoveCursorWordLeft(), cursor < old_cursor) {
