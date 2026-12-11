@@ -445,6 +445,24 @@ default prefix), and then sent to the "chat" channel for others to
 read.
 
 
+Infrared Remote Control
+-----------------------
+
+If ncmpc has been compiled with LIRC support, it reads the LIRC client
+configuration (usually :file:`~/.lircrc`, see :manpage:`lircrc(5)`)
+and executes the commands of all entries with ``prog = ncmpc``.  The
+``config`` value is the name of an ncmpc command (like in the key
+bindings file), e.g.::
+
+ begin
+     prog = ncmpc
+     button = KEY_VOLUMEUP
+     config = volume-up
+ end
+
+An example file (:file:`ncmpc.lirc`) is shipped with ncmpc.
+
+
 Lyrics
 ------
 
