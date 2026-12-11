@@ -14,6 +14,7 @@ static constexpr bool
 is_local_socket(const char *host) noexcept
 {
 #ifndef HAVE_UN
+	(void)host;
 	return false;
 #elifdef __linux__
 	// Linux has abstract sockets (starting with '@')
