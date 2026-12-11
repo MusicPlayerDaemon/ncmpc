@@ -389,7 +389,8 @@ delimiters are: ``%artist%``, ``%albumartist%``, ``%composer%``,
 ``%performer%``, ``%conductor%``, ``%title%``, ``%work%``, ``%grouping%``,
 ``%album%``, ``%shortalbum%``, ``%label%``,
 ``%track%``, ``%disc%``, ``%genre%``, ``%name%``, ``%time%``,
-``%date%``, ``%file%``, ``%shortfile%``.
+``%date%``, ``%file%``, ``%shortfile%``, ``%prio%`` (the priority of
+a song in the queue).
 
 The ``[]`` operators are used to group output such that if none of the
 metadata delimiters between ``[`` and ``]`` are matched, then none of

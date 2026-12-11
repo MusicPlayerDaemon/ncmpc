@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <charconv>
 
 #include <string.h>
 
@@ -211,6 +212,9 @@ _strfsong(char *const s0, char *const end,
 			if (duration > 0)  {
 				value = format_duration_short(buffer, duration);
 			}
+		} else if (name == "prio"sv) {
+			if (const unsigned prio = mpd_song_get_prio(&song); prio > 0)
+				value = {buffer, std::to_chars(std::begin(buffer), std::end(buffer), prio).ptr};
 		}
 
 		/* advance past the specifier */

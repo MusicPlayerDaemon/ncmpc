@@ -67,6 +67,13 @@ TEST(StrfSong, Tags)
 	EXPECT_EQ(Format("%shortfile%", *stream), "http://example.com/foo/bar");
 }
 
+TEST(StrfSong, Prio)
+{
+	const auto s = MakeSong("x", {{"Title", "Title"}, {"Prio", "42"}});
+	EXPECT_EQ(Format("[(%prio%) ]%title%", *s), "(42) Title");
+	EXPECT_EQ(Format("[(%prio%) ]%title%", *song), "Title");
+}
+
 TEST(StrfSong, MultiValue)
 {
 	const auto s = MakeSong("x", {{"Artist", "A"}, {"Artist", "B"}});

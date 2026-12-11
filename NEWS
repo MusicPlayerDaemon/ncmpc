@@ -40,6 +40,7 @@ ncmpc 0.56 - not yet released
 * distinguish Alt keys from non-ASCII characters
 * text input: Alt-Backspace deletes the previous word
 * text input: Ctrl-Backspace deletes the previous word
+* song format: add %prio%
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
