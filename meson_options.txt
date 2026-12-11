@@ -3,7 +3,7 @@ option('eventfd', type: 'boolean', value: true, description: 'Use eventfd() on L
 option('signalfd', type: 'boolean', value: true, description: 'Use signalfd() on Linux')
 
 option('curses', type: 'combo',
-  choices: ['ncursesw', 'ncurses', 'auto'],
+  choices: ['ncursesw', 'ncurses', 'pdcurses', 'auto'],
   value: 'auto',
   description: 'Choose which curses implementation to use')
 

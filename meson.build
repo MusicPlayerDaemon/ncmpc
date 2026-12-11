@@ -19,6 +19,9 @@ project(
     # If we build libmpdclient, it should be linked statically into
     # our executable.
     'libmpdclient:default_library=static',
+
+    'pdcursesmod:werror=false',
+    'pdcursesmod:warning_level=0',
   ],
   license: 'GPLv2+',
 )
@@ -158,10 +161,16 @@ conf.set('ENABLE_ASYNC_CONNECT', async_connect)
 conf.set('ENABLE_MULTIBYTE', get_option('multibyte'))
 
 curses = get_option('curses')
+if curses == 'auto' and host_machine.system() == 'windows'
+  curses = 'pdcurses'
+endif
+
 if curses == 'ncursesw'
   curses_dep = dependency('ncursesw')
 elif curses == 'ncurses'
   curses_dep = dependency('ncurses')
+elif curses == 'pdcurses'
+  curses_dep = dependency('pdcurses')
 else
   curses_dep = dependency('ncursesw', required: false)
   if curses_dep.found()
@@ -180,16 +189,15 @@ else
         curses = 'ncurses'
       endif
 
-      # TODO: find other curses implementation (pdcurses?)
     endif
   endif
 endif
 
-if not cc.has_header('curses.h', dependencies: curses_dep)
+if curses != 'pdcurses' and not cc.has_header('curses.h', dependencies: curses_dep)
   error('No curses header found')
 endif
 
-if curses == 'ncursesw'
+if curses == 'ncursesw' or curses == 'pdcurses'
   curses_enhanced = true
   curses_color = true
 elif curses == 'ncurses'
@@ -204,7 +212,6 @@ elif curses == 'ncurses'
     dependencies: curses_dep,
   )
 else
-  # TODO: test this with pdcurses
   curses_enhanced = cc.has_header_symbol('curses.h', '_XOPEN_CURSES', dependencies: curses_dep)
   curses_color = curses_enhanced or cc.has_header_symbol('curses.h', 'COLOR_PAIR', dependencies: curses_dep)
 endif
@@ -213,7 +220,7 @@ conf.set('HAVE_CURSES_ENHANCED', curses_enhanced)
 enable_mouse = get_option('mouse')
 if enable_mouse.disabled()
   enable_mouse = false
-elif cc.has_function('getmouse', dependencies: curses_dep)
+elif curses == 'pdcurses' or cc.has_function('getmouse', dependencies: curses_dep)
   enable_mouse = true
 elif enable_mouse.auto()
   enable_mouse = false
