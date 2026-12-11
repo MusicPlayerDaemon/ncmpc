@@ -53,11 +53,13 @@ for artist in artists:
     try:
         lyrics_container = soup.select_one("div[data-lyricid]")
         if not lyrics_container: raise IndexError
+        lyrics = []
         for tag in lyrics_container:
             lyrics = tag.find_all("span")
-            for lyric in lyrics:
-                print(lyric.text)
             break
+        if not lyrics: raise IndexError
+        for lyric in lyrics:
+            print(lyric.text)
         exit(0)
     except IndexError:
         continue

@@ -8,6 +8,7 @@ ncmpc 0.56 - not yet released
 * lyrics: don't save error messages as lyrics
 * lyrics/musixmatch: fix success detection
 * lyrics: fix songs with multiple artists
+* lyrics/google: fail if no lyrics were found
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
