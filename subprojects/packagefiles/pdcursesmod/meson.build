@@ -11,6 +11,7 @@ cc = meson.get_compiler('c')
 pdc_args = [
   '-DPDC_WIDE',
   '-DPDC_FORCE_UTF8',
+  '-DPDC_RGB',
 ]
 
 inc = include_directories('.')
