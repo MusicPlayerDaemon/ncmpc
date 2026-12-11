@@ -11,10 +11,10 @@
 #include "Options.hxx"
 #include "strfsong.hxx"
 #include "Completion.hxx"
+#include "CompletionListPage.hxx"
 #include "Styles.hxx"
 #include "SongRowPaint.hxx"
 #include "screen.hxx"
-#include "screen_utils.hxx"
 #include "db_completion.hxx"
 #include "page/ListPage.hxx"
 #include "ui/dialogs/TextInputDialog.hxx"
@@ -244,7 +244,7 @@ class DatabaseCompletion final : public Completion {
 	ScreenManager &screen;
 	struct mpdclient &c;
 	std::set<std::string, std::less<>> dir_list;
-	CompletionListState list_state;
+	CompletionListPage list_page{screen};
 
 public:
 	DatabaseCompletion(ScreenManager &_screen,
@@ -280,8 +280,9 @@ DatabaseCompletion::Post(std::string_view line, Range range) noexcept
 {
 	if (range.begin() != range.end() &&
 	    std::next(range.begin()) != range.end())
-		screen_display_completion_list(screen.main_window, line, range,
-					       list_state);
+		list_page.Show(line, range);
+	else
+		list_page.Hide();
 }
 
 #endif

@@ -7,8 +7,8 @@
 #include "i18n.h"
 #include "charset.hxx"
 #include "Completion.hxx"
+#include "CompletionListPage.hxx"
 #include "screen.hxx"
-#include "screen_utils.hxx"
 #include "ui/dialogs/TextInputDialog.hxx"
 #include "ui/dialogs/YesNoDialog.hxx"
 #include "client/mpdclient.hxx"
@@ -22,7 +22,7 @@
 class PlaylistNameCompletion final : public Completion {
 	ScreenManager &screen;
 	struct mpdclient &c;
-	CompletionListState list_state;
+	CompletionListPage list_page{screen};
 
 public:
 	PlaylistNameCompletion(ScreenManager &_screen,
@@ -50,8 +50,9 @@ PlaylistNameCompletion::Post(std::string_view value,
 {
 	if (range.begin() != range.end() &&
 	    std::next(range.begin()) != range.end())
-		screen_display_completion_list(screen.main_window, value, range,
-					       list_state);
+		list_page.Show(value, range);
+	else
+		list_page.Hide();
 }
 
 #endif
