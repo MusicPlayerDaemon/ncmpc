@@ -36,8 +36,22 @@ common_cppflags = [
 
 if host_machine.system() == 'windows'
   common_cppflags += [
+    # enable Windows Vista APIs
+    '-DWINVER=0x0600', '-D_WIN32_WINNT=0x0600',
+
+    # enable Unicode support (TCHAR=wchar_t) in the Windows API (macro
+    # "UNICODE) and the C library (macro "_UNICODE")
+    '-DUNICODE', '-D_UNICODE',
+
     # don't let <windows.h> include <winsock.h>
     '-DWIN32_LEAN_AND_MEAN',
+
+    # disable more Windows APIs which are not used by ncmpc
+    '-DNOGDI', '-DNOBITMAP', '-DNOCOMM',
+    '-DNOUSER',
+
+    # reduce COM header bloat
+    '-DCOM_NO_WINDOWS_H',
   ]
 endif
 
