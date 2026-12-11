@@ -11,7 +11,6 @@ net = static_library(
   'Resolver.cxx',
   'AddressInfo.cxx',
   'AllocatedSocketAddress.cxx',
-  'LocalSocketAddress.cxx',
   'IPv4Address.cxx',
   'IPv6Address.cxx',
   'SocketAddress.cxx',
