@@ -58,6 +58,7 @@ for artist in artists:
             for lyric in lyrics:
                 print(lyric.text)
             break
+        exit(0)
     except IndexError:
         print("Lyrics not found :(")
         exit(1)

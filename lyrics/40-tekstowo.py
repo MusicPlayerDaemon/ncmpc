@@ -54,3 +54,4 @@ for artist in artists:
     r.raise_for_status()
     soup = bs4.BeautifulSoup(r.text, "lxml")
     print(soup.select_one("#songText .inner-text").text)
+    exit(0)

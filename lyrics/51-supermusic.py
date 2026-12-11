@@ -73,3 +73,4 @@ for artist in artists:
             ][2:]
         )
     )
+    exit(0)

@@ -66,3 +66,4 @@ for artist in artists:
         ]
     )
     print("\n".join(["\n".join([x.text for x in x]) for x in lyrics_paragraphs]))
+    exit(0)

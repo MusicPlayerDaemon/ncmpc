@@ -91,3 +91,4 @@ for artist in artists:
     title_url = get_title_url(artist_url, title)
     lyrics = get_lyrics(title_url)
     print(lyrics)
+    exit(0)

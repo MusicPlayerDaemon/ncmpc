@@ -52,3 +52,4 @@ for artist in artists:
             "".join([x.replace("", "\n") if not x else x for x in lyrics]),
         )
     )
+    exit(0)
