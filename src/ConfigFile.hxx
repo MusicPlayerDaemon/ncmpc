@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef CONFIG_FILE_HXX
-#define CONFIG_FILE_HXX
+#pragma once
 
 #include <string>
 
@@ -17,5 +16,3 @@ GetSystemConfigPath() noexcept;
 
 void
 read_configuration();
-
-#endif

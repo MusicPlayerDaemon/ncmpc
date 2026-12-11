@@ -5,8 +5,7 @@
  * Basic libncurses initialization.
  */
 
-#ifndef NCU_H
-#define NCU_H
+#pragma once
 
 void
 ncu_init();
@@ -27,5 +26,3 @@ public:
 	ScopeCursesInit(const ScopeCursesInit &) = delete;
 	ScopeCursesInit &operator=(const ScopeCursesInit &) = delete;
 };
-
-#endif

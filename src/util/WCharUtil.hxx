@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 // author: Max Kellermann <max.kellermann@gmail.com>
 
-#ifndef WCHAR_UTIL_HXX
-#define WCHAR_UTIL_HXX
+#pragma once
 
 #include <wchar.h>
 
@@ -119,5 +118,3 @@ ToLowerASCII(wchar_t ch) noexcept
 		? (ch + ('a' - 'A'))
 		: ch;
 }
-
-#endif

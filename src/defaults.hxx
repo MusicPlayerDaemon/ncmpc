@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef DEFAULTS_H
-#define DEFAULTS_H
+#pragma once
 
 /* mpd crossfade time [s] */
 #define DEFAULT_CROSSFADE_TIME 10
@@ -20,5 +19,3 @@
 
 #define DEFAULT_SCROLL true
 #define DEFAULT_SCROLL_SEP " *** "
-
-#endif

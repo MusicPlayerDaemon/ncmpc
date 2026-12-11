@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef IO_PATH_HXX
-#define IO_PATH_HXX
+#pragma once
 
 #include <string>
 #include <string_view>
@@ -47,5 +46,3 @@ BuildPath(std::string_view first, Args&&... args) noexcept
 {
 	return PathDetail::BuildPath(first, static_cast<std::string_view>(args)...);
 }
-
-#endif

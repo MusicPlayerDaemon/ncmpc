@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 // author: Max Kellermann <max.kellermann@gmail.com>
 
-#ifndef SIGNAL_FD_HXX
-#define SIGNAL_FD_HXX
+#pragma once
 
 #include "io/UniqueFileDescriptor.hxx"
 
@@ -37,5 +36,3 @@ public:
 	 */
 	int Read() noexcept;
 };
-
-#endif

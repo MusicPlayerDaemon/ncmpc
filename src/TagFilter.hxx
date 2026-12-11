@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef NCMPC_TAG_FILTER_HXX
-#define NCMPC_TAG_FILTER_HXX
+#pragma once
 
 #include <mpd/tag.h>
 
@@ -24,5 +23,3 @@ AddConstraints(struct mpd_connection *connection,
 [[gnu::pure]]
 std::string
 ToString(const TagFilter &filter) noexcept;
-
-#endif

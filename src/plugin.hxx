@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef PLUGIN_H
-#define PLUGIN_H
+#pragma once
 
 #include <vector>
 #include <string>
@@ -66,5 +65,3 @@ plugin_run(EventLoop &event_loop,
  */
 void
 plugin_stop(PluginCycle &invocation) noexcept;
-
-#endif

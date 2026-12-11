@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef QUEUE_HXX
-#define QUEUE_HXX
+#pragma once
 
 #include "SongPtr.hxx"
 
@@ -107,5 +106,3 @@ struct MpdQueue {
 		return FindByUri(uri) >= 0;
 	}
 };
-
-#endif

@@ -2,6 +2,8 @@
 // Copyright CM4all GmbH
 // author: Max Kellermann <max.kellermann@ionos.com>
 
+#pragma once
+
 #include "co/AwaitableHelper.hxx"
 
 #include <cassert>

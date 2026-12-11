@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef MPD_EVENT_PIPE_HXX
-#define MPD_EVENT_PIPE_HXX
+#pragma once
 
 #ifdef _WIN32
 #include "net/UniqueSocketDescriptor.hxx"
@@ -55,5 +54,3 @@ public:
 	 */
 	void Write() noexcept;
 };
-
-#endif /* MAIN_NOTIFY_H */

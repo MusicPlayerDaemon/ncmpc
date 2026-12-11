@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef NCMPC_LYRICS_PAGE_HXX
-#define NCMPC_LYRICS_PAGE_HXX
+#pragma once
 
 #include "config.h"
 
@@ -21,5 +20,3 @@ screen_lyrics_switch(ScreenManager &_screen, struct mpdclient &c,
 		     bool follow);
 
 #endif /* ENABLE_LYRICS_SCREEN */
-
-#endif

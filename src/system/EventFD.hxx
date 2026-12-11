@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 // author: Max Kellermann <max.kellermann@gmail.com>
 
-#ifndef EVENT_FD_HXX
-#define EVENT_FD_HXX
+#pragma once
 
 #include "io/UniqueFileDescriptor.hxx"
 
@@ -34,5 +33,3 @@ public:
 	 */
 	void Write() noexcept;
 };
-
-#endif

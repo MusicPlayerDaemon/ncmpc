@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef WAIT_USER_INPUT_HXX
-#define WAIT_USER_INPUT_HXX
+#pragma once
 
 #include <sys/poll.h>
 #include <unistd.h>
@@ -29,5 +28,3 @@ private:
 		return poll(&pfd, 1, timeout) > 0;
 	}
 };
-
-#endif

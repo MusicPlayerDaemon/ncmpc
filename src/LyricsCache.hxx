@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef LYRICS_CACHE_HXX
-#define LYRICS_CACHE_HXX
+#pragma once
 
 #include <string>
 
@@ -36,5 +35,3 @@ public:
 	 */
 	bool Delete(const char *artist, const char *title) noexcept;
 };
-
-#endif

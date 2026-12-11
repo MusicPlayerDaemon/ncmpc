@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef KEY_NAME_HXX
-#define KEY_NAME_HXX
+#pragma once
 
 #include <utility>
 
@@ -34,5 +33,3 @@ GetKeyName(int key) noexcept;
 [[gnu::pure]]
 const char *
 GetLocalizedKeyName(int key) noexcept;
-
-#endif

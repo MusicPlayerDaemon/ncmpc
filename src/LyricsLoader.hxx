@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef LYRICS_LOADER_HXX
-#define LYRICS_LOADER_HXX
+#pragma once
 
 #include "plugin.hxx"
 
@@ -16,5 +15,3 @@ public:
 			  const char *artist, const char *title,
 			  PluginResponseHandler &handler) noexcept;
 };
-
-#endif

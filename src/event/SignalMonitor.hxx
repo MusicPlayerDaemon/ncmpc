@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef MPD_SOCKET_SIGNAL_MONITOR_HXX
-#define MPD_SOCKET_SIGNAL_MONITOR_HXX
+#pragma once
 
 class EventLoop;
 
@@ -46,5 +45,3 @@ SignalMonitorFinish() noexcept
 }
 
 #endif
-
-#endif /* MAIN_NOTIFY_H */

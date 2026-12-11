@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef NCMPC_PROGRESS_BAR_HXX
-#define NCMPC_PROGRESS_BAR_HXX
+#pragma once
 
 #include "ui/Window.hxx"
 
@@ -37,5 +36,3 @@ public:
 private:
 	bool Calculate() noexcept;
 };
-
-#endif

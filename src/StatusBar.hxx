@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef NCMPC_STATUS_BAR_HXX
-#define NCMPC_STATUS_BAR_HXX
+#pragma once
 
 #include "config.h" // IWYU pragma: keep
 #include "ui/Window.hxx"
@@ -87,5 +86,3 @@ private:
 		ClearMessage();
 	}
 };
-
-#endif

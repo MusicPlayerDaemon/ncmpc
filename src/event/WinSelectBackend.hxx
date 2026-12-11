@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef EVENT_WINSELECT_BACKEND_HXX
-#define EVENT_WINSELECT_BACKEND_HXX
+#pragma once
 
 #include "PollResultGeneric.hxx"
 
@@ -112,5 +111,3 @@ private:
 
 	void ApplyReady(const SocketSet &src, unsigned events) noexcept;
 };
-
-#endif

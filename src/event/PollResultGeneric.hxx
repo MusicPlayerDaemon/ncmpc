@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef MPD_EVENT_POLLRESULT_GENERIC_HXX
-#define MPD_EVENT_POLLRESULT_GENERIC_HXX
+#pragma once
 
 #include <cstddef>
 #include <vector>
@@ -45,5 +44,3 @@ public:
 		items.emplace_back(events, obj);
 	}
 };
-
-#endif

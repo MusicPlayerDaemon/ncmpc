@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 // author: Max Kellermann <max.kellermann@gmail.com>
 
-#ifndef WSTRING_API_HXX
-#define WSTRING_API_HXX
+#pragma once
 
 #include <cwchar>
 
@@ -183,5 +182,3 @@ DuplicateString(const wchar_t *p) noexcept
 	return wcsdup(p);
 #endif
 }
-
-#endif

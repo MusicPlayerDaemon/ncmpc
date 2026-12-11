@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 // author: Max Kellermann <max.kellermann@gmail.com>
 
-#ifndef WSTRING_COMPARE_HXX
-#define WSTRING_COMPARE_HXX
+#pragma once
 
 #include "WStringAPI.hxx"
 
@@ -93,5 +92,3 @@ StringAfterPrefixIgnoreCase(const wchar_t *haystack,
 [[gnu::pure]] [[gnu::nonnull]]
 const wchar_t *
 FindStringSuffix(const wchar_t *p, const wchar_t *suffix) noexcept;
-
-#endif

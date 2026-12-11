@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright The Music Player Daemon Project
 
-#ifndef URI_UTIL_HXX
-#define URI_UTIL_HXX
+#pragma once
 
 #include <string>
 
@@ -23,5 +22,3 @@ GetUriFilename(const char *uri) noexcept;
 [[gnu::pure]]
 std::string_view
 GetParentUri(std::string_view uri) noexcept;
-
-#endif
