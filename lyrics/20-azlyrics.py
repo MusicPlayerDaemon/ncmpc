@@ -48,7 +48,7 @@ artists = normalize_parameter(sys.argv[1])
 title = normalize_parameter(sys.argv[2])
 artists = [artist.removeprefix("the ") for artist in artists.split(",")]
 artists = [re.sub("[^A-Za-z0-9]+", "", artist) for artist in artists]
-title = re.sub("\(.*\)", "", title)
+title = re.sub(r"\(.*\)", "", title)
 title = re.sub("[^A-Za-z0-9]+", "", title)
 
 for artist in artists:

@@ -31,7 +31,7 @@ artists = normalize_parameter(sys.argv[1])
 title = normalize_parameter(sys.argv[2])
 artists = [artist for artist in artists.split(",")]
 
-title = re.sub("\(.*\)", "", title)
+title = re.sub(r"\(.*\)", "", title)
 
 for artist in artists:
     title = title.replace(" ", "-").replace("'", "")
