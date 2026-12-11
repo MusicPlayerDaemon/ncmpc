@@ -50,6 +50,9 @@ PaintTableRow(const Window window, unsigned width,
 void
 PaintTableLines(const Window window, const TableLayout &layout) noexcept
 {
+	/* VLine() moves the (hardware) cursor */
+	const auto cursor = window.GetCursor();
+
 	SelectStyle(window, Style::LIST_LINE);
 
 	const unsigned height = window.GetHeight();
@@ -66,4 +69,6 @@ PaintTableLines(const Window window, const TableLayout &layout) noexcept
 
 		x += cl.width;
 	}
+
+	window.MoveCursor(cursor);
 }
