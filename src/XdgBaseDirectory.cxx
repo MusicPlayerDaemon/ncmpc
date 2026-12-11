@@ -10,7 +10,11 @@
 static const char *
 GetUserDirectory() noexcept
 {
+#ifdef _WIN32
+	return getenv("USERPROFILE");
+#else
 	return getenv("HOME");
+#endif
 }
 
 [[gnu::const]]

@@ -9,11 +9,7 @@
 
 #include <sys/stat.h>
 
-#ifdef _WIN32
-#include <glib.h>
-#else
 #include "XdgBaseDirectory.hxx"
-#endif
 
 #ifdef _WIN32
 #define CONFIG_FILENAME "ncmpc.conf"
@@ -38,7 +34,11 @@ MakeKeysPath()
 	if (dir.empty())
 		return {};
 
+#ifdef _WIN32
+	mkdir(dir.c_str());
+#else
 	mkdir(dir.c_str(), 0777);
+#endif
 	return BuildPath(dir, KEYS_FILENAME);
 }
 
@@ -55,19 +55,7 @@ GetUserConfigPath() noexcept
 std::string
 GetSystemConfigPath() noexcept
 {
-#ifdef _WIN32
-	const gchar* const *system_data_dirs;
-
-	for (system_data_dirs = g_get_system_config_dirs (); *system_data_dirs != nullptr; system_data_dirs++)
-	{
-		auto path = BuildPath(*system_data_dirs, PACKAGE, CONFIG_FILENAME);
-		if (IsFile(path.c_str()))
-			return path;
-	}
-	return {};
-#else
 	return BuildPath(SYSCONFDIR, PACKAGE, CONFIG_FILENAME);
-#endif
 }
 
 [[gnu::pure]]
@@ -85,19 +73,7 @@ GetUserKeysPath() noexcept
 static std::string
 GetSystemKeysPath() noexcept
 {
-#ifdef _WIN32
-	const gchar* const *system_data_dirs;
-
-	for (system_data_dirs = g_get_system_config_dirs (); *system_data_dirs != nullptr; system_data_dirs++)
-	{
-		auto path = BuildPath(*system_data_dirs, PACKAGE, KEYS_FILENAME);
-		if (IsFile(path.c_str()))
-			return path;
-	}
-	return {}
-#else
 	return BuildPath(SYSCONFDIR, PACKAGE, KEYS_FILENAME);
-#endif
 }
 
 static std::string

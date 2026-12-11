@@ -319,13 +319,8 @@ if not mini
     'src/TableLayout.cxx',
     'src/TablePaint.cxx',
     'src/TableGlue.cxx',
+    'src/XdgBaseDirectory.cxx',
   ]
-
-  if host_machine.system() != 'windows'
-    sources += [
-      'src/XdgBaseDirectory.cxx',
-    ]
-  endif
 endif
 
 if lirc_dep.found()
