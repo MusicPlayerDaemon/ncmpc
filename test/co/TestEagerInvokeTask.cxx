@@ -10,6 +10,8 @@
 
 #include <cassert>
 
+namespace {
+
 struct Completion {
 	std::exception_ptr error;
 	bool done = false;
@@ -103,6 +105,8 @@ EagerWaiter(int &i, auto &task)
 	co_await task;
 	++i;
 }
+
+} // anonymous namespace
 
 TEST(EagerInvokeTask, Basic)
 {
