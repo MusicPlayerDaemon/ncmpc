@@ -27,6 +27,7 @@ ncmpc 0.56 - not yet released
 * status bar: don't let the song title overwrite the time
 * don't paint status messages over a dialog
 * new command "insert" to insert songs after the current song
+* install the Turkish translation
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
