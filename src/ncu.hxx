@@ -23,6 +23,9 @@ public:
 	~ScopeCursesInit() {
 		ncu_deinit();
 	}
+
+	ScopeCursesInit(const ScopeCursesInit &) = delete;
+	ScopeCursesInit &operator=(const ScopeCursesInit &) = delete;
 };
 
 #endif
