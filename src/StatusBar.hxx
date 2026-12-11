@@ -36,6 +36,11 @@ class StatusBar {
 
 	unsigned left_width, right_width;
 
+	/**
+	 * Set while a modal dialog uses this window.
+	 */
+	bool suspended = false;
+
 public:
 	StatusBar(EventLoop &event_loop,
 		  Point p, unsigned width) noexcept;
@@ -46,12 +51,14 @@ public:
 	}
 
 	void SuspendScroll() noexcept {
+		suspended = true;
 #ifndef NCMPC_MINI
 		hscroll.Suspend();
 #endif
 	}
 
 	void ResumeScroll() noexcept {
+		suspended = false;
 #ifndef NCMPC_MINI
 		hscroll.Resume();
 #endif

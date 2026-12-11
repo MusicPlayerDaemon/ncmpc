@@ -45,8 +45,10 @@ StatusBar::ClearMessage() noexcept
 	message_timer.Cancel();
 	message.clear();
 
-	Paint();
-	doupdate();
+	if (!suspended) {
+		Paint();
+		doupdate();
+	}
 }
 
 [[nodiscard]]
@@ -275,8 +277,11 @@ StatusBar::SetMessage(std::string &&msg) noexcept
 #endif
 
 	message = std::move(msg);
-	Paint();
-	doupdate();
+
+	if (!suspended) {
+		Paint();
+		doupdate();
+	}
 
 	message_timer.Schedule(options.status_message_time);
 }
