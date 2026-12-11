@@ -161,7 +161,6 @@ static constexpr HelpRow help_text[] = {
 	Command::SELECT,
 	{ Command::ADD, N_("Append song to queue") },
 	Command::SELECT_ALL,
-	Command::SEARCH_MODE,
 #endif
 #ifdef ENABLE_LYRICS_SCREEN
 	Command::NONE,
