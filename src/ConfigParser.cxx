@@ -550,7 +550,10 @@ ParseTableColumn(char *s)
 				throw FmtRuntimeError("{}: {:?}",
 						      _("Invalid column fraction width"),
 						      value);
-		}
+		} else
+			throw FmtRuntimeError("{}: {:?}",
+					      _("Unknown column attribute"),
+					      name);
 	}
 
 	return column;
