@@ -35,6 +35,7 @@ ncmpc 0.56 - not yet released
 * remove the completion list from the screen after closing the dialog
 * fix completion with multi-byte characters
 * fix paging of the completion list
+* complete paths in directories which were not completed before
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

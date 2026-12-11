@@ -263,11 +263,15 @@ DatabaseCompletion::Pre(std::string_view line) noexcept
 	if (empty()) {
 		/* create initial list */
 		gcmp_list_from_path(c, "", *this, GCMP_TYPE_RFILE);
-	} else if (line.ends_with('/')) {
-		const auto [it, inserted] = dir_list.emplace(line);
-		if (inserted)
+	}
+
+	/* skip URLs; MPD would scan the remote stream */
+	if (const auto slash = line.rfind('/');
+	    slash != line.npos && line.find("://") == line.npos) {
+		const auto dir = line.substr(0, slash + 1);
+		if (dir_list.emplace(dir).second)
 			/* add directory content to list */
-			add_dir(*this, line, c);
+			add_dir(*this, dir, c);
 	}
 }
 
@@ -278,13 +282,6 @@ DatabaseCompletion::Post(std::string_view line, Range range) noexcept
 	    std::next(range.begin()) != range.end())
 		screen_display_completion_list(screen.main_window, line, range,
 					       list_state);
-
-	if (line.ends_with('/')) {
-		/* add directory content to list */
-		const auto [it, inserted] = dir_list.emplace(line);
-		if (inserted)
-			add_dir(*this, line, c);
-	}
 }
 
 #endif
