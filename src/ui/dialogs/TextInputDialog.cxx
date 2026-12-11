@@ -324,6 +324,7 @@ TextInputDialog::OnKey(const Window window, int key)
 		return true;
 	}
 
+#ifdef NCURSES_VERSION
 	if (key_control_right && key == key_control_right) {
 		MoveCursorWordRight();
 		return true;
@@ -344,6 +345,7 @@ TextInputDialog::OnKey(const Window window, int key)
 
 		return true;
 	}
+#endif // NCURSES_VERSION
 
 	switch (key) {
 	case KEY_TAB:
