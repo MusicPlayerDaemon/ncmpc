@@ -152,6 +152,9 @@
 ## Set the color of the line on the second row.
 #color line = white
 
+## Set the bold text color on the second row.
+#color line-bold = white,bold
+
 ## Set the text color used to indicate mpd flags on the second row.
 #color line-flags = white,bold
 
@@ -162,10 +165,10 @@
 #color list-bold = green,bold
 
 ## Set the text color for alerts in the main area of ncmpc.
-#color list-bold = red
+#color list-alert = red
 
 ## Set the color for lines in the main area of ncmpc.
-#color list-line = ...
+#color list-line = green
 
 ## Sets the text color of directories in the browser
 #color browser-directory = yellow
@@ -175,6 +178,9 @@
 
 ## Set the color of the progress indicator.
 #color progressbar = white
+
+## Set the color of the progress indicator background.
+#color progressbar-background = white
 
 ## Set the text color used to display mpd status in the status window.
 #color status-state = yellow,bold
@@ -187,6 +193,12 @@
 
 ## Text color used to display alerts in the status window.
 #color alert = red,bold
+
+## Set the text color of text input controls.
+#color input = white
+
+## Set the color of button controls.
+#color button = white,bold
 
 ## Redefine any of the base colors.
 ## The RGB values must be an integer value between 0 and 1000.
