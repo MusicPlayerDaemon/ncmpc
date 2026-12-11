@@ -34,6 +34,7 @@ ncmpc 0.56 - not yet released
 * don't try to seek in streams
 * remove the completion list from the screen after closing the dialog
 * fix completion with multi-byte characters
+* fix paging of the completion list
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

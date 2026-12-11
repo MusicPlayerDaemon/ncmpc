@@ -30,19 +30,15 @@ screen_display_completion_list(const Window window,
 	}
 
 	size_t length = std::distance(range.begin(), range.end());
-	if (length == state.length && range == state.range) {
-		state.offset += height;
-		if (state.offset >= length)
-			state.offset = 0;
-	} else {
+	const bool next_page = length == state.length && range == state.range;
+	if (!next_page) {
 		state.range = range;
 		state.length = length;
-		state.offset = 0;
 	}
 
 	SelectStyle(window, Style::LIST);
 
-	auto i = std::next(range.begin(), state.offset);
+	auto i = std::next(range.begin(), next_page ? state.next : 0);
 	for (unsigned y = 0; y < height; ++i) {
 		window.MoveCursor({0u, y});
 		if (i == range.end())
@@ -70,6 +66,8 @@ screen_display_completion_list(const Window window,
 		window.ClearToEol();
 		++y;
 	}
+
+	state.next = i == range.end() ? 0 : std::distance(range.begin(), i);
 
 	window.ClearToBottom();
 

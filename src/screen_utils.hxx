@@ -13,7 +13,9 @@ struct Window;
 struct CompletionListState {
 	Completion::Range range;
 	std::size_t length = 0;
-	unsigned offset;
+
+	/** where the next page starts */
+	std::size_t next;
 };
 
 void
