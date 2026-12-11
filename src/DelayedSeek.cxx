@@ -7,6 +7,8 @@
 void
 DelayedSeek::Commit() noexcept
 {
+	commit_timer.Cancel();
+
 	if (id < 0)
 		return;
 
