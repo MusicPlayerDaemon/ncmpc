@@ -13,7 +13,7 @@
 #password = "secret"
 
 ## Reconnect after NUM seconds of MPD not responding.
-#timeout = 5
+#timeout = 30
 
 ## Use Zeroconf to obtain a list of MPD servers?
 #enable-zeroconf = no

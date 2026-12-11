@@ -105,7 +105,7 @@ response to a command is not received within TIMEOUT
 seconds. Specifying a value in the configuration file overrides the
 ":envvar:`MPD_TIMEOUT`" environment variable.  If no timeout is
 specified in the configuration file or in the environment, the default
-is 5 seconds.
+is 30 seconds.
 
 :command:`enable-zeroconf = yes|no` - Use Zeroconf to obtain a list of
 MPD servers on the local network?  (Requires a ncmpc build with
