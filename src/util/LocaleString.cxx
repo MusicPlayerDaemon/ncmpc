@@ -6,6 +6,20 @@
 #include <cstring>
 #include <cwchar>
 
+#ifdef _WIN32
+/* mingw lacks wcwidth(); ncmpc provides one in src/win/ */
+#include <cstdint>
+
+extern "C" int PDC_wcwidth(int32_t ucs);
+
+static int
+wcwidth(wchar_t c) noexcept
+{
+	return PDC_wcwidth(c);
+}
+
+#endif // _WIN32
+
 bool
 IsIncompleteCharMB(std::string_view s) noexcept
 {
