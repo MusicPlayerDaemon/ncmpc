@@ -31,13 +31,6 @@ public:
 		list.emplace(std::forward<T>(value));
 	}
 
-	template<typename T>
-	void remove(T &&value) noexcept {
-		auto i = list.find(std::forward<T>(value));
-		if (i != list.end())
-			list.erase(i);
-	}
-
 	struct Range {
 		using const_iterator = List::const_iterator;
 		const_iterator _begin, _end;
