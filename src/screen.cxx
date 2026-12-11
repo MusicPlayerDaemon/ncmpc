@@ -519,6 +519,25 @@ ScreenManager::OnModalDialogKey(int key)
 }
 
 void
+ScreenManager::SetOverlay(Page &page) noexcept
+{
+	overlay = &page;
+	page.Resize(main_window.GetSize());
+	main_dirty = true;
+	SchedulePaint();
+}
+
+void
+ScreenManager::CancelOverlay() noexcept
+{
+	assert(overlay != nullptr);
+
+	overlay = nullptr;
+	main_dirty = true;
+	SchedulePaint();
+}
+
+void
 ScreenManager::SchedulePaint(Page &page) noexcept
 {
 	if (!IsVisible(page))

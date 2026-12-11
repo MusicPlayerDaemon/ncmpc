@@ -55,6 +55,12 @@ private:
 	PageMap pages;
 	PageMap::iterator current_page = pages.begin();
 
+	/**
+	 * A caller-owned #Page which temporarily replaces the
+	 * current page in the main window; see SetOverlay().
+	 */
+	Page *overlay = nullptr;
+
 	const PageMeta *mode_fn_prev;
 
 	/**
@@ -107,7 +113,9 @@ public:
 
 	[[gnu::pure]]
 	bool IsVisible(const Page &page) const noexcept {
-		return &page == current_page->second.get();
+		return &page == (overlay != nullptr
+				 ? overlay
+				 : current_page->second.get());
 	}
 
 	void Switch(const PageMeta &sf, struct mpdclient &c) noexcept;
@@ -133,6 +141,20 @@ public:
 	void SchedulePaint() noexcept {
 		paint_event.Schedule();
 	}
+
+	/**
+	 * Paint the specified caller-owned #Page in the main window
+	 * instead of the current page until CancelOverlay() is
+	 * called.  The current page still receives all input and
+	 * updates.
+	 */
+	void SetOverlay(Page &page) noexcept;
+
+	bool IsOverlay(const Page &page) const noexcept {
+		return overlay == &page;
+	}
+
+	void CancelOverlay() noexcept;
 
 	/**
 	 * Ask the user to enter a password for the MPD connection.

@@ -143,6 +143,8 @@ ScreenManager::OnResize() noexcept
 
 	/* resize all screens */
 	GetCurrentPage().Resize(layout.GetMainSize());
+	if (overlay != nullptr)
+		overlay->Resize(layout.GetMainSize());
 
 	SchedulePaint();
 }

@@ -39,7 +39,7 @@ ScreenManager::Paint() noexcept
 
 	if (main_dirty) {
 		main_dirty = false;
-		page.Paint(main_window);
+		(overlay != nullptr ? *overlay : page).Paint(main_window);
 	}
 
 	/* move the cursor to the origin */
