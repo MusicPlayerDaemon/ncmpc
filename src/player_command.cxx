@@ -30,7 +30,7 @@ handle_player_command(Interface &interface,
 		break;
 	}
 
-	seek.Cancel();
+	seek.Commit();
 
 	switch(cmd) {
 		/*

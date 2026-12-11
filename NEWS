@@ -30,6 +30,7 @@ ncmpc 0.56 - not yet released
 * install the Turkish translation
 * fix display of unknown or empty song format specifiers
 * fix %shortalbum% with multi-byte characters
+* don't discard pending seek when another command is entered
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row
