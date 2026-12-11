@@ -236,7 +236,8 @@ add_dir(Completion &completion, std::string_view uri,
 	   ending with a slash) */
 	uri.remove_suffix(1);
 
-	gcmp_list_from_path(c, std::string{uri}.c_str(), completion, GCMP_TYPE_RFILE);
+	gcmp_list_from_path(c, LocaleToUtf8Z{std::string{uri}}.c_str(),
+			    completion, GCMP_TYPE_RFILE);
 }
 
 class DatabaseCompletion final : public Completion {
