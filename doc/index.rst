@@ -354,12 +354,31 @@ When ncmpc starts it tries to read user-defined key bindings from the
 :file:`$XDG_CONFIG_HOME/ncmpc/keys` (usually
 :file:`~/.config/ncmpc/keys`) file.  If no user-defined key bindings
 are found then ncmpc tries to load the global key bindings from
-:file:`$SYSCONFDIR/ncmpc/keys` (the actual path is displayed on the
-help screen).
+:file:`$SYSCONFDIR/ncmpc/keys` (in the same directory as the global
+configuration file).
 
 You can view ncmpc's key bindings by pressing '1' (help) when ncmpc is
 running.  To edit key bindings press 'K' and use the key editor in
 ncmpc.
+
+Each line of the key bindings file binds up to three keys to a
+command::
+
+ key COMMAND = KEY[, KEY]...
+
+The command names are listed in the example file
+(:file:`keys.sample`) shipped with ncmpc.  A key can be specified
+as:
+
+- a character in single quotes, e.g. ``'q'`` (a single quote is
+  written as ``'\''``)
+- a function key, e.g. ``F1``
+- a control key, e.g. ``ctrl-A``
+- an Alt key combination, e.g. ``alt-A``
+- a decimal or hexadecimal ncurses key code, e.g. ``81`` or
+  ``0x51`` (see :manpage:`curs_getch(3x)`)
+
+Binding a command to ``0`` disables it.
 
 
 Song Format
