@@ -319,6 +319,55 @@ FileListPage::HandleAdd(struct mpdclient &c) noexcept
 	return range.end_index == range.start_index + 1 && success;
 }
 
+inline bool
+FileListPage::HandleInsert(struct mpdclient &c) noexcept
+{
+	if (c.GetCurrentSongPos() < 0)
+		/* nothing is playing */
+		return HandleAdd(c);
+
+	auto *connection = c.GetConnection();
+	if (connection == nullptr)
+		return false;
+
+	const auto range = lw.GetRange();
+
+	mpd_command_list_begin(connection, false);
+
+	/* in reverse order, because each one is inserted right after
+	   the current song */
+	for (unsigned i = range.end_index; i > range.start_index;) {
+		const auto *entity = filelist[--i].entity;
+		if (entity == nullptr)
+			continue;
+
+		const char *uri;
+		switch (mpd_entity_get_type(entity)) {
+		case MPD_ENTITY_TYPE_SONG:
+			uri = mpd_song_get_uri(mpd_entity_get_song(entity));
+			break;
+
+		case MPD_ENTITY_TYPE_DIRECTORY:
+			uri = mpd_directory_get_path(mpd_entity_get_directory(entity));
+			break;
+
+		default:
+			continue;
+		}
+
+		mpd_send_add_whence(connection, uri, 0, MPD_POSITION_AFTER_CURRENT);
+	}
+
+	if (!mpd_command_list_end(connection) ||
+	    !mpd_response_finish(connection)) {
+		c.HandleError();
+		return false;
+	}
+
+	c.events |= MPD_IDLE_QUEUE;
+	return range.end_index == range.start_index + 1;
+}
+
 #ifdef ENABLE_PLAYLIST_EDITOR
 
 inline bool
@@ -418,6 +467,12 @@ FileListPage::OnCommand(struct mpdclient &c, Command cmd)
 
 	case Command::ADD:
 		if (HandleAdd(c))
+			lw.HandleCommand(Command::LIST_NEXT);
+		SchedulePaint();
+		return true;
+
+	case Command::INSERT:
+		if (HandleInsert(c))
 			lw.HandleCommand(Command::LIST_NEXT);
 		SchedulePaint();
 		return true;

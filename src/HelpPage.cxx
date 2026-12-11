@@ -142,6 +142,7 @@ static constexpr HelpRow help_text[] = {
 	{ Command::PLAY, N_("Enter directory/Select and play song") },
 	Command::SELECT,
 	Command::ADD,
+	Command::INSERT,
 #ifdef ENABLE_PLAYLIST_EDITOR
 	Command::EDIT,
 #endif
@@ -160,6 +161,7 @@ static constexpr HelpRow help_text[] = {
 	{ Command::PLAY, N_("Select and play") },
 	Command::SELECT,
 	{ Command::ADD, N_("Append song to queue") },
+	Command::INSERT,
 	Command::SELECT_ALL,
 #endif
 #ifdef ENABLE_LYRICS_SCREEN

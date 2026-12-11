@@ -50,6 +50,7 @@ private:
 			       bool toggle) noexcept;
 	bool HandleSelect(struct mpdclient &c) noexcept;
 	bool HandleAdd(struct mpdclient &c) noexcept;
+	bool HandleInsert(struct mpdclient &c) noexcept;
 	bool HandleEdit(struct mpdclient &c) noexcept;
 
 	void HandleSelectAll(struct mpdclient &c) noexcept;

@@ -110,6 +110,8 @@ static constexpr command_definition_t cmds[] = {
 	  N_("Save queue") },
 	{ "add",
 	  N_("Append song to queue") },
+	{ "insert",
+	  N_("Insert song after the current song") },
 
 	{ "go-root-directory",
 	  N_("Go to root directory") },

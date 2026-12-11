@@ -62,6 +62,7 @@ static KeyBindings global_key_bindings{{{
 	{KEY_CTL('U')},
 	{'S'},
 	{'a'},
+	{'A'},
 
 	{'!'},
 	{'"'},

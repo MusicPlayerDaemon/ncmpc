@@ -62,6 +62,7 @@ enum class Command : unsigned {
 	DB_UPDATE,
 	SAVE_PLAYLIST,
 	ADD,
+	INSERT,
 	GO_ROOT_DIRECTORY,
 	GO_PARENT_DIRECTORY,
 	LOCATE,
