@@ -284,7 +284,7 @@ ListWindow::HandleMouse(mmask_t bstate, int y) noexcept
 	}
 #endif
 
-	/* if the even occurred above the list window move up */
+	/* if the event occurred above the list window move up */
 	if (y < 0) {
 		if (bstate & BUTTON3_CLICKED)
 			MoveCursorFirst();
@@ -293,7 +293,7 @@ ListWindow::HandleMouse(mmask_t bstate, int y) noexcept
 		return true;
 	}
 
-	/* if the even occurred below the list window move down */
+	/* if the event occurred below the list window move down */
 	if (GetOrigin() + unsigned(y) >= GetLength()) {
 		if (bstate & BUTTON3_CLICKED)
 			MoveCursorLast();

@@ -6,7 +6,7 @@
 #include <algorithm>
 
 /**
- * The bounds of a range selection, see list_window_get_range().
+ * The bounds of a range selection, see ListCursor::GetRange().
  */
 struct ListWindowRange {
 	/**
@@ -16,7 +16,7 @@ struct ListWindowRange {
 
 	/**
 	 * The index after the last selected item.  The selection is
-	 * empty when this is the same as "start".
+	 * empty when this is the same as #start_index.
 	 */
 	unsigned end_index;
 
