@@ -62,20 +62,48 @@ AsyncUserInput::OnKey(int key) noexcept
 		handler.OnCommand(cmd);
 }
 
+#ifdef _WIN32
+
+static constexpr Event::Duration poll_interval = std::chrono::milliseconds(20);
+
+void
+AsyncUserInput::OnPollTimer() noexcept
+{
+	int key;
+	while ((key = wgetch(&w)) != ERR)
+		OnKey(key);
+
+	poll_timer.Schedule(poll_interval);
+}
+
+#else
+
 void
 AsyncUserInput::OnSocketReady(unsigned) noexcept
 {
 	OnKey(wgetch(&w));
 }
 
+#endif
+
 AsyncUserInput::AsyncUserInput(EventLoop &event_loop, WINDOW &_w,
 			       UserInputHandler &_handler) noexcept
+#ifdef _WIN32
+	:poll_timer(event_loop, BIND_THIS_METHOD(OnPollTimer)),
+#else
 	:stdin_event(event_loop, BIND_THIS_METHOD(OnSocketReady),
 		      FileDescriptor{STDIN_FILENO}),
+#endif
 	 w(_w),
 	 handler(_handler)
 {
+#ifdef _WIN32
+	/* console handles cannot be used with select() */
+	nodelay(&w, true);
+	poll_timer.Schedule(poll_interval);
+#else
 	stdin_event.ScheduleRead();
+#endif
 
 	// TODO remove this kludge
 	global_async_user_input = this;

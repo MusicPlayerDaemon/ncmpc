@@ -3,14 +3,22 @@
 
 #pragma once
 
+#ifdef _WIN32
+#include "event/FineTimerEvent.hxx"
+#else
 #include "event/PipeEvent.hxx"
+#endif
 
 #include <curses.h>
 
 class UserInputHandler;
 
 class AsyncUserInput {
+#ifdef _WIN32
+	FineTimerEvent poll_timer;
+#else
 	PipeEvent stdin_event;
+#endif
 
 	WINDOW &w;
 
@@ -25,7 +33,12 @@ public:
 
 private:
 	void OnKey(int key) noexcept;
+
+#ifdef _WIN32
+	void OnPollTimer() noexcept;
+#else
 	void OnSocketReady(unsigned flags) noexcept;
+#endif
 };
 
 void
