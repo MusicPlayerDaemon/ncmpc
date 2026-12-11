@@ -5,6 +5,7 @@ ncmpc 0.56 - not yet released
 * fix error message if MPD closes the connection immediately
 * lyrics: delete legacy cache file, too
 * lyrics: skip plugins which cannot be launched
+* lyrics: don't save error messages as lyrics
 
 ncmpc 0.55 - (2026-11-20)
 * reduce the number of pages displayed in the top row

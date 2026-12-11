@@ -436,8 +436,8 @@ LyricsPage::OnCommand(struct mpdclient &c, Command cmd)
 		}
 		return true;
 	case Command::SAVE_PLAYLIST:
-		if (plugin_cycle == nullptr && artist != nullptr &&
-		    title != nullptr && Save())
+		if (plugin_cycle == nullptr && !plugin_name.empty() &&
+		    artist != nullptr && title != nullptr && Save())
 			/* lyrics for the song were saved on hard disk */
 			Alert (_("Lyrics saved"));
 		return true;
